@@ -1,0 +1,51 @@
+SoraEPUB 0.9.0 — 公開ソースとガイドの権利表記
+
+公開内容はソース、ガイド（HTML/PDF）、図版、架空の制作サンプルです。
+ビルド済みのSoraEPUBアプリ、依存パッケージ本体、開発用キャッシュは含めません。
+
+1. SoraEPUBが作成した部分
+
+本プロジェクトが作成したソース・文書・図版・サンプルには、次のMITライセンスを適用します。
+第三者から採用した部分には、下記それぞれの著作権表示・利用条件が適用されます。
+
+MIT License
+
+Copyright (c) 2026 SoraEPUB contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. JIS X 0213:2004対応表と生成データ
+
+原本data/jisx0213/jisx0213-2004-8bit-std.txt、生成Rust表、
+ガイドのSoraEPUB_Annotation_Reference/assets/jis-mapping.jsに関係する表記です。
+原本の利用条件と生成物のヘッダーを保持しています。
+
+JIS X 0213:2004 mapping data / Project X0213 / 3 May 2009
+Source: https://x0213.org/codetable/jisx0213-2004-8bit-std.txt
+The lookup data in SoraEPUB_Annotation_Reference/assets/jis-mapping.js is derived from this table.
+Copyright (C) 2001 earthian@tama.or.jp, All Rights Reserved.
+Copyright (C) 2001 I'O, All Rights Reserved.
+Copyright (C) 2009 Project X0213, All Rights Reserved.
+You can use, modify, distribute this table freely.
+
+3. Cargo/npmの外部依存
+
+Cargo.lock、desktop/src-tauri/Cargo.lock、desktop/package-lock.jsonで版を固定しています。
+外部依存はビルド時に各配布元から取得する構成です。各依存にはそれぞれの許諾が適用されます。
+この公開ソースにnode_modules、Cargoのregistryソース、コンパイル済みアプリは同梱しません。

@@ -1,0 +1,2 @@
+# 対応表原本はチェックサム固定のため、改行・元の空白を変更しない。
+data/jisx0213/jisx0213-2004-8bit-std.txt -text -whitespace

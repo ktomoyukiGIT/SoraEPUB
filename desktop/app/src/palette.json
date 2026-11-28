@@ -1,0 +1,312 @@
+[
+  {
+    "label": "大見出し",
+    "before": "",
+    "after": "［＃大見出し］",
+    "category": "見出し・章・改ページ",
+    "kind": "line"
+  },
+  {
+    "label": "中見出し",
+    "before": "",
+    "after": "［＃中見出し］",
+    "category": "見出し・章・改ページ",
+    "kind": "line"
+  },
+  {
+    "label": "小見出し",
+    "before": "",
+    "after": "［＃小見出し］",
+    "category": "見出し・章・改ページ",
+    "kind": "line"
+  },
+  {
+    "label": "同行見出し…",
+    "category": "見出し・章・改ページ",
+    "action": "inlineHeading"
+  },
+  {
+    "label": "窓見出し…",
+    "category": "見出し・章・改ページ",
+    "action": "windowHeading"
+  },
+  {
+    "label": "章・節…",
+    "category": "見出し・章・改ページ",
+    "action": "chapter"
+  },
+  {
+    "label": "改ページ",
+    "before": "［＃改ページ］",
+    "after": "",
+    "category": "見出し・章・改ページ",
+    "kind": "marker"
+  },
+  {
+    "label": "ルビ",
+    "before": "｜",
+    "after": "《よみ》",
+    "category": "ルビ・文字装飾"
+  },
+  {
+    "label": "画像外字を挿入…",
+    "category": "ルビ・文字装飾",
+    "action": "image-gaiji"
+  },
+  {
+    "label": "太字",
+    "before": "［＃太字］",
+    "after": "［＃太字終わり］",
+    "category": "ルビ・文字装飾"
+  },
+  {
+    "label": "斜体",
+    "before": "［＃斜体］",
+    "after": "［＃斜体終わり］",
+    "category": "ルビ・文字装飾"
+  },
+  {
+    "label": "ゴシック",
+    "before": "［＃ゴシック］",
+    "after": "［＃ゴシック終わり］",
+    "category": "ルビ・文字装飾"
+  },
+  {
+    "label": "大きな文字…",
+    "category": "ルビ・文字装飾",
+    "action": "large"
+  },
+  {
+    "label": "小さな文字…",
+    "category": "ルビ・文字装飾",
+    "action": "small"
+  },
+  {
+    "label": "縦中横",
+    "before": "［＃縦中横］",
+    "after": "［＃縦中横終わり］",
+    "category": "ルビ・文字装飾"
+  },
+  {
+    "label": "《 》を表示",
+    "before": "《《",
+    "after": "》》",
+    "category": "ルビ・文字装飾"
+  },
+  {
+    "label": "キャプション（複数行）",
+    "category": "ルビ・文字装飾",
+    "kind": "range",
+    "before": "［＃ここからキャプション］",
+    "after": "［＃ここでキャプション終わり］",
+    "shortcut": false
+  },
+  {
+    "label": "傍点",
+    "before": "［＃傍点］",
+    "after": "［＃傍点終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "白ゴマ傍点",
+    "before": "［＃白ゴマ傍点］",
+    "after": "［＃白ゴマ傍点終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "丸傍点",
+    "before": "［＃丸傍点］",
+    "after": "［＃丸傍点終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "白丸傍点",
+    "before": "［＃白丸傍点］",
+    "after": "［＃白丸傍点終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "黒三角傍点",
+    "before": "［＃黒三角傍点］",
+    "after": "［＃黒三角傍点終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "白三角傍点",
+    "before": "［＃白三角傍点］",
+    "after": "［＃白三角傍点終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "二重丸傍点",
+    "before": "［＃二重丸傍点］",
+    "after": "［＃二重丸傍点終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "蛇の目傍点",
+    "before": "［＃蛇の目傍点］",
+    "after": "［＃蛇の目傍点終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "ばつ傍点",
+    "before": "［＃ばつ傍点］",
+    "after": "［＃ばつ傍点終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "傍線",
+    "before": "［＃傍線］",
+    "after": "［＃傍線終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "二重傍線",
+    "before": "［＃二重傍線］",
+    "after": "［＃二重傍線終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "鎖線",
+    "before": "［＃鎖線］",
+    "after": "［＃鎖線終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "破線",
+    "before": "［＃破線］",
+    "after": "［＃破線終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "波線",
+    "before": "［＃波線］",
+    "after": "［＃波線終わり］",
+    "category": "傍点・傍線"
+  },
+  {
+    "label": "ページの左右中央",
+    "before": "［＃ページの左右中央］",
+    "after": "［＃改ページ］",
+    "category": "字下げ・配置",
+    "kind": "range"
+  },
+  {
+    "label": "字下げ…",
+    "category": "字下げ・配置",
+    "action": "indent"
+  },
+  {
+    "label": "凸凹字下げ…",
+    "category": "字下げ・配置",
+    "action": "hanging"
+  },
+  {
+    "label": "配置を組み合わせる…",
+    "category": "字下げ・配置",
+    "action": "compound"
+  },
+  {
+    "label": "地付き・字上げ…",
+    "category": "字下げ・配置",
+    "action": "end"
+  },
+  {
+    "label": "地付き揃え…",
+    "category": "字下げ・配置",
+    "action": "ground"
+  },
+  {
+    "label": "字詰め…",
+    "category": "字下げ・配置",
+    "action": "measure"
+  },
+  {
+    "label": "罫囲み",
+    "before": "［＃ここから罫囲み］",
+    "after": "［＃ここで罫囲み終わり］",
+    "category": "字下げ・配置",
+    "kind": "range"
+  },
+  {
+    "label": "横組み",
+    "before": "［＃ここから横組み］",
+    "after": "［＃ここで横組み終わり］",
+    "category": "字下げ・配置",
+    "kind": "range"
+  },
+  {
+    "label": "割り注",
+    "before": "［＃割り注］",
+    "after": "［＃割り注終わり］",
+    "category": "割り注・小書き"
+  },
+  {
+    "label": "右小書き",
+    "before": "［＃行右小書き］",
+    "after": "［＃行右小書き終わり］",
+    "category": "割り注・小書き"
+  },
+  {
+    "label": "左小書き",
+    "before": "［＃行左小書き］",
+    "after": "［＃行左小書き終わり］",
+    "category": "割り注・小書き"
+  },
+  {
+    "category": "脚注・文末注",
+    "label": "注を挿入…",
+    "action": "linked-note"
+  },
+  {
+    "label": "区切り線…",
+    "category": "字下げ・配置",
+    "action": "separator"
+  },
+  {
+    "label": "文字揃え…",
+    "category": "字下げ・配置",
+    "action": "alignment"
+  },
+  {
+    "label": "箇条書き（番号なし）",
+    "category": "箇条書き・リスト",
+    "kind": "range",
+    "before": "［＃ここから箇条書き］",
+    "after": "［＃ここで箇条書き終わり］",
+    "shortcut": false
+  },
+  {
+    "label": "番号付きリスト",
+    "category": "箇条書き・リスト",
+    "kind": "range",
+    "before": "［＃ここから番号付きリスト］",
+    "after": "［＃ここで番号付きリスト終わり］",
+    "shortcut": false
+  },
+  {
+    "label": "参照先を置く",
+    "category": "リンク・参照",
+    "action": "referenceTarget",
+    "shortcut": false
+  },
+  {
+    "label": "本の中への参照",
+    "category": "リンク・参照",
+    "action": "crossReference",
+    "shortcut": false
+  },
+  {
+    "label": "外部リンク",
+    "category": "リンク・参照",
+    "action": "externalLink",
+    "shortcut": false
+  },
+  {
+    "label": "表を挿入…",
+    "category": "表",
+    "action": "table",
+    "shortcut": false
+  }
+]

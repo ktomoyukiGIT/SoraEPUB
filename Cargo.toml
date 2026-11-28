@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/soraepub-core"]
+resolver = "2"

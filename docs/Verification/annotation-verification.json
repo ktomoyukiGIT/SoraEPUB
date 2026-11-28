@@ -1,0 +1,3869 @@
+[
+  {
+    "name": "範囲を明示するルビ",
+    "id": "ruby-explicit",
+    "syntax": "｜親文字《よみ》 または |親文字《よみ》",
+    "implementation": "parser/inline.rs:133",
+    "implementation_locations": [
+      {
+        "file": "parser/inline.rs",
+        "line": 133,
+        "symbol": "parse_inline_traced"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "ruby-explicit.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "開始記号を省略するルビ",
+    "id": "ruby-implicit",
+    "syntax": "親文字《よみ》",
+    "implementation": "parser/inline/ruby.rs:84",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/ruby.rs",
+        "line": 84,
+        "symbol": "ruby_script"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "ruby-implicit.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "前方参照ルビ",
+    "id": "ruby-target",
+    "syntax": "親文字［＃「親文字」に「よみ」のルビ］",
+    "implementation": "parser/inline/ruby.rs:67",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/ruby.rs",
+        "line": 67,
+        "symbol": "target_ruby_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "ruby-target.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左ルビ",
+    "id": "ruby-left",
+    "syntax": "親文字［＃「親文字」の左に「よみ」のルビ］",
+    "implementation": "parser/inline/ruby.rs:67",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/ruby.rs",
+        "line": 67,
+        "symbol": "target_ruby_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "ruby-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "右を明示するルビ",
+    "id": "ruby-right",
+    "syntax": "親文字［＃「親文字」の右に「よみ」のルビ］",
+    "implementation": "parser/inline/ruby.rs:67",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/ruby.rs",
+        "line": 67,
+        "symbol": "target_ruby_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "ruby-right.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "両側・複合ルビ",
+    "id": "ruby-both",
+    "syntax": "｜青空《あおぞら》［＃「青空」の左に「ブルースカイ」のルビ］を見上げます。",
+    "implementation": "parser/inline/ruby.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/ruby.rs",
+        "line": 38,
+        "symbol": "ruby_conflicts"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "ruby-both.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左にルビ付き（開始・終了型）",
+    "id": "ruby-paired-left",
+    "syntax": "［＃左にルビ付き］親文字［＃左に「よみ」のルビ付き終わり］",
+    "implementation": "parser/inline/ruby.rs:7",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/ruby.rs",
+        "line": 7,
+        "symbol": "paired_ruby_start"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "ruby-paired-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "注記付き（開始・終了型）",
+    "id": "ruby-paired-note",
+    "syntax": "［＃注記付き］親文字［＃「よみ」の注記付き終わり］",
+    "implementation": "parser/inline/ruby.rs:7",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/ruby.rs",
+        "line": 7,
+        "symbol": "paired_ruby_start"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "ruby-paired-note.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に注記付き（開始・終了型）",
+    "id": "ruby-paired-left-note",
+    "syntax": "［＃左に注記付き］親文字［＃左に「よみ」の注記付き終わり］",
+    "implementation": "parser/inline/ruby.rs:7",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/ruby.rs",
+        "line": 7,
+        "symbol": "paired_ruby_start"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "ruby-paired-left-note.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "傍点",
+    "id": "emphasis-0",
+    "syntax": "［＃傍点］対象［＃傍点終わり］／対象［＃「対象」に傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 8,
+    "images": [
+      "emphasis-0.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に傍点",
+    "id": "emphasis-0-left",
+    "syntax": "［＃左に傍点］対象［＃左に傍点終わり］／対象［＃「対象」に左に傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 8,
+    "images": [
+      "emphasis-0-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "白ゴマ傍点",
+    "id": "emphasis-1",
+    "syntax": "［＃白ゴマ傍点］対象［＃白ゴマ傍点終わり］／対象［＃「対象」に白ゴマ傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-1.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に白ゴマ傍点",
+    "id": "emphasis-1-left",
+    "syntax": "［＃左に白ゴマ傍点］対象［＃左に白ゴマ傍点終わり］／対象［＃「対象」に左に白ゴマ傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-1-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "丸傍点",
+    "id": "emphasis-2",
+    "syntax": "［＃丸傍点］対象［＃丸傍点終わり］／対象［＃「対象」に丸傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-2.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に丸傍点",
+    "id": "emphasis-2-left",
+    "syntax": "［＃左に丸傍点］対象［＃左に丸傍点終わり］／対象［＃「対象」に左に丸傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-2-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "白丸傍点",
+    "id": "emphasis-3",
+    "syntax": "［＃白丸傍点］対象［＃白丸傍点終わり］／対象［＃「対象」に白丸傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-3.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に白丸傍点",
+    "id": "emphasis-3-left",
+    "syntax": "［＃左に白丸傍点］対象［＃左に白丸傍点終わり］／対象［＃「対象」に左に白丸傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-3-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "黒三角傍点",
+    "id": "emphasis-4",
+    "syntax": "［＃黒三角傍点］対象［＃黒三角傍点終わり］／対象［＃「対象」に黒三角傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-4.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に黒三角傍点",
+    "id": "emphasis-4-left",
+    "syntax": "［＃左に黒三角傍点］対象［＃左に黒三角傍点終わり］／対象［＃「対象」に左に黒三角傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-4-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "白三角傍点",
+    "id": "emphasis-5",
+    "syntax": "［＃白三角傍点］対象［＃白三角傍点終わり］／対象［＃「対象」に白三角傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-5.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に白三角傍点",
+    "id": "emphasis-5-left",
+    "syntax": "［＃左に白三角傍点］対象［＃左に白三角傍点終わり］／対象［＃「対象」に左に白三角傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-5-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "二重丸傍点",
+    "id": "emphasis-6",
+    "syntax": "［＃二重丸傍点］対象［＃二重丸傍点終わり］／対象［＃「対象」に二重丸傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-6.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に二重丸傍点",
+    "id": "emphasis-6-left",
+    "syntax": "［＃左に二重丸傍点］対象［＃左に二重丸傍点終わり］／対象［＃「対象」に左に二重丸傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-6-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "蛇の目傍点",
+    "id": "emphasis-7",
+    "syntax": "［＃蛇の目傍点］対象［＃蛇の目傍点終わり］／対象［＃「対象」に蛇の目傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-7.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に蛇の目傍点",
+    "id": "emphasis-7-left",
+    "syntax": "［＃左に蛇の目傍点］対象［＃左に蛇の目傍点終わり］／対象［＃「対象」に左に蛇の目傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-7-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "ばつ傍点",
+    "id": "emphasis-8",
+    "syntax": "［＃ばつ傍点］対象［＃ばつ傍点終わり］／対象［＃「対象」にばつ傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-8.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左にばつ傍点",
+    "id": "emphasis-8-left",
+    "syntax": "［＃左にばつ傍点］対象［＃左にばつ傍点終わり］／対象［＃「対象」に左にばつ傍点］",
+    "implementation": "parser/inline/annotations.rs:38",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 38,
+        "symbol": "emphasis_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "emphasis-8-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "傍線",
+    "id": "underline-0",
+    "syntax": "［＃傍線］対象［＃傍線終わり］／対象［＃「対象」に傍線］",
+    "implementation": "parser/inline/annotations.rs:52",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 52,
+        "symbol": "underline_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 7,
+    "images": [
+      "underline-0.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に傍線",
+    "id": "underline-0-left",
+    "syntax": "［＃左に傍線］対象［＃左に傍線終わり］／対象［＃「対象」に左に傍線］",
+    "implementation": "parser/inline/annotations.rs:52",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 52,
+        "symbol": "underline_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 7,
+    "images": [
+      "underline-0-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "二重傍線",
+    "id": "underline-1",
+    "syntax": "［＃二重傍線］対象［＃二重傍線終わり］／対象［＃「対象」に二重傍線］",
+    "implementation": "parser/inline/annotations.rs:52",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 52,
+        "symbol": "underline_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "underline-1.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に二重傍線",
+    "id": "underline-1-left",
+    "syntax": "［＃左に二重傍線］対象［＃左に二重傍線終わり］／対象［＃「対象」に左に二重傍線］",
+    "implementation": "parser/inline/annotations.rs:52",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 52,
+        "symbol": "underline_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "underline-1-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "鎖線",
+    "id": "underline-2",
+    "syntax": "［＃鎖線］対象［＃鎖線終わり］／対象［＃「対象」に鎖線］",
+    "implementation": "parser/inline/annotations.rs:52",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 52,
+        "symbol": "underline_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "underline-2.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に鎖線",
+    "id": "underline-2-left",
+    "syntax": "［＃左に鎖線］対象［＃左に鎖線終わり］／対象［＃「対象」に左に鎖線］",
+    "implementation": "parser/inline/annotations.rs:52",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 52,
+        "symbol": "underline_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "underline-2-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "破線",
+    "id": "underline-3",
+    "syntax": "［＃破線］対象［＃破線終わり］／対象［＃「対象」に破線］",
+    "implementation": "parser/inline/annotations.rs:52",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 52,
+        "symbol": "underline_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "underline-3.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に破線",
+    "id": "underline-3-left",
+    "syntax": "［＃左に破線］対象［＃左に破線終わり］／対象［＃「対象」に左に破線］",
+    "implementation": "parser/inline/annotations.rs:52",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 52,
+        "symbol": "underline_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "underline-3-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "波線",
+    "id": "underline-4",
+    "syntax": "［＃波線］対象［＃波線終わり］／対象［＃「対象」に波線］",
+    "implementation": "parser/inline/annotations.rs:52",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 52,
+        "symbol": "underline_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "underline-4.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左に波線",
+    "id": "underline-4-left",
+    "syntax": "［＃左に波線］対象［＃左に波線終わり］／対象［＃「対象」に左に波線］",
+    "implementation": "parser/inline/annotations.rs:52",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 52,
+        "symbol": "underline_style"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "underline-4-left.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "太字",
+    "id": "bold",
+    "syntax": "本文の［＃太字］大切な言葉［＃太字終わり］を確かめます。",
+    "implementation": "parser/inline/annotations.rs:71",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 71,
+        "symbol": "annotation_kind"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "bold.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "斜体",
+    "id": "italic",
+    "syntax": "本文の［＃斜体］大切な言葉［＃斜体終わり］を確かめます。",
+    "implementation": "parser/inline/annotations.rs:71",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 71,
+        "symbol": "annotation_kind"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "italic.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "ゴシック",
+    "id": "gothic",
+    "syntax": "本文の［＃ゴシック］大切な言葉［＃ゴシック終わり］を確かめます。",
+    "implementation": "parser/inline/annotations.rs:71",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 71,
+        "symbol": "annotation_kind"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "gothic.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "縦中横",
+    "id": "tcy",
+    "syntax": "本文の［＃縦中横］12［＃縦中横終わり］を確かめます。",
+    "implementation": "parser/inline/annotations.rs:71",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 71,
+        "symbol": "annotation_kind"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "tcy.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "行右小書き",
+    "id": "super",
+    "syntax": "本文の［＃行右小書き］注［＃行右小書き終わり］を確かめます。",
+    "implementation": "parser/inline/annotations.rs:71",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 71,
+        "symbol": "annotation_kind"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "super.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "行左小書き",
+    "id": "sub",
+    "syntax": "本文の［＃行左小書き］注［＃行左小書き終わり］を確かめます。",
+    "implementation": "parser/inline/annotations.rs:71",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 71,
+        "symbol": "annotation_kind"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "sub.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "上付き小文字",
+    "id": "super-alias",
+    "syntax": "本文の［＃上付き小文字］注［＃上付き小文字終わり］を確かめます。",
+    "implementation": "parser/inline/annotations.rs:71",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 71,
+        "symbol": "annotation_kind"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "super-alias.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "下付き小文字",
+    "id": "sub-alias",
+    "syntax": "本文の［＃下付き小文字］注［＃下付き小文字終わり］を確かめます。",
+    "implementation": "parser/inline/annotations.rs:71",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 71,
+        "symbol": "annotation_kind"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "sub-alias.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "罫囲み",
+    "id": "frame-inline",
+    "syntax": "本文の［＃罫囲み］大切な言葉［＃罫囲み終わり］を確かめます。",
+    "implementation": "parser/inline/annotations.rs:71",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 71,
+        "symbol": "annotation_kind"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "frame-inline.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "横組み",
+    "id": "horizontal-inline",
+    "syntax": "本文の［＃横組み］ABC［＃横組み終わり］を確かめます。",
+    "implementation": "parser/inline/annotations.rs:71",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 71,
+        "symbol": "annotation_kind"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "horizontal-inline.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "1段階大きな文字",
+    "id": "size-large-1",
+    "syntax": "［＃N段階大きな文字］対象［＃大きな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "size-large-1.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "2段階大きな文字",
+    "id": "size-large-2",
+    "syntax": "［＃N段階大きな文字］対象［＃大きな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "size-large-2.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "3段階大きな文字",
+    "id": "size-large-3",
+    "syntax": "［＃N段階大きな文字］対象［＃大きな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "size-large-3.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "4段階大きな文字",
+    "id": "size-large-4",
+    "syntax": "［＃N段階大きな文字］対象［＃大きな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "size-large-4.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "5段階大きな文字",
+    "id": "size-large-5",
+    "syntax": "［＃N段階大きな文字］対象［＃大きな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "size-large-5.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "6段階大きな文字",
+    "id": "size-large-6",
+    "syntax": "［＃N段階大きな文字］対象［＃大きな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "size-large-6.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "1段階小さな文字",
+    "id": "size-small-1",
+    "syntax": "［＃N段階小さな文字］対象［＃小さな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 6,
+    "images": [
+      "size-small-1.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "2段階小さな文字",
+    "id": "size-small-2",
+    "syntax": "［＃N段階小さな文字］対象［＃小さな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "size-small-2.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "3段階小さな文字",
+    "id": "size-small-3",
+    "syntax": "［＃N段階小さな文字］対象［＃小さな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "size-small-3.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "4段階小さな文字",
+    "id": "size-small-4",
+    "syntax": "［＃N段階小さな文字］対象［＃小さな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "size-small-4.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "5段階小さな文字",
+    "id": "size-small-5",
+    "syntax": "［＃N段階小さな文字］対象［＃小さな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "size-small-5.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "6段階小さな文字",
+    "id": "size-small-6",
+    "syntax": "［＃N段階小さな文字］対象［＃小さな文字終わり］",
+    "implementation": "parser/inline/annotations.rs:129",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 129,
+        "symbol": "font_size_number"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "size-small-6.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "大見出し",
+    "id": "heading-block-large",
+    "syntax": "［＃大見出し］朝の庭［＃大見出し終わり］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/mod.rs:35",
+    "implementation_locations": [
+      {
+        "file": "parser/mod.rs",
+        "line": 35,
+        "symbol": "heading_level"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 4,
+    "images": [
+      "heading-block-large.png",
+      "heading-block-large-nav.png",
+      "heading-block-large-split.png",
+      "heading-block-large-split-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "中見出し",
+    "id": "heading-block-medium",
+    "syntax": "［＃中見出し］朝の庭［＃中見出し終わり］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/mod.rs:35",
+    "implementation_locations": [
+      {
+        "file": "parser/mod.rs",
+        "line": 35,
+        "symbol": "heading_level"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 4,
+    "images": [
+      "heading-block-medium.png",
+      "heading-block-medium-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "小見出し",
+    "id": "heading-block-small",
+    "syntax": "［＃小見出し］朝の庭［＃小見出し終わり］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/mod.rs:35",
+    "implementation_locations": [
+      {
+        "file": "parser/mod.rs",
+        "line": 35,
+        "symbol": "heading_level"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 4,
+    "images": [
+      "heading-block-small.png",
+      "heading-block-small-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "同行大見出し",
+    "id": "heading-run-large",
+    "syntax": "［＃同行大見出し］朝の庭［＃同行大見出し終わり］　静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/inline/annotations.rs:63",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 63,
+        "symbol": "inline_heading_name"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "heading-run-large.png",
+      "heading-run-large-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "同行中見出し",
+    "id": "heading-run-medium",
+    "syntax": "［＃同行中見出し］朝の庭［＃同行中見出し終わり］　静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/inline/annotations.rs:63",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 63,
+        "symbol": "inline_heading_name"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "heading-run-medium.png",
+      "heading-run-medium-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "同行小見出し",
+    "id": "heading-run-small",
+    "syntax": "［＃同行小見出し］朝の庭［＃同行小見出し終わり］　静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/inline/annotations.rs:63",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 63,
+        "symbol": "inline_heading_name"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "heading-run-small.png",
+      "heading-run-small-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "窓大見出し",
+    "id": "heading-window-large",
+    "syntax": "［＃窓大見出し］朝の庭［＃窓大見出し終わり］　静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/inline/annotations.rs:63",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 63,
+        "symbol": "inline_heading_name"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "heading-window-large.png",
+      "heading-window-large-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "窓中見出し",
+    "id": "heading-window-medium",
+    "syntax": "［＃窓中見出し］朝の庭［＃窓中見出し終わり］　静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/inline/annotations.rs:63",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 63,
+        "symbol": "inline_heading_name"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "heading-window-medium.png",
+      "heading-window-medium-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "窓小見出し",
+    "id": "heading-window-small",
+    "syntax": "［＃窓小見出し］朝の庭［＃窓小見出し終わり］　静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/inline/annotations.rs:63",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/annotations.rs",
+        "line": 63,
+        "symbol": "inline_heading_name"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "heading-window-small.png",
+      "heading-window-small-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "章・節・項",
+    "id": "chapter",
+    "syntax": "［＃章：章名／節名／項名］",
+    "implementation": "parser/block_notes.rs:137",
+    "implementation_locations": [
+      {
+        "file": "parser/block_notes.rs",
+        "line": 137,
+        "symbol": "section_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "chapter.png",
+      "chapter-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "改ページ",
+    "id": "page-break",
+    "syntax": "静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n［＃改ページ］\n次のページから、新しい文章を読みます。",
+    "implementation": "parser/document.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/document.rs",
+        "line": 19,
+        "symbol": "import_aozora_with_locations"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "page-break.png",
+      "page-break-nav.png",
+      "page-break-next.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "改丁",
+    "id": "page-recto",
+    "syntax": "静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n［＃改丁］\n次のページから、新しい文章を読みます。",
+    "implementation": "parser/document.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/document.rs",
+        "line": 19,
+        "symbol": "import_aozora_with_locations"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "page-recto.png",
+      "page-recto-nav.png",
+      "page-recto-next.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "改見開き",
+    "id": "page-spread",
+    "syntax": "静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n［＃改見開き］\n次のページから、新しい文章を読みます。",
+    "implementation": "parser/document.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/document.rs",
+        "line": 19,
+        "symbol": "import_aozora_with_locations"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "page-spread.png",
+      "page-spread-nav.png",
+      "page-spread-next.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "フォームフィードによる改ページ",
+    "id": "form-feed",
+    "syntax": "本文 + U+000C + 本文",
+    "implementation": "parser/document.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/document.rs",
+        "line": 19,
+        "symbol": "import_aozora_with_locations"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "form-feed.png",
+      "form-feed-nav.png",
+      "form-feed-next.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "字下げ",
+    "id": "indent",
+    "syntax": "［＃ここから2字下げ］\n本文\n［＃ここで字下げ終わり］／［＃2字下げ］本文（1行）",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "indent.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "凸凹字下げ",
+    "id": "hanging",
+    "syntax": "［＃ここから2字下げ、折り返して3字下げ］\n本文\n［＃ここで字下げ終わり］／［＃2字下げ、折り返して3字下げ］本文（1行）",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "hanging.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "改行天付き",
+    "id": "flush-hanging",
+    "syntax": "［＃ここから改行天付き、折り返して2字下げ］\n本文\n［＃ここで字下げ終わり］／［＃改行天付き、折り返して2字下げ］本文（1行）",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "flush-hanging.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "配置の組み合わせ",
+    "id": "compound",
+    "syntax": "［＃ここから2字下げ、折り返して3字下げ、地から2字上げ、14字詰め］\n本文\n［＃ここで字下げ終わり］／［＃2字下げ、折り返して3字下げ、地から2字上げ、14字詰め］本文（1行）",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "compound.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "字詰め",
+    "id": "measure",
+    "syntax": "［＃ここから14字詰め］\n本文\n［＃ここで字詰め終わり］／［＃14字詰め］本文（1行）",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "measure.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "地付き揃え",
+    "id": "ground",
+    "syntax": "［＃ここから地付き揃え］\n本文\n［＃ここで地付き揃え終わり］／［＃地付き揃え］本文（1行）",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "ground.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "地付き揃えと字詰め",
+    "id": "ground-measure",
+    "syntax": "［＃ここから地付き揃え、14字詰め］\n本文\n［＃ここで地付き揃え終わり］／［＃地付き揃え、14字詰め］本文（1行）",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 4,
+    "images": [
+      "ground-measure.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "地付き（行）",
+    "id": "end",
+    "syntax": "［＃ここから地付き］\n本文\n［＃ここで地付き終わり］／［＃地付き］本文（1行）",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 4,
+    "images": [
+      "end.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "地から字上げ（行）",
+    "id": "raise",
+    "syntax": "［＃ここから地から2字上げ］\n本文\n［＃ここで字上げ終わり］／［＃地から2字上げ］本文（1行）",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 4,
+    "images": [
+      "raise.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "罫囲み（ブロック）",
+    "id": "box",
+    "syntax": "［＃ここから罫囲み］\n本文\n［＃ここで罫囲み終わり］",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "box.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "横組み（ブロック）",
+    "id": "horizontal-block",
+    "syntax": "［＃ここから横組み］\n本文\n［＃ここで横組み終わり］",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "horizontal-block.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "終了を省略する連続字下げ",
+    "id": "indent-continuous",
+    "syntax": "［＃ここから2字下げ］\n最初のまとまりです。\n［＃ここから4字下げ］\n次のまとまりへ切り替わります。\n［＃ここで字下げ終わり］",
+    "implementation": "parser/layout.rs:231",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 231,
+        "symbol": "explicitly_paired_layout_starts"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "indent-continuous.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "左揃え",
+    "id": "align-start",
+    "syntax": "［＃ここから左揃え］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n短い最終行です。\n［＃ここで左揃え終わり］",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "align-start.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "右揃え",
+    "id": "align-end",
+    "syntax": "［＃ここから右揃え］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n短い最終行です。\n［＃ここで右揃え終わり］",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "align-end.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "中央揃え",
+    "id": "align-center",
+    "syntax": "［＃ここから中央揃え］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n短い最終行です。\n［＃ここで中央揃え終わり］",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "align-center.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "両端揃え",
+    "id": "align-justify",
+    "syntax": "［＃ここから両端揃え］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n短い最終行です。\n［＃ここで両端揃え終わり］",
+    "implementation": "parser/layout.rs:142",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 142,
+        "symbol": "layout_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "align-justify.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "行中の地付き・字上げ",
+    "id": "inline-end",
+    "syntax": "前半本文［＃地付き］後半／前半本文［＃地からN字上げ］後半",
+    "implementation": "parser/inline.rs:25",
+    "implementation_locations": [
+      {
+        "file": "parser/inline.rs",
+        "line": 25,
+        "symbol": "inline_end_margin"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "inline-end.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "区切り線（実線）",
+    "id": "separator-0",
+    "syntax": "静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n［＃区切り線、実線、10字］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/block_notes.rs:121",
+    "implementation_locations": [
+      {
+        "file": "parser/block_notes.rs",
+        "line": 121,
+        "symbol": "separator_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "separator-0.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "区切り線（破線）",
+    "id": "separator-1",
+    "syntax": "静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n［＃区切り線、破線、10字］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/block_notes.rs:121",
+    "implementation_locations": [
+      {
+        "file": "parser/block_notes.rs",
+        "line": 121,
+        "symbol": "separator_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "separator-1.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "区切り線（点線）",
+    "id": "separator-2",
+    "syntax": "静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n［＃区切り線、点線、10字］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/block_notes.rs:121",
+    "implementation_locations": [
+      {
+        "file": "parser/block_notes.rs",
+        "line": 121,
+        "symbol": "separator_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "separator-2.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "ページの左右中央",
+    "id": "page-center",
+    "syntax": "［＃ページの左右中央］\n朝の庭［＃中見出し］\n静かな朝の記録\n［＃改ページ］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/layout.rs:70",
+    "implementation_locations": [
+      {
+        "file": "parser/layout.rs",
+        "line": 70,
+        "symbol": "close_page_center"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "page-center.png",
+      "page-center-next.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "割り注（自動分割）",
+    "id": "warichu",
+    "syntax": "本文の途中に（［＃割り注］本書および続刊の『庭の記録』についての説明［＃割り注終わり］）を挟み、本文へ戻ります。",
+    "implementation": "parser/inline.rs:133",
+    "implementation_locations": [
+      {
+        "file": "parser/inline.rs",
+        "line": 133,
+        "symbol": "parse_inline_traced"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "warichu.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "割り注の明示改行",
+    "id": "warichu-break",
+    "syntax": "本文の途中に（［＃割り注］第一の説明［＃改行］第二の説明［＃割り注終わり］）を置きます。",
+    "implementation": "parser/inline.rs:133",
+    "implementation_locations": [
+      {
+        "file": "parser/inline.rs",
+        "line": 133,
+        "symbol": "parse_inline_traced"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "warichu-break.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "返り点",
+    "id": "kaeriten",
+    "syntax": "漢字［＃レ］など",
+    "implementation": "parser/inline/kunten.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/kunten.rs",
+        "line": 19,
+        "symbol": "valid_kunten_value"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 18,
+    "images": [
+      "kaeriten.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "訓点送り仮名",
+    "id": "okurigana",
+    "syntax": "漢字［＃（送り仮名）］",
+    "implementation": "parser/inline/kunten.rs:53",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/kunten.rs",
+        "line": 53,
+        "symbol": "kunten_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "okurigana.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "送り仮名と返り点の併記",
+    "id": "kunten-both",
+    "syntax": "読［＃（ム）］［＃レ］書。",
+    "implementation": "parser/inline/kunten.rs:63",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/kunten.rs",
+        "line": 63,
+        "symbol": "kunten_parent"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "kunten-both.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "挿絵・図",
+    "id": "image",
+    "syntax": "本文の次に挿絵を置きます。\n［＃挿絵（garden.png）入る］\n挿絵の次の本文です。",
+    "implementation": "parser/block_notes.rs:4",
+    "implementation_locations": [
+      {
+        "file": "parser/block_notes.rs",
+        "line": 4,
+        "symbol": "illustration"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 5,
+    "images": [
+      "image.png",
+      "image-image.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "説明付き画像",
+    "id": "image-description",
+    "syntax": "［＃説明文＋図など（path、横N×縦N）入る］",
+    "implementation": "parser/block_notes.rs:4",
+    "implementation_locations": [
+      {
+        "file": "parser/block_notes.rs",
+        "line": 4,
+        "symbol": "illustration"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "image-description.png",
+      "image-description-image.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "imgタグによる画像参照",
+    "id": "image-html",
+    "syntax": "前の本文です。<img src=\"garden.png\" alt=\"朝の庭\" />後ろの本文です。",
+    "implementation": "parser/block_notes.rs:4",
+    "implementation_locations": [
+      {
+        "file": "parser/block_notes.rs",
+        "line": 4,
+        "symbol": "illustration"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "image-html.png",
+      "image-html-image.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "画像に付けるキャプション",
+    "id": "caption-inline",
+    "syntax": "［＃図（garden.png）入る：朝の庭／制作サンプル］",
+    "implementation": "parser/block_notes.rs:4",
+    "implementation_locations": [
+      {
+        "file": "parser/block_notes.rs",
+        "line": 4,
+        "symbol": "illustration"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "caption-inline.png",
+      "caption-inline-image.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "単独行キャプション",
+    "id": "caption-standalone",
+    "syntax": "［＃図（garden.png）入る］\n［＃キャプション］朝の｜庭《にわ》を記録します。［＃キャプション終わり］",
+    "implementation": "parser/block_notes.rs:104",
+    "implementation_locations": [
+      {
+        "file": "parser/block_notes.rs",
+        "line": 104,
+        "symbol": "caption_content"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "caption-standalone.png",
+      "caption-standalone-image.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "画像を使った章扉",
+    "id": "title-page",
+    "syntax": "［＃章扉（garden.png）：第一章／朝の庭］\n［＃改ページ］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/block_notes.rs:137",
+    "implementation_locations": [
+      {
+        "file": "parser/block_notes.rs",
+        "line": 137,
+        "symbol": "section_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "title-page.png",
+      "title-page-image.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "Unicode指定の外字",
+    "id": "gaiji-unicode",
+    "syntax": "※［＃説明、U+XXXX（、出典位置）］",
+    "implementation": "parser/inline/gaiji.rs:9",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/gaiji.rs",
+        "line": 9,
+        "symbol": "coded_gaiji"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 3,
+    "images": [
+      "gaiji-unicode.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "JIS X 0213面区点外字",
+    "id": "gaiji-jis",
+    "syntax": "※［＃「てへん＋劣」、第3水準1-84-77］と※［＃二の字点、1-2-22］を記します。",
+    "implementation": "jisx0213.rs:4",
+    "implementation_locations": [
+      {
+        "file": "jisx0213.rs",
+        "line": 4,
+        "symbol": "resolve"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 4,
+    "images": [
+      "gaiji-jis.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "画像外字",
+    "id": "gaiji-image",
+    "syntax": "本文の※［＃画像外字（gaiji.png）：星印］を読みます。",
+    "implementation": "parser/inline/gaiji.rs:60",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/gaiji.rs",
+        "line": 60,
+        "symbol": "image_gaiji"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "gaiji-image.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "アクセント分解",
+    "id": "accent",
+    "syntax": "〔分解記法を含むASCII文字列〕",
+    "implementation": "accents.rs:130",
+    "implementation_locations": [
+      {
+        "file": "accents.rs",
+        "line": 130,
+        "symbol": "candidate"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 115,
+    "images": [
+      "accent.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "くの字点（清音）",
+    "id": "iteration",
+    "syntax": "日々、つく／＼と物語を語ります。",
+    "implementation": "parser/inline.rs:39",
+    "implementation_locations": [
+      {
+        "file": "parser/inline.rs",
+        "line": 39,
+        "symbol": "push_iteration"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 4,
+    "images": [
+      "iteration.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "くの字点（濁音）",
+    "id": "iteration-voiced",
+    "syntax": "人々は、さま／″＼の思いを語ります。",
+    "implementation": "parser/inline.rs:39",
+    "implementation_locations": [
+      {
+        "file": "parser/inline.rs",
+        "line": 39,
+        "symbol": "push_iteration"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 4,
+    "images": [
+      "iteration-voiced.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "ルビ括弧の文字表示",
+    "id": "literal-brackets",
+    "syntax": "原稿では《《この括弧を表示》》し、青空《あおぞら》にはルビを付けます。",
+    "implementation": "parser/inline.rs:133",
+    "implementation_locations": [
+      {
+        "file": "parser/inline.rs",
+        "line": 133,
+        "symbol": "parse_inline_traced"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "literal-brackets.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "本文の訂正注記",
+    "id": "editorial-correction",
+    "syntax": "紋附だとか［＃「紋附だとか」は底本では「絞附だとか」］と記します。",
+    "implementation": "parser/inline/editorial.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/editorial.rs",
+        "line": 19,
+        "symbol": "editorial_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "editorial-correction.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "本文のママ注記",
+    "id": "editorial-mama",
+    "syntax": "広場へに［＃「広場へに」はママ］出かけます。",
+    "implementation": "parser/inline/editorial.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/editorial.rs",
+        "line": 19,
+        "symbol": "editorial_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "editorial-mama.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "ルビの訂正注記",
+    "id": "editorial-ruby-correction",
+    "syntax": "籠《ざる》［＃ルビの「ざる」は底本では「さる」］を持ちます。",
+    "implementation": "parser/inline/editorial.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/editorial.rs",
+        "line": 19,
+        "symbol": "editorial_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "editorial-ruby-correction.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "ルビのママ注記",
+    "id": "editorial-ruby-mama",
+    "syntax": "湯《ゆう》［＃ルビの「ゆう」はママ］を注ぎます。",
+    "implementation": "parser/inline/editorial.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/editorial.rs",
+        "line": 19,
+        "symbol": "editorial_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "editorial-ruby-mama.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "ルビとして添えるママ",
+    "id": "mama-ruby",
+    "syntax": "吹喋［＃「喋」に「ママ」の注記］と記します。",
+    "implementation": "parser/inline/ruby.rs:67",
+    "implementation_locations": [
+      {
+        "file": "parser/inline/ruby.rs",
+        "line": 67,
+        "symbol": "target_ruby_note"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "mama-ruby.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "脚注",
+    "id": "footnote",
+    "syntax": "本文［＃注参照：ID］\n［＃ここから脚注：ID］\n注本文\n［＃ここで脚注終わり］",
+    "implementation": "notes.rs:63",
+    "implementation_locations": [
+      {
+        "file": "notes.rs",
+        "line": 63,
+        "symbol": "collect"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "footnote.png",
+      "footnote-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "文末注",
+    "id": "endnote",
+    "syntax": "本文［＃注参照：ID］\n［＃ここから文末注：ID］\n注本文\n［＃ここで文末注終わり］",
+    "implementation": "notes.rs:63",
+    "implementation_locations": [
+      {
+        "file": "notes.rs",
+        "line": 63,
+        "symbol": "collect"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "endnote.png",
+      "endnote-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "注参照・再参照",
+    "id": "note-reference",
+    "syntax": "言葉［＃注参照：n1］と同じ言葉［＃注参照：n1］です。\n［＃ここから脚注：n1］\n同じ説明を二か所から参照します。\n［＃ここで脚注終わり］",
+    "implementation": "notes.rs:236",
+    "implementation_locations": [
+      {
+        "file": "notes.rs",
+        "line": 236,
+        "symbol": "resolve"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "note-reference.png",
+      "note-reference-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "本文終わり",
+    "id": "body-end",
+    "syntax": "静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。\n［＃本文終わり］\n底本・出典などの記載事項をここから入力します。",
+    "implementation": "parser/document.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/document.rs",
+        "line": 19,
+        "symbol": "import_aozora_with_locations"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 1,
+    "images": [
+      "body-end.png",
+      "body-end-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "複数行の大見出し",
+    "id": "heading-group-large",
+    "syntax": "［＃ここから大見出し］\n見出しの1行目\n見出しの2行目\n［＃ここで大見出し終わり］",
+    "implementation": "parser/document.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/document.rs",
+        "line": 19,
+        "symbol": "import_aozora_with_locations"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "heading-group-large.png",
+      "heading-group-large-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "複数行の中見出し",
+    "id": "heading-group-medium",
+    "syntax": "［＃ここから中見出し］\n見出しの1行目\n見出しの2行目\n［＃ここで中見出し終わり］",
+    "implementation": "parser/document.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/document.rs",
+        "line": 19,
+        "symbol": "import_aozora_with_locations"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "heading-group-medium.png",
+      "heading-group-medium-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "複数行の小見出し",
+    "id": "heading-group-small",
+    "syntax": "［＃ここから小見出し］\n見出しの1行目\n見出しの2行目\n［＃ここで小見出し終わり］",
+    "implementation": "parser/document.rs:19",
+    "implementation_locations": [
+      {
+        "file": "parser/document.rs",
+        "line": 19,
+        "symbol": "import_aozora_with_locations"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "heading-group-small.png",
+      "heading-group-small-nav.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "複数行キャプション",
+    "id": "caption-multiline",
+    "syntax": "庭の写真と説明を見比べます。\n［＃図（garden.png）入る］\n［＃ここからキャプション］\n朝の｜庭《にわ》を記録しました。\n\n［＃太字］光と木陰［＃太字終わり］が重なる場所です。\n［＃ここでキャプション終わり］\n静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "implementation": "parser/inline_scopes.rs:109",
+    "implementation_locations": [
+      {
+        "file": "parser/inline_scopes.rs",
+        "line": 109,
+        "symbol": "parse"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "caption-multiline.png",
+      "caption-multiline-image.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "箇条書き",
+    "id": "list-unordered",
+    "syntax": "［＃ここから箇条書き］\n項目の1行目\n項目の2行目\n［＃ここで箇条書き終わり］",
+    "implementation": "parser/inline_scopes.rs:109",
+    "implementation_locations": [
+      {
+        "file": "parser/inline_scopes.rs",
+        "line": 109,
+        "symbol": "parse"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "list-unordered.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "番号付きリスト",
+    "id": "list-ordered",
+    "syntax": "［＃ここから番号付きリスト］\n項目の1行目\n項目の2行目\n［＃ここで番号付きリスト終わり］",
+    "implementation": "parser/inline_scopes.rs:109",
+    "implementation_locations": [
+      {
+        "file": "parser/inline_scopes.rs",
+        "line": 109,
+        "symbol": "parse"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 4,
+    "images": [
+      "list-ordered.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "参照先",
+    "id": "reference-target",
+    "syntax": "［＃参照先：ID］（独立行）",
+    "implementation": "links.rs:139",
+    "implementation_locations": [
+      {
+        "file": "links.rs",
+        "line": 139,
+        "symbol": "resolve"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "reference-target.png",
+      "reference-target-destination.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "本の中への参照",
+    "id": "link-internal",
+    "syntax": "［＃参照（ID）：表示名］",
+    "implementation": "links.rs:139",
+    "implementation_locations": [
+      {
+        "file": "links.rs",
+        "line": 139,
+        "symbol": "resolve"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "link-internal.png",
+      "link-internal-destination.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "外部リンク",
+    "id": "link-external",
+    "syntax": "［＃外部リンク（https://example.com/）：表示名］",
+    "implementation": "links.rs:139",
+    "implementation_locations": [
+      {
+        "file": "links.rs",
+        "line": 139,
+        "symbol": "resolve"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "link-external.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "表（見出し行なし）",
+    "id": "table-simple",
+    "syntax": "［＃ここから表］\nセル1<TAB>セル2\nセル3<TAB>セル4\n［＃ここで表終わり］（<TAB>を実タブに置換）",
+    "implementation": "parser/inline_scopes.rs:109",
+    "implementation_locations": [
+      {
+        "file": "parser/inline_scopes.rs",
+        "line": 109,
+        "symbol": "parse"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "table-simple.png",
+      "table-simple-detail.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  },
+  {
+    "name": "表（先頭行が見出し）",
+    "id": "table-header",
+    "syntax": "［＃ここから表、先頭行は見出し］\nセル1<TAB>セル2\nセル3<TAB>セル4\n［＃ここで表終わり］（<TAB>を実タブに置換）",
+    "implementation": "parser/inline_scopes.rs:109",
+    "implementation_locations": [
+      {
+        "file": "parser/inline_scopes.rs",
+        "line": 109,
+        "symbol": "parse"
+      },
+      {
+        "file": "render/inline.rs",
+        "line": 471,
+        "symbol": "render_text_block"
+      },
+      {
+        "file": "render/book.css",
+        "line": 1,
+        "symbol": "BOOK_CSS"
+      }
+    ],
+    "case_count": 2,
+    "images": [
+      "table-header.png",
+      "table-header-detail.png"
+    ],
+    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
+    "status": "0.9.0の実コアで再確認"
+  }
+]

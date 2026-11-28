@@ -1,0 +1,25 @@
+/target/
+**/.DS_Store
+.idea/
+.vscode/
+*.epub
+
+/desktop/node_modules/
+/desktop/src-tauri/target/
+/desktop/src-tauri/gen/
+
+# 生成物・ローカルの確認記録（ソースと分けて保管）
+**/target/
+**/__pycache__/
+*.py[cod]
+**/node_modules/
+/deliverables/
+/reader-check/
+/SoraEPUB_Documents_*.zip
+/SoraEPUB_Documents_*.sha256
+
+# 固定依存の検証済みローカル保管（公開/ソース管理の対象外）
+/.local-cache/
+
+# 公開ガイドの明示的な制作サンプル
+!docs/**/samples/*.epub

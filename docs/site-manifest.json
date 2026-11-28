@@ -1,0 +1,2477 @@
+[
+  {
+    "path": ".nojekyll",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 1078,
+    "sha256": "320fba6882e2f95bc18ed4c5a04c927798fb01ec4058e086c653473b386b8551"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/SoraEPUB_対応注記完全リファレンス.pdf",
+    "bytes": 9906376,
+    "sha256": "f0d23dd45201179f2a933dd5fc9ecae28929a2f863a0fae5fa90722bea044d79"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/accent.png",
+    "bytes": 25336,
+    "sha256": "72621f4d3da68b7843c04a47b53b5f4382183520b7b56dc430d5ea7ca320f549"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/align-center.png",
+    "bytes": 107003,
+    "sha256": "d97878c3ed4df4ae9d2a39f80a07a1dd552ff03cb68878aa2836dbfd5b922d99"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/align-end.png",
+    "bytes": 107413,
+    "sha256": "198623a95be25d663a7873255a046cac5f67ab839ee7981b4710521265c17a98"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/align-justify.png",
+    "bytes": 107839,
+    "sha256": "1b610ebc2cd07e7440f6cd25328ed37ca9ebeb7f1bc46f6d8b2e0ab57ee4f80d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/align-start.png",
+    "bytes": 107405,
+    "sha256": "ede00227d3d34aa52a974cebd68da794eca1768a7896b8ee2d0faa47c800b283"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/app-icon.svg",
+    "bytes": 808,
+    "sha256": "a70fe52b0e937a7a73747fd9e02c4832573a9ba92be26fde81bb65c460663368"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/apple-touch-icon.png",
+    "bytes": 5903,
+    "sha256": "a7b5efe7e8a4ae403d0720defefcd8248dd053b129ad6bc9e7d6a0bc22675fad"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/body-end-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/body-end.png",
+    "bytes": 80959,
+    "sha256": "47a0acecf1f1045cdfb6260eb626311161223e4c5b444cef45ad24d75e74d982"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/bold.png",
+    "bytes": 28190,
+    "sha256": "26b97ffceff8083d59e2bdd173eaacd773f704b319ab53cdd4c99d272615fdc9"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/box.png",
+    "bytes": 105189,
+    "sha256": "78d05cee93aa964bfce538f651dccf809215de6bc65d435afc75023f8c81499a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/caption-inline-image.png",
+    "bytes": 46193,
+    "sha256": "1e529accddea52a307e0324aae9e648c71d4a89b8ca86dd37d4c6901e05c8ff7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/caption-inline.png",
+    "bytes": 32335,
+    "sha256": "0d831d6d84920ee87cc038d98ca1814fce4589fd82929b29a653d243360fb931"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/caption-multiline-image.png",
+    "bytes": 61449,
+    "sha256": "7aeea82b6682111a3df18cbd17512f5020ace3be9ce844d87caf0b295bc718e8"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/caption-multiline.png",
+    "bytes": 55772,
+    "sha256": "06c327ee3932f261a9026c8a6f58b70bfb25b5da5dfcfeaec7ebd54869eb4073"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/caption-standalone-image.png",
+    "bytes": 47879,
+    "sha256": "8b2dfb3af50c584ed74e2aec22b15e2c745173f82cd9dc757ed04ff24420d0e6"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/caption-standalone.png",
+    "bytes": 32335,
+    "sha256": "0d831d6d84920ee87cc038d98ca1814fce4589fd82929b29a653d243360fb931"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/chapter-nav.png",
+    "bytes": 37520,
+    "sha256": "d6fc37962962d63d58961ba75ceced386edd0fe413491c646b75786a470f7baa"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/chapter.png",
+    "bytes": 72530,
+    "sha256": "89e37b242732d3ec05d92ce5404114bb807a91fe7f8229a67189e79c5259819c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/compound.png",
+    "bytes": 101694,
+    "sha256": "d516259e0f18ad9be2628e2c2e7177e97fd8ad5ff797610c782b8b5f180b10c6"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/editorial-correction.png",
+    "bytes": 41557,
+    "sha256": "7eda552ef8587e369600aceb43e066258b7a2a16cfeba1fde993ed663187242f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/editorial-mama.png",
+    "bytes": 27301,
+    "sha256": "126ca7036966e6ab4f54d93c8ee206dbf5d657242fb154b5e74f158db0603b04"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/editorial-ruby-correction.png",
+    "bytes": 32778,
+    "sha256": "82f2feecf2a6938ceadce661f64a333894cda1d7ed2abf86b55dec5789c538ea"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/editorial-ruby-mama.png",
+    "bytes": 27034,
+    "sha256": "685202b5917290312d5ab0f7d8127c35de54fd519905dc35245fcc0339b868ba"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-0-left.png",
+    "bytes": 36198,
+    "sha256": "ff713fd78147fe936ff7d6de7d9e597288713415c66b7205c953d09c21732e65"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-0.png",
+    "bytes": 36177,
+    "sha256": "f15e19d8c392313c4cb504249c016492f3674098019aee60e79545430d8ddcec"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-1-left.png",
+    "bytes": 37774,
+    "sha256": "5dcf48e524a98659dc92800f85ae74357b10c0799fad05fc9f2293292449b387"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-1.png",
+    "bytes": 37782,
+    "sha256": "1cf6f9235808bba6ad5052569abe682e5cc0e95e7bead95d50d7575f1cda03e2"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-2-left.png",
+    "bytes": 37189,
+    "sha256": "9aed9fd2a5a9b858910f60f2bf5bc303d203b45de824a02ac3bf14b42feb9a36"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-2.png",
+    "bytes": 37230,
+    "sha256": "43806f40e6e10acb57ed32ea032caa0159f6af0f5d358db51b95ae2d58f4b570"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-3-left.png",
+    "bytes": 38834,
+    "sha256": "972e2e197e52d895ab76ec18d02963d19667c606bd60f2dffd65ce0cce5e0bbe"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-3.png",
+    "bytes": 38896,
+    "sha256": "6495839fbfdbb09b7d28ac55aef6ed4bd5138372a0f0ba8e15b50ec80c62c352"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-4-left.png",
+    "bytes": 36471,
+    "sha256": "072f7cf9d20ced4666bb4fa73a463a03f00de81f44f5f67b4eca3edf2e76a946"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-4.png",
+    "bytes": 36506,
+    "sha256": "5787b6198482d9b3ebddc7eb1cd89df4fec91b1c9a8c39202949c31c6b48e7a1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-5-left.png",
+    "bytes": 37784,
+    "sha256": "1593ae7b2228a257ef861a5216e383d655aaf0da95ba3d9bf1e2d43797048518"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-5.png",
+    "bytes": 37814,
+    "sha256": "5686900ac32151245b4b556c0541dec6ee2fda9c1f8f8e3383e08c583b9a9545"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-6-left.png",
+    "bytes": 41613,
+    "sha256": "9e2011b4f3ce442a27a960f4bc83613cc26f65b6708cc574949b6d38e09c2aa3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-6.png",
+    "bytes": 41644,
+    "sha256": "36758b27115e7a9eda6a357883fe375ae47ae50708b65976beb941816c3bf3ca"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-7-left.png",
+    "bytes": 40489,
+    "sha256": "fec97217ae62fac480fbc688303f9910c66e9b11f582ab3c808c393cbabfeeaf"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-7.png",
+    "bytes": 40544,
+    "sha256": "43aac5cff1429c4369295aeac5bcb40e97eabe58aa65a8e6f7c24a67d6cc083d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-8-left.png",
+    "bytes": 36010,
+    "sha256": "f1e5396e5a48389f17e7561e073568ded55105eb74f330b0a756203b26be5ee8"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/emphasis-8.png",
+    "bytes": 35971,
+    "sha256": "5277a72295f887d1a866e12182b207929988b6e2c6c3742cba54f3c89935ca43"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/end.png",
+    "bytes": 34544,
+    "sha256": "7d8d5ca05caa687caf08e13468487fe1703f964d4efcea05a490f57f139c157c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/endnote-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/endnote.png",
+    "bytes": 49971,
+    "sha256": "3ccf81aa3b2788e52fe98b40278d957689150c3db0bc006b7a9e22fe71602252"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/flush-hanging.png",
+    "bytes": 104656,
+    "sha256": "b1f1110543df6fb61a141b2b11efdd098043fbf7c492471a321b9194a52b9d0c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/footnote-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/footnote.png",
+    "bytes": 49203,
+    "sha256": "4ad195d3c011d7649f4f50230d4ab38a3acd124cda41adf35c76deecfef6c35d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/form-feed-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/form-feed-next.png",
+    "bytes": 20044,
+    "sha256": "1c2958d1c6686e25c3a90e5c918e956df005359955abc7c76cca06e91d519898"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/form-feed.png",
+    "bytes": 25750,
+    "sha256": "46570ef142ce6b38614671458683206f84fa5ccb39de150db2a1726bd616b863"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/frame-inline.png",
+    "bytes": 28146,
+    "sha256": "e17a7a94933e4eeedbd517748fc5b20ec19fed3a05d3e0ac596c11f784469874"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/gaiji-image.png",
+    "bytes": 19505,
+    "sha256": "16721f51c3cfd39ed61a7891ebe1eec27d1677a24d77f575b6cd79cc2f139385"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/gaiji-jis.png",
+    "bytes": 16733,
+    "sha256": "c7d36bf690f38ee569108a128f6c535417dd769749fca8bb0cdaf262bfd58d11"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/gaiji-unicode.png",
+    "bytes": 23069,
+    "sha256": "dfe5cff76f31b15890e4cc4ce68eb451c7e5a675937bf5b93eea73b2f8c31910"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/gothic.png",
+    "bytes": 26952,
+    "sha256": "edfb1e0669088835b1f841b0b741f90367ca327599db3d85c68e021414be2374"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ground-measure.png",
+    "bytes": 33931,
+    "sha256": "fc0d8c1e80138188b8b6d909d397eff462ec73066fb5892c57de35d4d0247c60"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ground.png",
+    "bytes": 33931,
+    "sha256": "fc0d8c1e80138188b8b6d909d397eff462ec73066fb5892c57de35d4d0247c60"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/guide.css",
+    "bytes": 17588,
+    "sha256": "61f2e0d36bbbc8fe1c61a0d20884a21fa27bdf71593deefcf94c9e6132d4d950"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/guide.js",
+    "bytes": 3137,
+    "sha256": "4a86067d73d794a46dd5812efba5b6920100e1e9126ffe5b801919f055978511"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/hanging.png",
+    "bytes": 103464,
+    "sha256": "338c5948f0538aef91d236f1175e1b2fd1272128e73c5afbfa7508ad3514a1ca"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-block-large-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-block-large-split-nav.png",
+    "bytes": 28618,
+    "sha256": "5d14cc64c85161419a1ba5ddfdc7526a8844dc9558e7086d72b2e0721f182d32"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-block-large-split.png",
+    "bytes": 120741,
+    "sha256": "95fb047e4965e35ebd8ecacac76a76b1a5018b39d3c41ee43e58576d437f1854"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-block-large.png",
+    "bytes": 62903,
+    "sha256": "c7adc646c8c0010e1e16577f1d4302c5ddce48392215d7fd1282c4cf34b2bc3b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-block-medium-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-block-medium.png",
+    "bytes": 61027,
+    "sha256": "d7beb6b0a0f173365e24ced044dea3c4e986c6b2379f4c3d3d4d80aec775f0da"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-block-small-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-block-small.png",
+    "bytes": 59994,
+    "sha256": "4282da822476ba96d576af954fa6b65c8f5805cd6847033dfe255cb95cc5c28f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-group-large-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-group-large.png",
+    "bytes": 77833,
+    "sha256": "5d81156626b05955569f01dd3862b373fa6ff4e69b5635506d7dc60c39c7569a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-group-medium-nav.png",
+    "bytes": 31601,
+    "sha256": "ea93f099078427a3a1a2da34f1812a997d8468cebf79cb5fe3a1b6e57edbb270"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-group-medium.png",
+    "bytes": 72502,
+    "sha256": "7e0704262af2438b07b91ccd75377edf1d084603b85d9737b8fef6c6641f5ae5"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-group-small-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-group-small.png",
+    "bytes": 70150,
+    "sha256": "3dd08cafe454b1d1b8ef6b0e35af3f91699393591fac1a7fdd000f062ef36276"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-run-large-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-run-large.png",
+    "bytes": 62153,
+    "sha256": "4738ddb47308d6fa05a205dfdba06477915248607d49024fce50ada82368b74f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-run-medium-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-run-medium.png",
+    "bytes": 61754,
+    "sha256": "25090a4e321c0f218a8f1e8e93df4be2bf5d1d50c591b33eaa3991304b98518d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-run-small-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-run-small.png",
+    "bytes": 61027,
+    "sha256": "5f13c7df1854b07fe9823e37b1e19278cccfd7a1f2d84ca5019221628ae91750"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-window-large-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-window-large.png",
+    "bytes": 61825,
+    "sha256": "ae88162555fd831bf3ad5151b313711b258283d81948cb2adb9dc4dbfbe6ee8a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-window-medium-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-window-medium.png",
+    "bytes": 61265,
+    "sha256": "0788066b8413a484d4e85c675a2be0159e13f3823f6ef705ed1583a0b11439f2"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-window-small-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/heading-window-small.png",
+    "bytes": 60685,
+    "sha256": "0c38485d791aa85dca55fea134ffa003f2092154926e2c395659aaa7bf45fbf0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/horizontal-block.png",
+    "bytes": 31839,
+    "sha256": "c381d04c87e3fd7b727e137b2573cddd49252967ab11edec11df98ef6693b057"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/horizontal-inline.png",
+    "bytes": 22971,
+    "sha256": "244adcbbf3911f6a3135e453ee7885d0d35a26e1bb52c15059d4ff5245b51a20"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/image-description-image.png",
+    "bytes": 34372,
+    "sha256": "2241d5eca6596dd98ac78e54fef6567f818cff71894a682362dc85d43ff5a307"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/image-description.png",
+    "bytes": 32335,
+    "sha256": "0d831d6d84920ee87cc038d98ca1814fce4589fd82929b29a653d243360fb931"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/image-html-image.png",
+    "bytes": 34372,
+    "sha256": "2241d5eca6596dd98ac78e54fef6567f818cff71894a682362dc85d43ff5a307"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/image-html.png",
+    "bytes": 41952,
+    "sha256": "ff7769cff136937a6631047f2e1ea08440d8fee78ced7dd79b610e9981a6f19b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/image-image.png",
+    "bytes": 34372,
+    "sha256": "2241d5eca6596dd98ac78e54fef6567f818cff71894a682362dc85d43ff5a307"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/image.png",
+    "bytes": 21139,
+    "sha256": "d5770c436f9cb776b48db9bc3b93b95ab35caed9eab9fb6ad6989242fd38ee12"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/indent-continuous.png",
+    "bytes": 37743,
+    "sha256": "c3b6d5a99a4e3d692256f93719d02000dc3604eab38970e8e25e4567ff41e1f4"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/indent.png",
+    "bytes": 102743,
+    "sha256": "1885c08201ea41f03cf79888799201f7d3fff13d7f3e7d58220b1152f04ffc7a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/inline-end.png",
+    "bytes": 39467,
+    "sha256": "9a4c4ce581aa7cb0a356e1814cf78f4aae755a4e4138c1b8b520655959909fb3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/italic.png",
+    "bytes": 28471,
+    "sha256": "4919533d9481e03b292b4805babb6a232501f34fc3a9cc524598b68e36a90cfd"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/iteration-voiced.png",
+    "bytes": 25962,
+    "sha256": "132c15960ee35b0cf11c27276d9aafb2ae5762a72681823bf0175cd5f6ce24c1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/iteration.png",
+    "bytes": 23719,
+    "sha256": "9aa0493ecba2ee638c582029dc864a9642bd42bceaeb96b6b63be2aca434c870"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/jis-mapping.js",
+    "bytes": 222501,
+    "sha256": "a2361ed0137866484d63ca63754772619273ab543843caeddfc2fa8ada93c98c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/kaeriten.png",
+    "bytes": 11917,
+    "sha256": "3ce87829fc5187a7c8c60c8bc616809313d41d8dc577e6f742b2554550e9550c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/kunten-both.png",
+    "bytes": 10297,
+    "sha256": "ce937d47887f76d213cb69bd48a0b3db7a01212d43d382fcefbcad60dbc9963a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/link-external.png",
+    "bytes": 76250,
+    "sha256": "3fdb7c218b4c0f1c37f9fd953fbafe835904f57c5eb66cee2fc92fca787a0763"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/link-internal-destination.png",
+    "bytes": 63638,
+    "sha256": "c50503d6aaac964bbb2db81b022ef5f2237f10dcd6db7bcb46ae98c42bfced64"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/link-internal.png",
+    "bytes": 23600,
+    "sha256": "699ddc8ce6604461da94b127f8445c0b6ae39df35f21a2c864d72f195de5d8c0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/list-ordered.png",
+    "bytes": 130568,
+    "sha256": "984294cb9bfabd6149766a063560afd202070297a406a2300e312eab287deaa4"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/list-unordered.png",
+    "bytes": 121057,
+    "sha256": "67d17aa29d46b2342f2d6cc5663de3f4d8ba521cc55a34d031b24e14c2aba96f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/literal-brackets.png",
+    "bytes": 42582,
+    "sha256": "123184e4529bf586376dec7bf20bd9c097c566bda3aa2855cd8f8a744b2b12d7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/mama-ruby.png",
+    "bytes": 16714,
+    "sha256": "9fc024bef1bf356f119ddd5c57b84faa134cf9ffa46c3253539897dd5cf34972"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/measure.png",
+    "bytes": 100667,
+    "sha256": "2345194c324b7153fa66ee2815dc8d3b38572b4b511cb9d9e899a3bf56ee0408"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/note-reference-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/note-reference.png",
+    "bytes": 68828,
+    "sha256": "7d5fa4e9b4320b9f1088233eebcaa16a0269d1887326d430e17f106548462865"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/okurigana.png",
+    "bytes": 10493,
+    "sha256": "f951036ba4b9be782bd6c29803e436218735871b91b5b7f39c939df1b0d6b29b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-break-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-break-next.png",
+    "bytes": 35890,
+    "sha256": "0ea109f0f6c917c0b8e8a2c98417719f25df74f3d7b22786ad63bcaa59960fdd"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-break.png",
+    "bytes": 75843,
+    "sha256": "aee527d276069390eb072e841f5576ec5d5c2c9742686efdd5580ec4967a0727"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-center-next.png",
+    "bytes": 64937,
+    "sha256": "49f12e89688c7d0406bd9c0bde6cad9fff7d0e62eedfa580d007424b09c54fc2"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-center.png",
+    "bytes": 30144,
+    "sha256": "85f785dadbb198291f224f9216134ccc2a5213a35aca1ce38325db7eedbe6794"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-recto-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-recto-next.png",
+    "bytes": 35890,
+    "sha256": "0ea109f0f6c917c0b8e8a2c98417719f25df74f3d7b22786ad63bcaa59960fdd"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-recto.png",
+    "bytes": 75843,
+    "sha256": "aee527d276069390eb072e841f5576ec5d5c2c9742686efdd5580ec4967a0727"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-spread-nav.png",
+    "bytes": 21599,
+    "sha256": "9f6673d46eb0f2e74766cbc980989350ea26fe48c77474efeab8b622405a0f4b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-spread-next.png",
+    "bytes": 35890,
+    "sha256": "0ea109f0f6c917c0b8e8a2c98417719f25df74f3d7b22786ad63bcaa59960fdd"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/page-spread.png",
+    "bytes": 75843,
+    "sha256": "aee527d276069390eb072e841f5576ec5d5c2c9742686efdd5580ec4967a0727"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/raise.png",
+    "bytes": 34542,
+    "sha256": "52e2d9c83dfc8bf72611429b82f9ab28fb7a6b31b8628219e939a3301dd2e844"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/reference-target-destination.png",
+    "bytes": 63638,
+    "sha256": "c50503d6aaac964bbb2db81b022ef5f2237f10dcd6db7bcb46ae98c42bfced64"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/reference-target.png",
+    "bytes": 23600,
+    "sha256": "699ddc8ce6604461da94b127f8445c0b6ae39df35f21a2c864d72f195de5d8c0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ruby-both.png",
+    "bytes": 21577,
+    "sha256": "3e40faa805183bb743b2fb384744e8592b99fcf40cf35e414540363c31dcde29"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ruby-explicit.png",
+    "bytes": 27444,
+    "sha256": "a09864afbf0645f5cd97a6beab4d450fa7f6fe052110ed06af301ea6223bcf7e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ruby-implicit.png",
+    "bytes": 39704,
+    "sha256": "564f8f4861e89bbb24c5a8cb483883fda4d801c47786f7c4cae68b1cd610eb12"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ruby-left.png",
+    "bytes": 22640,
+    "sha256": "926eacf5e23339664d8e4adcca08a517d89ceb593df8af13a72db4d277fafe03"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ruby-paired-left-note.png",
+    "bytes": 22640,
+    "sha256": "926eacf5e23339664d8e4adcca08a517d89ceb593df8af13a72db4d277fafe03"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ruby-paired-left.png",
+    "bytes": 22640,
+    "sha256": "926eacf5e23339664d8e4adcca08a517d89ceb593df8af13a72db4d277fafe03"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ruby-paired-note.png",
+    "bytes": 22615,
+    "sha256": "b4f973a668b0d3cb11f6f7b83aecfed8b3c0727e0004ad1c20291f8b3863bab1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ruby-right.png",
+    "bytes": 22615,
+    "sha256": "b4f973a668b0d3cb11f6f7b83aecfed8b3c0727e0004ad1c20291f8b3863bab1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/ruby-target.png",
+    "bytes": 22615,
+    "sha256": "b4f973a668b0d3cb11f6f7b83aecfed8b3c0727e0004ad1c20291f8b3863bab1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/separator-0.png",
+    "bytes": 96310,
+    "sha256": "bde6547b7fc895f25af5a52f97b6b8c5260a8aaada6a48f3fa5096c70bca173a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/separator-1.png",
+    "bytes": 96525,
+    "sha256": "16dec340d5aa372023de2bdecae9cd9a1043fe4bb6b4c986782c922ab8a5bc42"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/separator-2.png",
+    "bytes": 96459,
+    "sha256": "5aec6615824ad3d89fab5e9b4a9edb638fb0335b5f7726c8b4f8ba2cb0be9336"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-large-1.png",
+    "bytes": 33332,
+    "sha256": "4344014e1b515cf9f9655fbec6f40b522bffad7a028ce0eaa3264fb3ad8029bf"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-large-2.png",
+    "bytes": 35433,
+    "sha256": "14e65be7e268dce58ff7439cd30964187f841904a0c5042a95474dedf12e71ce"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-large-3.png",
+    "bytes": 37998,
+    "sha256": "8357ef5becb10d1d0abc1bad2171b8b9ad025c43f2254aef2d4073f532015aca"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-large-4.png",
+    "bytes": 40331,
+    "sha256": "c8708f360873230c0a63c1958745141c3361e4cf414e0cc35ca4e48b83d23bdf"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-large-5.png",
+    "bytes": 43330,
+    "sha256": "f81e5678641b41873bd181655e3b83cfe52566fde1098d04b73895ff5d0fca4e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-large-6.png",
+    "bytes": 47476,
+    "sha256": "61e445aab91306ab25e88989e2eafd6811dc58c1401e972d226d124d115b46ed"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-small-1.png",
+    "bytes": 30242,
+    "sha256": "d8cd407d4c99950190ef06b3dc3633d88f22226b69818921daa637b9c54d7e5b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-small-2.png",
+    "bytes": 28885,
+    "sha256": "43f293edc531354abe1ab4fc3dc811e1d02863405d654b94ec1ebab1e4d6b1bb"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-small-3.png",
+    "bytes": 27866,
+    "sha256": "4c4444e212a481ce0835c2d2498d5d2e09ec8472b5a03e9f856d2f97680f53ba"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-small-4.png",
+    "bytes": 26848,
+    "sha256": "9774aeb08bf999e61d79e9488469b48b287a0e96f36077025494ad4ab9387ec2"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-small-5.png",
+    "bytes": 26009,
+    "sha256": "ae0fa5c1576eb97fea85790617b34e60162b83349cc855a409cb61ed4206db62"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/size-small-6.png",
+    "bytes": 25389,
+    "sha256": "532ee07b537ef7a1ba91dce2709a4875b799855756d9809aa2b05b3ef3524e64"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/sub-alias.png",
+    "bytes": 21429,
+    "sha256": "18244125c5d5884b2af59df08a7d357369bd6b97fa55dbf3729f78f6223a5c77"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/sub.png",
+    "bytes": 21429,
+    "sha256": "18244125c5d5884b2af59df08a7d357369bd6b97fa55dbf3729f78f6223a5c77"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/super-alias.png",
+    "bytes": 21391,
+    "sha256": "72926faa5cdb6235712d5c94c894f3cd358d03f1567b71dd0374a63b18ab3d8f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/super.png",
+    "bytes": 21391,
+    "sha256": "72926faa5cdb6235712d5c94c894f3cd358d03f1567b71dd0374a63b18ab3d8f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/table-header-detail.png",
+    "bytes": 42275,
+    "sha256": "0f60cc6f3d9a9c28ac1b052910e35ed37430edebae0a0acfd2379cd2dff4ee70"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/table-header.png",
+    "bytes": 121191,
+    "sha256": "b4c0c264acfc13d6ed3c32d6f32cdfc15170b0b20938d000d88fdec916b65296"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/table-simple-detail.png",
+    "bytes": 42020,
+    "sha256": "a6b997c1bbdd8d4218b9a1b7317cb4b3494e906ecd5e731629134e052685058c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/table-simple.png",
+    "bytes": 120901,
+    "sha256": "d07f9022173438d3a00d13811429419e562a7fd92ec123554953eff864ef4104"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/tcy.png",
+    "bytes": 21391,
+    "sha256": "266c62eec1aceed0a25967629ea5da743f014dae2decc78de5ba0a4e27c53f13"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/title-page-image.png",
+    "bytes": 34372,
+    "sha256": "2241d5eca6596dd98ac78e54fef6567f818cff71894a682362dc85d43ff5a307"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/title-page.png",
+    "bytes": 29867,
+    "sha256": "32690876248adde5a77a0a2ebcbab977b33b7ee534a15102cb452000ec3a8ac3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/underline-0-left.png",
+    "bytes": 34437,
+    "sha256": "2e5ea86495d02e66c6276af0d6b333a14b7134266d749da71fc4dc0161586bc2"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/underline-0.png",
+    "bytes": 34436,
+    "sha256": "abb23584f0e226fa8e1e97553470eb9d5e927a582bea4ee447e11159477cdf25"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/underline-1-left.png",
+    "bytes": 34451,
+    "sha256": "3feeac6386f49f0e4680077cb2add7c516c00ddc26aaa78cfaae591ecb35281f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/underline-1.png",
+    "bytes": 34452,
+    "sha256": "d7af0bf23450aeaa5e587351c8c110497febb2605cfcc6af0ef92ca39549697d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/underline-2-left.png",
+    "bytes": 34739,
+    "sha256": "9e49458afe7bfb1ec449c6aff9db46f7a5f837fab3b1d06c251164785f9c266c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/underline-2.png",
+    "bytes": 34726,
+    "sha256": "b2e9f43eeb27fc33636a1ec3f4144b0a1ae86f53ae2511dc4a9a449dd79fe9f8"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/underline-3-left.png",
+    "bytes": 35007,
+    "sha256": "eaac4cfe7ce3a0c9e27c6eb3ec4f44d38c6e19f752393723eac814d12f42cb7b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/underline-3.png",
+    "bytes": 35008,
+    "sha256": "290a17067deecdc9cfd5ab8383c8ff4a2db65c451a9e122ee699954a32a9f78d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/underline-4-left.png",
+    "bytes": 40380,
+    "sha256": "184919d859c7fb5da2fe40edcc6a5384cbe0f12849707b1bc205011ddf165976"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/underline-4.png",
+    "bytes": 40406,
+    "sha256": "bb1c63421d7d692a9cf71ea3201bc2035061d164da901107c6194aeabdf73fdb"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/warichu-break.png",
+    "bytes": 29815,
+    "sha256": "38104c3654863b26cf4b5a7bc7a76eff8f6109878e535733db2e802d1e2e9870"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/assets/warichu.png",
+    "bytes": 43379,
+    "sha256": "7b5ab511864cdd41195479a48f2e52bf356b69224738e9ac314d2e96240b40b4"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/index.html",
+    "bytes": 488892,
+    "sha256": "bee8e178504b07d39d5a54c7340a10d1cd1c36d29095e2290c4fdbddd39d6935"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/accent.epub",
+    "bytes": 10399,
+    "sha256": "3e042cfeef850802885146c33c598692e823ccdc489fbd8834ac773a6a81785d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/accent.txt",
+    "bytes": 72,
+    "sha256": "95d711b739e72048c00aefe87a560cde92772601cbc1894b4e22a77cc6e5b027"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/align-center.epub",
+    "bytes": 10509,
+    "sha256": "97e53fce6df39934028e3b441ee1f7f17810f5aa235e48968e5acf63bafca48a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/align-center.txt",
+    "bytes": 333,
+    "sha256": "f704ccb587e1fcd2e70bac9eb72e87be4793efc6f08c6552ea18ca54847b99f3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/align-end.epub",
+    "bytes": 10507,
+    "sha256": "d478e41825917695202ade78ce57eabb006c89d351114a88f8fa3667fad9b859"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/align-end.txt",
+    "bytes": 327,
+    "sha256": "050b6edeb534c4722e461172eaeac01247bf3dcb81cdc800caa546dffd37270d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/align-justify.epub",
+    "bytes": 10512,
+    "sha256": "1c74c08d24394c65c6abc943a575712e53552e9ea46fd3d754f35d2150ae7ddd"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/align-justify.txt",
+    "bytes": 333,
+    "sha256": "4271e56963f6320953c3faf4ea4b614c7967a9746933edd9af06adbddeef2f97"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/align-start.epub",
+    "bytes": 10509,
+    "sha256": "1d005686df8720f455900d3f582825180d87c4f6cce100f694d6cd160e4b3d5b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/align-start.txt",
+    "bytes": 327,
+    "sha256": "72002ce7bf9f2f4f6da9f959c63032e6a4317c1e819ab3f6936d4bb70b4e8522"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/body-end.epub",
+    "bytes": 10535,
+    "sha256": "ffa1ad687709798c285db2d586f47ec828e9821ea29cd68c14e429052433d11c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/body-end.txt",
+    "bytes": 212,
+    "sha256": "b260318c0017a65d3574fec9a66328d17c8ebfda4248bffa9cfabff1c8cb6c7d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/bold.epub",
+    "bytes": 10416,
+    "sha256": "a32518dec6d641dc43a495080ac1162cd06ad425978e021d0e784488d9ad4ae5"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/bold.txt",
+    "bytes": 84,
+    "sha256": "8eaffd6aeb2704b68796051dd608c3d3fd75b06e6dd792b144315de3c6fe9335"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/box.epub",
+    "bytes": 10494,
+    "sha256": "61c94c4fa36d51b58da19e22ff080ab4b1510b78f9a6376aed5b7c93c69c75aa"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/box.txt",
+    "bytes": 327,
+    "sha256": "74a1148630bb010f0dfdf43ed35e167a3d7ef2ba7d4fd37681652a54e4904318"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/caption-inline.epub",
+    "bytes": 11371,
+    "sha256": "b188e1072f48a74ecc42b1a26738cf66a6d612c14c7c7fdaf671b6ab9eba3e6d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/caption-inline.txt",
+    "bytes": 168,
+    "sha256": "5db45d995bc0b19f1b9ba981cae44ba543d13daad3d6781145ca24bca68cb7f7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/caption-multiline.epub",
+    "bytes": 11505,
+    "sha256": "1268e23a45dc7b624277599cdb24d32e23cb6bce051dafd968bf41acee7771c5"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/caption-multiline.txt",
+    "bytes": 410,
+    "sha256": "a7e2144d87c961b3ec34705c5ccf8776b1850346e15c10de258b83916bac7755"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/caption-standalone.epub",
+    "bytes": 11400,
+    "sha256": "e06f217319670739d0d225ac56d4f82433941b2da6a6cc0ff6b4ebc4dcc8b409"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/caption-standalone.txt",
+    "bytes": 244,
+    "sha256": "378aab8ebbe744aac19ee63c9c30c8e478d336e525b737bc285abdb39c9c689f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/chapter.epub",
+    "bytes": 10594,
+    "sha256": "66727ede74b255f1d87f121c1dad565a07caec0ff5378c22d5b98631c2bd2ce2"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/chapter.txt",
+    "bytes": 253,
+    "sha256": "5f9f2082414051192d059a94cefaa7301003da0d15491e89bff7a641d9b067ce"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/compound.epub",
+    "bytes": 10556,
+    "sha256": "f33291caaae28ad6d0cdf2a8fa696a211dc2889626589ba46ef0ce2c91711db7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/compound.txt",
+    "bytes": 392,
+    "sha256": "5dbb827c2de9d6a6d5428b4569f0dee7597981e140399dc0ed8b7d295ab6dc2a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/editorial-correction.epub",
+    "bytes": 10450,
+    "sha256": "c647b6ad2492ef4452767d99bcd52895cbb729bf71e8ee9bc1285aebc312c9d9"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/editorial-correction.txt",
+    "bytes": 99,
+    "sha256": "1119be0df488985a8dbd43a0834bff68fe6ba78c6b9fa3bfdfd2ed6424ad4f95"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/editorial-mama.epub",
+    "bytes": 10433,
+    "sha256": "3b7b04691cfc71d87628e32409d965a3cc008528e5c5367c176380df032bd9bf"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/editorial-mama.txt",
+    "bytes": 66,
+    "sha256": "418ad2bf1e7d83a20eee43a3f011e2f13c845f2778fa25bcba9a59886aa99c5c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/editorial-ruby-correction.epub",
+    "bytes": 10468,
+    "sha256": "55af00f0b98e7690103abd9becbadfa9c5837c5c55d13c0fe8134ff407b866f3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/editorial-ruby-correction.txt",
+    "bytes": 90,
+    "sha256": "5626667115a59d37b4b8f21264ae1bc484da230110d60d5f06ae0648583d3e8f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/editorial-ruby-mama.epub",
+    "bytes": 10456,
+    "sha256": "b0199b9e2f8098080e994f747a67a3fce5df3b2ef2028a65fe171b438c80a436"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/editorial-ruby-mama.txt",
+    "bytes": 72,
+    "sha256": "d4060362a7c16c89ec6ca741a42f580a0646897227bfccd547c3d7f65dc0306e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-0-left.epub",
+    "bytes": 10444,
+    "sha256": "0e05f7ffd10b5db553464faf1d9f805834bb86878063d69332bcfcc5ccae806a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-0-left.txt",
+    "bytes": 132,
+    "sha256": "7cfbffb6361aefb3a62df03993440f46e80de9713df240d477c7731fe88146c9"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-0.epub",
+    "bytes": 10434,
+    "sha256": "3b0f87dbd1c98dbfeb25b6eae1b30ecdecf5d4076db73b0b66b3db7f597c9786"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-0.txt",
+    "bytes": 120,
+    "sha256": "2e674789e41b27599bb26e4d7499ca07d7d3a4aa95283592180b0a983fdee801"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-1-left.epub",
+    "bytes": 10454,
+    "sha256": "4927f73f61b6f0ee0ac274b554875c4f8aaf4b1b50b9dd1e880cefdc2764593e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-1-left.txt",
+    "bytes": 150,
+    "sha256": "13053721c238403ea2b6e306efd98245d2568804006b3731a101bcdc21853e9a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-1.epub",
+    "bytes": 10445,
+    "sha256": "7e1b804fccdcae374c7fe08a737592b61574c6542d3a3020cd64f10a9b3210bf"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-1.txt",
+    "bytes": 138,
+    "sha256": "b07356a3b6b11ab8bb4ecac135e3a136d74b56996663f9e0b056a20839d29648"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-2-left.epub",
+    "bytes": 10451,
+    "sha256": "32c20daf8150bdb85be32acfb5ae8e0576cea72d2aa1e3bc0bc8a5fdec70e00a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-2-left.txt",
+    "bytes": 138,
+    "sha256": "a0bb7ecf4068052fc45d7471005d4cd42c3843f82080bec3fcf267a96ce6b4a1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-2.epub",
+    "bytes": 10442,
+    "sha256": "d4746577721ed7db389d1d5b4cb0eba4f2810fab550051ba270d0112446a4702"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-2.txt",
+    "bytes": 126,
+    "sha256": "a05a5da4aaef2af3df9e957867826a12d75518686837bf403a16ad70b5094993"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-3-left.epub",
+    "bytes": 10454,
+    "sha256": "afc546a02a128a1864d3cd25aac5f15a26e5f87cf312a4d71f582817f014d55d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-3-left.txt",
+    "bytes": 144,
+    "sha256": "a600adf4ae075475dc67227c9303eea238b4d08fc9a993507021193ec20b7b31"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-3.epub",
+    "bytes": 10446,
+    "sha256": "b5f72e38391801fc9c891be3fa1cfaf4786fc519414ca6828658b2bdbbe35a6d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-3.txt",
+    "bytes": 132,
+    "sha256": "fb066a9005ae7e095917fa44cc213a213cf6e73d21c1bd06bda18e2504ad913a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-4-left.epub",
+    "bytes": 10452,
+    "sha256": "cf7ac193b50798f13a238dd571e20529749ae364a8efe073e1f6c86435cabb3d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-4-left.txt",
+    "bytes": 150,
+    "sha256": "2abd7cb4f58115f390861d755c9f3546e3150b2e5c70ad9507956d3d0ce5054f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-4.epub",
+    "bytes": 10443,
+    "sha256": "69a67eb58cd940dcc42aefa6846d8743a52204d98a8c118ca9c3351d9679c3db"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-4.txt",
+    "bytes": 138,
+    "sha256": "2e2b119baa5733e4a2d8e4bb649c9c1828667b791eb711034652b04d734ec58a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-5-left.epub",
+    "bytes": 10456,
+    "sha256": "f889287cd2d72acb9cfd499a3ac2d3a30fd29110901359b4884adffd3ad15e06"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-5-left.txt",
+    "bytes": 150,
+    "sha256": "f7af35b52f464bac099863a0cff025000041ce49ef3b4adda8495f67002ee7d0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-5.epub",
+    "bytes": 10447,
+    "sha256": "4fa32da17a584f816db040f20188c0b646f5e2ed6b4334528a660b1ee9b0b2d8"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-5.txt",
+    "bytes": 138,
+    "sha256": "68da06c971921ed6344d9d8c70484f8ab7c6d73181430414cbfab72c2819c5de"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-6-left.epub",
+    "bytes": 10456,
+    "sha256": "5f716b701d6f1064e4b468941c448d6f6e82cf475dc10d58975384b1ae33674e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-6-left.txt",
+    "bytes": 150,
+    "sha256": "8d379f0a4470330b262f5b0e5cc4239c592ae0bf704fd7a8ff1c37d32ad64100"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-6.epub",
+    "bytes": 10447,
+    "sha256": "0c9365b6d0044c97926cece46ae6cf706895a192151eceab7d4d6cd7bed31771"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-6.txt",
+    "bytes": 138,
+    "sha256": "5bf4b9952779613e126fd0ed9677963969b5f4454dd52de9c2bc742ab6f4dd26"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-7-left.epub",
+    "bytes": 10451,
+    "sha256": "e406cf2ec58d449c2e71c6b7b876feb9b3069bbb1e2af5c18742cb673ef64e31"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-7-left.txt",
+    "bytes": 150,
+    "sha256": "39e2876432c15aea015d0b2e73135b5337df3e0546884834928e2fd0189f5a57"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-7.epub",
+    "bytes": 10443,
+    "sha256": "90c80a693dbf83487dd976234baae91b7e0888677296c343a33932398744b528"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-7.txt",
+    "bytes": 138,
+    "sha256": "88c958cf95e9131a3d7f9138d633296847c0d1b55a586af883022930b9d3eff5"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-8-left.epub",
+    "bytes": 10450,
+    "sha256": "14f606d1cbe0832ef7a7ae614912b7f0040bd25c4d5b5ca169ed72922bedaa33"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-8-left.txt",
+    "bytes": 144,
+    "sha256": "4de3a4be86915f0e285202ec26fd87b24bb09261667856f76ec1ee1d9b9985f3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-8.epub",
+    "bytes": 10442,
+    "sha256": "aa47dbbd2e8084f7d3055039a3936f32c575c7b416ab0ddb9957130c53d54e88"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/emphasis-8.txt",
+    "bytes": 132,
+    "sha256": "4cb674d3654ed2cb937fb64ff33d8cb6995ff03beda381f6ebc15b581c6a1d02"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/end.epub",
+    "bytes": 10449,
+    "sha256": "5a0a783e16a4b22d99f9266813751dc628a0c181245034f886c57bb72f16bd45"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/end.txt",
+    "bytes": 130,
+    "sha256": "0cad350f5a570f030d5f6c38d42331967593c6313ea21469804462f5e34d7207"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/endnote.epub",
+    "bytes": 10687,
+    "sha256": "9f27233f07eb28a9f547ec584f00ac08dc34ef04a40905cea22d76737095a213"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/endnote.txt",
+    "bytes": 190,
+    "sha256": "e4162e17b6f902d08727b18afbd2f1bbadbf30d7b4b1c6b57b8fdfb1d9361845"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/flush-hanging.epub",
+    "bytes": 10538,
+    "sha256": "67de689ebc6cc6977052a988e733bcf8f349162f4125c0b0484279e4e4e9ad85"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/flush-hanging.txt",
+    "bytes": 361,
+    "sha256": "ef346a9959e8e2d5d0edb9bdd25ebbdd92c79805d9d655315a938b8fa2e4feaa"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/footnote.epub",
+    "bytes": 10678,
+    "sha256": "0dcf4d51bbf44ba24027ffd3fce53e9f482e9e8ca5a52245ac7d3faf64c982c8"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/footnote.txt",
+    "bytes": 184,
+    "sha256": "87d06c3edf327b5b5daa75a973618f607c20e1f158da9822bee0c1cead866e21"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/form-feed.epub",
+    "bytes": 10402,
+    "sha256": "f1ca49fb5ebb46184c6551ab91c10ffdf008bdab1704d97fbfc038c8421cbc47"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/form-feed.txt",
+    "bytes": 46,
+    "sha256": "79a657a63b579497c00db290436de0aa816ec21d65c791feb08337a628f349f3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/frame-inline.epub",
+    "bytes": 10422,
+    "sha256": "62c7fb5180ef553182da7ad89511a99154e53d74f68a5e4e099b2bf23354498d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/frame-inline.txt",
+    "bytes": 90,
+    "sha256": "d638ccbd295368e4d21cb39c73dbb52b0fd45c1e8b9523d7c3095094303bd9b6"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/gaiji-image.epub",
+    "bytes": 10421,
+    "sha256": "63e884be9f57f996131083dfc43c94e3267fe95b5928713a1fa4e55a793ca9a7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/gaiji-image.txt",
+    "bytes": 75,
+    "sha256": "708061e525256e3cb42a97d5bdcf5b8c77a438dab97ba089817ea89df042b05c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/gaiji-jis.epub",
+    "bytes": 10384,
+    "sha256": "d72985115ccc2eafbedc11173aa8e0e4d1889f5c7927ed446554a9199c14d423"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/gaiji-jis.txt",
+    "bytes": 107,
+    "sha256": "c4219e092260954c8507151ee0a424cb7abdf81ce88a9b73d362a939d22c39ae"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/gaiji-unicode.epub",
+    "bytes": 10401,
+    "sha256": "cac56d7cdfffd9988e4373f26d3a67ad3acafaa520f244863905af5914d1fa1f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/gaiji-unicode.txt",
+    "bytes": 83,
+    "sha256": "33c83c8649cb9dd44088d4433c086c96be153171497a19d58eefebfa61e8ef0c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/gothic.epub",
+    "bytes": 10418,
+    "sha256": "dad2f6577fc70552c022f2a58bc57c1f680937d7cf97313f8a6c9c219f3af959"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/gothic.txt",
+    "bytes": 96,
+    "sha256": "2d17957c82862ae9cee207089c811e0eaf62388b15377afdb89428289fdbc007"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ground-measure.epub",
+    "bytes": 10492,
+    "sha256": "b647fbcfe5fe82500d72ccb97d555dbdf7128875670fedca391741a75bcc3bf6"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ground-measure.txt",
+    "bytes": 156,
+    "sha256": "3200b567bc9350db72593798aeb6d46078f3fe958ed98313a8b3852db3190807"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ground.epub",
+    "bytes": 10445,
+    "sha256": "cbd12c3e47dd3a94a898cd71d701cd89c811d3782a5291519e4e6ecaa8107d6b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ground.txt",
+    "bytes": 142,
+    "sha256": "5b1cf312566e1de0d87ca74df3afb263ac8435e291c78bc48221cdfbfb5bc514"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/hanging.epub",
+    "bytes": 10533,
+    "sha256": "2750c642e6ff5f32f03ca930f50191e16cd6dda9e5b83a42ee7abf593b35159b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/hanging.txt",
+    "bytes": 356,
+    "sha256": "39e8499d593bb8cee1eeff5ff25a18f49e36271ac91b33e76a60fd8e9704e5fe"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-block-large.epub",
+    "bytes": 10468,
+    "sha256": "532343f1dfc4b0130c6830097cf68929aaf4134b8e26bc82e405efeafcf232ad"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-block-large.txt",
+    "bytes": 178,
+    "sha256": "37b3b11de3f2b7d9f20111cd1b2e81db0be59a1c7ae1167a8b8e624c18fd2b03"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-block-medium.epub",
+    "bytes": 10496,
+    "sha256": "5897660b2a164deaf93e124dd94d3a2947fab261680af4450afb5ef6a534d83a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-block-medium.txt",
+    "bytes": 178,
+    "sha256": "3244c24b4fed95e920a7256d3200a352710f354b9024314b67f403b11acedee7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-block-small.epub",
+    "bytes": 10469,
+    "sha256": "2bef6859fc00fdcca37e34bcd31cc2a37f5bc65c92a39a6cdb2f04c5a71838ff"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-block-small.txt",
+    "bytes": 178,
+    "sha256": "97195dea48d36a55551e3d0d742d59438369b32cc414734ec7877efadfc6bea3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-group-large.epub",
+    "bytes": 10505,
+    "sha256": "5b980643a6004f0274c80d8b1cd986f5fb213999be6124769b0b22e3c2daab4c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-group-large.txt",
+    "bytes": 235,
+    "sha256": "bb235c59f4ad25e3c5a3d5d863b3923f519beb5515b3f728e35c6dc680cede70"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-group-medium.epub",
+    "bytes": 10562,
+    "sha256": "5ac21c31cd5b1bd696dab605e3738a61792b2a469dec5f2b45a9bbadb126d2cf"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-group-medium.txt",
+    "bytes": 235,
+    "sha256": "9ba88cf41dddfa607aac11da9eff07964cc107fc988a5b28f4e04c017a7d863c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-group-small.epub",
+    "bytes": 10506,
+    "sha256": "25f2d45f6004f516f238313d2ec20262dc04faa8c218ba949cd06ba29002a106"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-group-small.txt",
+    "bytes": 235,
+    "sha256": "bdacfc31ad4aacb0cb18f4b7ea0eb1c55ad5f8bd20dc5a9e4d33213c31373605"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-run-large.epub",
+    "bytes": 10514,
+    "sha256": "a76c0edd9403846b5ffe26329730cf00869d2bbd3e3a235ebe49b846651778dd"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-run-large.txt",
+    "bytes": 192,
+    "sha256": "8125a4feffe5fdccc2dea2cfc812df5463b3e1ff9531c75fbcd16509934744bc"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-run-medium.epub",
+    "bytes": 10541,
+    "sha256": "ffcdbe8cd1f84797e0b9dcbbe8746e5eb383864b14809d134b1de2f6da694dac"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-run-medium.txt",
+    "bytes": 192,
+    "sha256": "68ff8230ff82d080d12bc4834769dbc6dc8270cb70f47efb97b0877ee4afb49d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-run-small.epub",
+    "bytes": 10514,
+    "sha256": "35784f2df67c921fea08d7eb5e321ef46c4a68779c27220af1f40efe12c9c14d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-run-small.txt",
+    "bytes": 192,
+    "sha256": "dad4809d7f56c446b19597801338f072f2b4ec230746cb7400d6e55ec8b0cc26"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-window-large.epub",
+    "bytes": 10528,
+    "sha256": "3d6a80272c35c9091b0a81d060050b33fcfbf3ad7b97750b5f6648d5c03ee5ea"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-window-large.txt",
+    "bytes": 186,
+    "sha256": "ea54ea81621ab49a16e6174895833b0c1d8ce8aeec73524a0573c9d3907492cf"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-window-medium.epub",
+    "bytes": 10556,
+    "sha256": "d9d968bbbdb272ac002a2fbe8e3c210d79f1b94138e19dbf4c90cc64198aa869"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-window-medium.txt",
+    "bytes": 186,
+    "sha256": "293c5ec0048fd4384774c246c51906e8bb409c51ce86c84e9b6e493026b72781"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-window-small.epub",
+    "bytes": 10529,
+    "sha256": "266bd565286c9748e75ed0ced8177ddc32d7dac4a77988960b9775617dc990f6"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-window-small.txt",
+    "bytes": 186,
+    "sha256": "291c9930794ea3df82911cdde5dcb85d8096926252ee1b5ac10061a4e73aa02d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/horizontal-block.epub",
+    "bytes": 10444,
+    "sha256": "b3f2f69b8b9b8beecb1b63d7a055361d5c7c54c5fcf6f05c7312d41f3dae5087"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/horizontal-block.txt",
+    "bytes": 130,
+    "sha256": "c6c4d9047a49d01e7f83ac201e45304f7383f7917735c0cb9897481a764132bc"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/horizontal-inline.epub",
+    "bytes": 10420,
+    "sha256": "4b35318ff70d28be9d9ffa72f83aa42a26304528ed247d04142ae09733169621"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/horizontal-inline.txt",
+    "bytes": 78,
+    "sha256": "c23b6965ba8be5b1fa4d8749a21afcf132c5c39823626a1add4a9649dfb8eb9c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/image-description.epub",
+    "bytes": 11335,
+    "sha256": "4ffcefc7b9c8b7f4f3dec52a14bef68a318e1dffdf1d0ab5dfbc353c4de1545b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/image-description.txt",
+    "bytes": 167,
+    "sha256": "77a14dfacd2642747c7eabef7708c2e48734f78b572c057f04fdf94285563e62"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/image-html.epub",
+    "bytes": 11342,
+    "sha256": "273ada089f777587507791a17a5a0c13926e8ab16dcc0a2268eaba781cf6f972"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/image-html.txt",
+    "bytes": 186,
+    "sha256": "fd9a08404c6d8b086e7d5e00d2ef7c259aa9f2ba3c24d330576f188c6afe8deb"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/image.epub",
+    "bytes": 11291,
+    "sha256": "f162206bf69458233d84dc96a1cf25efb3ac7b1fbb2026f5290d9ef3e5f7886f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/image.txt",
+    "bytes": 108,
+    "sha256": "948e70493b49cba23828a1068efd37a990b654bd069afc38584a46ad2547a464"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/indent-continuous.epub",
+    "bytes": 10453,
+    "sha256": "616811aca8367dc554eb417159e7b2285d62c8c5bd9b466c0ded1b8fa0616e78"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/indent-continuous.txt",
+    "bytes": 177,
+    "sha256": "c1fa8510f100171e2eb13e5db1ab45ad6f3aae91741817f2f3b1fe59ff113523"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/indent.epub",
+    "bytes": 10517,
+    "sha256": "eb45949d6d6d6cd6db25acd3cd5e05a53a036ee483bee26ccc3bb83d1f84711c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/indent.txt",
+    "bytes": 328,
+    "sha256": "8bacf20b05e54ea1da318d9baddf82bde7bfd684072d94b5b56c8263c79680e3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/inline-end.epub",
+    "bytes": 10477,
+    "sha256": "8a3cce1551789d0bc4fb6d8bde378e0c71c8e894584c87c2028dcb1eb68dadc1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/inline-end.txt",
+    "bytes": 119,
+    "sha256": "facf491f11c925b8b0e6a45c6c6e4374d2507d3a54d05e121816c96bb5742056"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/italic.epub",
+    "bytes": 10417,
+    "sha256": "400126493301f862b62a322a2a376303fa55b86a1a24aeea42c7c3d20bc4ee33"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/italic.txt",
+    "bytes": 84,
+    "sha256": "3b31eef5400ef62dd9068c8315f858d30405edd8139791674a53fbafd33c5c59"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/iteration-voiced.epub",
+    "bytes": 10439,
+    "sha256": "99588d40cb3457feeeaccf2151a2ff2e9938f56b3797eeb5e124a6d52ad17ec8"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/iteration-voiced.txt",
+    "bytes": 54,
+    "sha256": "d76134e3f9ead5ebe90b38f8652deeea7a9f5a8f3f6433172d1e4172514b6099"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/iteration.epub",
+    "bytes": 10436,
+    "sha256": "cb4e770628f0f857bbdb7381ef06c1f393b855f1342036c16976de5dafe623e0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/iteration.txt",
+    "bytes": 48,
+    "sha256": "9ef9204c2c2d13c0aa2f775fce6a645e8fdd110397f931b7ee3309a0dc98a13e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/kaeriten.epub",
+    "bytes": 10421,
+    "sha256": "9ba3a93d48ad6f6889458fdc39024410155d346349f9daf49ae3c7f44480480b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/kaeriten.txt",
+    "bytes": 51,
+    "sha256": "c2f532092f2dd2aa80bd21c4dceba3955ab2561bea694d2073b6e7129698a719"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/kunten-both.epub",
+    "bytes": 10414,
+    "sha256": "e6cb50ed33ebee2b67c03cf1d1d8c8085723709de18b10d4989c8f6a9421bfaa"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/kunten-both.txt",
+    "bytes": 39,
+    "sha256": "218d99ab711f1789993952bad17d9be591783b9c00bc3d828624186c48d9f314"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/link-external.epub",
+    "bytes": 10559,
+    "sha256": "cee7887880f52c6c7dbdbe449de8bbaabec8e3e05fd20c8aaf4f72c4338d4863"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/link-external.txt",
+    "bytes": 227,
+    "sha256": "73c1cd5a02e035f81dffefd3a2e8b47e19c30542246f3250d444714afbcbeea8"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/link-internal.epub",
+    "bytes": 11082,
+    "sha256": "3ccf4cc5060583dc5c1a4522773d1f54320fb6adbec061fb4088921f96c5f20e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/link-internal.txt",
+    "bytes": 287,
+    "sha256": "8128e75ffaeac1aa49d2b7594890e257397083c78b00fb4cb9a5bc132f090f32"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/list-ordered.epub",
+    "bytes": 10764,
+    "sha256": "70ebdcd7e3c47a884346ddb681abd807f65f24e4f835103f275835e071a968c5"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/list-ordered.txt",
+    "bytes": 460,
+    "sha256": "b9055c4ddd1e87eaf4be8160597e8dafa5616e7d2626350b728f0d4b4d51a066"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/list-unordered.epub",
+    "bytes": 10660,
+    "sha256": "c5b7a2fa8d919224601c0bd40154c9d9f2f1e26fa38e57b342052d973347ebb9"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/list-unordered.txt",
+    "bytes": 442,
+    "sha256": "740556bda0b40ff0169266b12febd28254ba6b1b7ec5292192ec145415b4af61"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/literal-brackets.epub",
+    "bytes": 10467,
+    "sha256": "4d149a86b59c5146eff5f7c84173b748bd8c18c1ce698a12df33bc3d14295580"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/literal-brackets.txt",
+    "bytes": 105,
+    "sha256": "8ba3ac9bde6095d4ef65568d9581d729bb462cfdbdb9c5d19a17913ed259bb02"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/mama-ruby.epub",
+    "bytes": 10402,
+    "sha256": "846821770985203fc3b32b125716e0b0972ecb23bd8de726ab6c7476e8d22336"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/mama-ruby.txt",
+    "bytes": 66,
+    "sha256": "b7df20ea0f660c99e23da25319001fc76c5834744d13843708525eb7788b7d2a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/measure.epub",
+    "bytes": 10517,
+    "sha256": "76a102e9012b57853dcd18a20149e19a8f23b0b2944dc4668f15db3d20f64711"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/measure.txt",
+    "bytes": 329,
+    "sha256": "9da4998b5834d3d7dd258961c3df09e514d6859e00767476650d9d9884bfb8a0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/note-reference.epub",
+    "bytes": 10700,
+    "sha256": "f8abab2524ab66651e8bb5ef970ca5eecf08c730f9b84e401ce360a1953d2590"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/note-reference.txt",
+    "bytes": 192,
+    "sha256": "a68a3233c7d25b9f8ff50c97d5ba87faf74e000f015c6d15071d6c0136adf568"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/okurigana.epub",
+    "bytes": 10408,
+    "sha256": "a4dd1fd0d7b756c6778808fed3d1f6a41e50f4174bfc89030214d98bd3dd6512"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/okurigana.txt",
+    "bytes": 45,
+    "sha256": "d4893e4488b00c170528e210ecb26b3c608f668d60e4d78752e5e53c5ef55011"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/page-break.epub",
+    "bytes": 10508,
+    "sha256": "4f53ade7165e73ca4c952d0e725bb31b568b1762ff854974efbe66b8fa943245"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/page-break.txt",
+    "bytes": 197,
+    "sha256": "8d2485318138fbee00b42381a36f568cbaf498975ecf7e3017f196ba0c352d33"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/page-center.epub",
+    "bytes": 10543,
+    "sha256": "bd903e655bf042da2e1d8cfaa22a3608bd97005134e73571683fb2f031495e1a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/page-center.txt",
+    "bytes": 226,
+    "sha256": "96c8bb2ab57daa07c893cf3488123ae669fef7407498f064326f797839d7d865"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/page-recto.epub",
+    "bytes": 10507,
+    "sha256": "cb04ea80ba215b5f4e9bf1d7fc0fc4230d4447fab98a02fda71f1a554966843f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/page-recto.txt",
+    "bytes": 191,
+    "sha256": "fac1fe7b99303100e98e6c41f78e2f3624ca831fec1672a983a40d17b95a8c3c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/page-spread.epub",
+    "bytes": 10508,
+    "sha256": "bfddd739fdfcddced4d7ca5ff856a58797be4297d42a01e33bc0f6f7cb0ad949"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/page-spread.txt",
+    "bytes": 197,
+    "sha256": "5885dbbd366ac4470e34206141328ad08eeb13354aff57130fdaef760a78ee46"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/raise.epub",
+    "bytes": 10450,
+    "sha256": "5926cb8d09a4bce1afcc38c6d18bfbb5af6b24acf22c33c75214f433d82af331"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/raise.txt",
+    "bytes": 140,
+    "sha256": "6fc7ed51eec0f98027a3b84491f95061701b8ead01c8a4bad70d9b5a701dd4a3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/reference-target.epub",
+    "bytes": 11084,
+    "sha256": "69f8f5503a6528cc050a6a4cfb3f7cb0b9847ca404d60fba03cd0e4f134cefd7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/reference-target.txt",
+    "bytes": 287,
+    "sha256": "8128e75ffaeac1aa49d2b7594890e257397083c78b00fb4cb9a5bc132f090f32"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-both.epub",
+    "bytes": 10442,
+    "sha256": "bd314668b08dd2e39b71ddaab0c07d3598029aeccf69e640d40cfd893b5587b5"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-both.txt",
+    "bytes": 111,
+    "sha256": "3ae3775dafab15ea4cbf91b17b634227f250c48eb76f2cbbc5090e8b32822b76"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-explicit.epub",
+    "bytes": 10427,
+    "sha256": "05d96ef25d965766d8b2ef2be215320d76485e770a7262017d2dd5823d5a7737"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-explicit.txt",
+    "bytes": 66,
+    "sha256": "59d3ce36b52dca07e7310d4cdb3227fcf1871aa3d8e1bb114cdf7c4e371067e3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-implicit.epub",
+    "bytes": 10479,
+    "sha256": "b4cb1f6ce5ed3e8cd3045c6d99ce0cfd073e23b67c167d9231617543dd280f56"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-implicit.txt",
+    "bytes": 141,
+    "sha256": "d9576bddf926599ffccc92a2cadc0c0e0690e860965448c1376334261196ad17"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-left.epub",
+    "bytes": 10421,
+    "sha256": "a6b84ce6085677f4a49732f8e3dca9ab4e978b7858306a20faaca49456d1a579"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-left.txt",
+    "bytes": 90,
+    "sha256": "ec35caf8609437fb3c6ef3cfccc4d8c8eafc7176aff15b3be778304560e28000"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-paired-left-note.epub",
+    "bytes": 10429,
+    "sha256": "8e1b4a3e419ed4cd7b4a531b6c3f94f100d063e6baa36cf048ffaea2257437b9"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-paired-left-note.txt",
+    "bytes": 117,
+    "sha256": "792733bd3cd50c0c9099292b7adbaa9199068baae5eb63b8b3076d24feed2c81"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-paired-left.epub",
+    "bytes": 10426,
+    "sha256": "9335bdf21d970f240150d6aee96462db63540ce455aef3f0bdc9a7b2df552896"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-paired-left.txt",
+    "bytes": 117,
+    "sha256": "6aaa349f785ebd090dda755df6166b1a94d8d3544182b1aa3a71564bb9341fa0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-paired-note.epub",
+    "bytes": 10418,
+    "sha256": "66dbf58555f7d2e320c1410dd7ac9fc15c929eb196a9e5787c52ce6f4a17e51f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-paired-note.txt",
+    "bytes": 105,
+    "sha256": "d304ec6a88792c22c3c37684a2ab5649e9e4f5fb32f2772885697c30190089b7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-right.epub",
+    "bytes": 10414,
+    "sha256": "444a796b469969b807fefd0edd9d4ddd029d1f9fa6bfb543b16f629f92192396"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-right.txt",
+    "bytes": 90,
+    "sha256": "010f9dcb1c0c6532178506da0ef3dd9afb9ec7060c8004ec3e6c99366fcd20a0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-target.epub",
+    "bytes": 10414,
+    "sha256": "30f357616cdf542751ae6260455ab28519a7ad8c6ef6697c1cc3f3c18721ba46"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/ruby-target.txt",
+    "bytes": 84,
+    "sha256": "3fc383264aec512a7cec2699d2daea0db46c534a3309a8f9428727a1a07aa745"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/separator-0.epub",
+    "bytes": 10501,
+    "sha256": "eff280e52542378956d03b08d1e988ad3fc7d02f2c14cb6138bbf68abff6c0d8"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/separator-0.txt",
+    "bytes": 274,
+    "sha256": "e6874cd8fb95973cb551bbd9d19bb94c7f3005dc1349377c6447fc38b83815b9"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/separator-1.epub",
+    "bytes": 10499,
+    "sha256": "fede707b77616e8022ebc5f1a0d9e39a585f1742960c8d1495a55220f9895ab5"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/separator-1.txt",
+    "bytes": 274,
+    "sha256": "523f3852ad5f217d8ee7e8a824251f3367f266bd792957a2c0a53cbc417f7329"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/separator-2.epub",
+    "bytes": 10504,
+    "sha256": "c72122f59e4fe975e3df775400aec19f4de7a4c7dae2899871fbf9670462a05b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/separator-2.txt",
+    "bytes": 274,
+    "sha256": "fb211e828127104883e05d4d6a69c3772e2b07ec8dd6992cab24571fc93c68df"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-1.epub",
+    "bytes": 10440,
+    "sha256": "002c96f8ae12cb91ef98a6ed46f95f2b859d6ce1c4447c47a02073c25b024720"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-1.txt",
+    "bytes": 118,
+    "sha256": "551bd5ad7ad7e6a2c45bbd94538bf760b6e5c969d2852d832ee5965a04433ce3"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-2.epub",
+    "bytes": 10440,
+    "sha256": "19114f752d99a08d4d10607752c56ed12d920b26e70d53997c8c68d39f63b496"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-2.txt",
+    "bytes": 118,
+    "sha256": "142c8977f558ff0bc17e30b5cfc0a55c5ff66d6216f60363e0af837be5765176"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-3.epub",
+    "bytes": 10440,
+    "sha256": "06cfa96193f05eca5a98a5962f405f7b09faefd730407bf138672baf70158cf5"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-3.txt",
+    "bytes": 118,
+    "sha256": "da3a2ca646a895c8397eeee424f4a96e384a531d16c8ba25c3cb44825d0e5d1b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-4.epub",
+    "bytes": 10441,
+    "sha256": "e5117429d03a81ca9dc3e6fb1838c9b63ca231a8e211e0f406f80433e28a347f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-4.txt",
+    "bytes": 118,
+    "sha256": "b19b9cd718e51d18ec1e09468ce3c734a0093879dc31e0ee2631bdea151ec173"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-5.epub",
+    "bytes": 10441,
+    "sha256": "ba89366231185402dd7a61933d8b90c3067fb4bdb426239612988ab072e3c4e7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-5.txt",
+    "bytes": 118,
+    "sha256": "421ae478edf477afb49a88fc89a1f53bea63747088b053ab2115aafbde84aa61"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-6.epub",
+    "bytes": 10441,
+    "sha256": "495b3ade4331a95e79e471341aef084879889f072e4863b4012ed2af677fd80f"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-large-6.txt",
+    "bytes": 118,
+    "sha256": "2db2b7aecfcdbc084337605084256c2a33224b7dca6942bcee1aac9c5cc3cefd"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-1.epub",
+    "bytes": 10440,
+    "sha256": "cb34fc0110568fc6eb7e9dda110960ed473128cfdde034d21bfc8ca3f114f01d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-1.txt",
+    "bytes": 118,
+    "sha256": "756e09709bfa63d26300f11971a49d198f88f51ac16e2ef8db419028725600c9"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-2.epub",
+    "bytes": 10441,
+    "sha256": "fb2c8f154eae812b4e4ab8e85aee79bc40c5c975a38de87835ef09b2b5753eae"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-2.txt",
+    "bytes": 118,
+    "sha256": "5916e36b16b776a8414445619136875fef5591ef5bd0ab88dfcba3570722e0a0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-3.epub",
+    "bytes": 10441,
+    "sha256": "829b9eee917ccdeb0a7adcede7b48b259dffabf6913af15c4bfe0525aaef176d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-3.txt",
+    "bytes": 118,
+    "sha256": "c0b576b9e2e552c65994cffef537fb5ef1450c35c735cec61871c95fa8329dee"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-4.epub",
+    "bytes": 10441,
+    "sha256": "98d5a5019bfa0398b40749eef0d045f17be642ca05f77256f35966b2d0f53cc1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-4.txt",
+    "bytes": 118,
+    "sha256": "337804cefba49792cb92673d9e0508ff92994b2c164d0834d1c3b8d0b16684c9"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-5.epub",
+    "bytes": 10441,
+    "sha256": "2ec7c9684aa6df2c81115b5aa9722e4755ef26d04f4656f62629d1fd5d70422c"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-5.txt",
+    "bytes": 118,
+    "sha256": "d338299bfdef10d10f117d7c50c77f73d1f4bc0019a58518512c05812d383a2b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-6.epub",
+    "bytes": 10442,
+    "sha256": "befed3c9aa992e30dea91e7113e905eb2f919b35c44e2c225ac46b21d78b0a9d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/size-small-6.txt",
+    "bytes": 118,
+    "sha256": "57cb14dc12d600d028d257ca3fbe5ec7182f58de2ef0714ec22e9a37f2373b73"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/sub-alias.epub",
+    "bytes": 10409,
+    "sha256": "6792ba8c6a22c215b74eb20d108613f595a1f8118d42ec4b00eb3d82b59e5594"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/sub-alias.txt",
+    "bytes": 96,
+    "sha256": "7f7bd477a6b3c1c469d53a4b95f947d90f84ec32d6c6a95f25d298cddcd522f1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/sub.epub",
+    "bytes": 10405,
+    "sha256": "a5053c913c71e69200d84d2e62d0f77f2ba55bcba47acc7bad7ab676f7a3a8c7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/sub.txt",
+    "bytes": 90,
+    "sha256": "f932e7e33b93bded9efe4ef9f58d9f64ca866e7baa92a2e942052fbafba092e5"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/super-alias.epub",
+    "bytes": 10411,
+    "sha256": "8806ad5b07575fddecf5236170811ad8c7b56dcd58f4463ab2d587df2124cb96"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/super-alias.txt",
+    "bytes": 96,
+    "sha256": "c736af08aa0f29653adc46c1410e8bb5297bfdc3f18781fefc56a993803c4a55"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/super.epub",
+    "bytes": 10408,
+    "sha256": "321c3f55f28114265035f89559229ad4a21f2e938220779178202dda7e991515"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/super.txt",
+    "bytes": 90,
+    "sha256": "694f758aa18a2e42dd9bb962b41f1dd69b4faf48f551eb1481c554ec6d4899de"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/table-header.epub",
+    "bytes": 10647,
+    "sha256": "b4093d020364f9de91c72a7a42d86a241555d57d33ef955024102467e30c3ef0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/table-header.txt",
+    "bytes": 372,
+    "sha256": "ab4d8b0342c84b9e49fa8cd43e8a144c3ad3c6b974d0fec33e75342ebcc6acd1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/table-simple.epub",
+    "bytes": 10631,
+    "sha256": "31e8b2fcd9c466aff1be25e171e51062d948f66b5090fae8aa07ef50e9c9ee36"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/table-simple.txt",
+    "bytes": 348,
+    "sha256": "d040e5081b3ececfd52574602b5be26a1cccd5e119d8e3a2ead0ae66f029804e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/tcy.epub",
+    "bytes": 10398,
+    "sha256": "4ff0516ee96bc292dfc0a843a09f3b60360478cbab1e68eca01d28ce7258edf0"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/tcy.txt",
+    "bytes": 77,
+    "sha256": "b8033a393aa964c37ddd4b613f0d33df83d05f9be7f886955fc052128b0afecd"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/title-page.epub",
+    "bytes": 11492,
+    "sha256": "1a5bf9842d34957dd6eb0b7dd600a0c419daaef1a063b26430beafa3fbeadb8d"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/title-page.txt",
+    "bytes": 296,
+    "sha256": "88059c35a86928cd44be7b408af44a47b3b1e1235c2e0838f65aa92e729178d4"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-0-left.epub",
+    "bytes": 10446,
+    "sha256": "99a569cecce24065bb277a4314d0b20558f06978325c7988fd4fff475bb38711"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-0-left.txt",
+    "bytes": 132,
+    "sha256": "82cbac4535d4fad457a10d527302cf2b9757deef0188b015209e15009d0696d7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-0.epub",
+    "bytes": 10436,
+    "sha256": "1b42d72f99159fe0af48109c421b40b1266ee46d5769fb8adc18e71920be815b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-0.txt",
+    "bytes": 120,
+    "sha256": "dab2b571d9e0658887f2148c90fc4ee9a3b04512fd65f0ec739ceda8b36d1933"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-1-left.epub",
+    "bytes": 10452,
+    "sha256": "ffb13e7d5c336584e70763e58d4fa0d882c36082b0b1636bb83f2788863c31a2"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-1-left.txt",
+    "bytes": 144,
+    "sha256": "7142b88414c71c29d533bc301f4f5175726f23eec9836bf513f33b35f4f9b3cd"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-1.epub",
+    "bytes": 10445,
+    "sha256": "882bb21d359466b41a64b90c92e7bfb1ab5c4aca300c22c991802b2dfec7b385"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-1.txt",
+    "bytes": 132,
+    "sha256": "a4325ae3c31bf3eb339053554f6733afc66434dcd1333986855ed84f474b3445"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-2-left.epub",
+    "bytes": 10452,
+    "sha256": "d62b57e5fd13393ae0b072aae7772b8954a6749d694f8668d6752c1da518b72e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-2-left.txt",
+    "bytes": 132,
+    "sha256": "bf30d1a4294222779096e2c85d6beef06bbe53e414c8ad67def87e190d6ad71e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-2.epub",
+    "bytes": 10445,
+    "sha256": "2a2616f3045da1f10c074d77775e747116a7e87049346cd6b682cd2d80143750"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-2.txt",
+    "bytes": 120,
+    "sha256": "96c5d1c57713daea362548b7fad3c33749d3024114cdeae165f672f1affc8a54"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-3-left.epub",
+    "bytes": 10452,
+    "sha256": "61eb6a15d2935e45361a1992ef916cfe9a30d7f37c40aa90561e34eeb3396ad7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-3-left.txt",
+    "bytes": 132,
+    "sha256": "dd7c733bc1b37d199d7ff9cac94243763254840180347cc9e7e3c48c40577a7e"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-3.epub",
+    "bytes": 10444,
+    "sha256": "2d0296fd353971675935e57d6727810b1b61219bd6a635930b1190b9f77aa91a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-3.txt",
+    "bytes": 120,
+    "sha256": "8091f5432e19fb783f51b7b576c48a1f6fde7b58a8e74ecee409baa69ac2f2cb"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-4-left.epub",
+    "bytes": 10452,
+    "sha256": "ed0a5fd8bcc24f264d1600895168950ce14b8c16077cf8bc0da72fb47e9c4189"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-4-left.txt",
+    "bytes": 132,
+    "sha256": "89557c24dc37c65e196cc258384e75ba7f33cd58b2bc43d4f180f1e470967344"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-4.epub",
+    "bytes": 10444,
+    "sha256": "a8b878df9999ce1e7c845cdaa68d18204e21b8e4f6be1117b12e2e0f3c796021"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/underline-4.txt",
+    "bytes": 120,
+    "sha256": "4e8a26e5fcbfcb2dbea748316269ec32d241f883e087a6b1ba81ebb6923448a1"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/warichu-break.epub",
+    "bytes": 10462,
+    "sha256": "d243e0251387cc601cf049e9b48c65c135c5fb70382bc9a9c29502007470f6ff"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/warichu-break.txt",
+    "bytes": 132,
+    "sha256": "27175b41fc13e5432d8594f73a3eed2f7e0260d22f73523a37a5ec6afc7dd870"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/warichu.epub",
+    "bytes": 10508,
+    "sha256": "27bdb82b725c8f03eeba487f22e4d35cc00344805e9669544f2e947d6982cf94"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/warichu.txt",
+    "bytes": 168,
+    "sha256": "593b502a05e6721dc686d17e208af98034f9d722010efff9183029fbbd91e345"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/SoraEPUB_操作マニュアル.pdf",
+    "bytes": 7900320,
+    "sha256": "a19c5dc0863e3b63502944cb43ba6c4bc47c0767ae1cadf98b3929e9e8adaa14"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/01-empty.png",
+    "bytes": 266697,
+    "sha256": "88e3ee19a618b7ed6d89ab5f6a0c3c50f834405389758f110d00534be7ce956b"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/02-workspace.png",
+    "bytes": 552166,
+    "sha256": "5525160b7c6c95a826dfff656ac0570d1546ac48c248d9aeaee4a2d69b1c0ab3"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/03-toc.png",
+    "bytes": 460762,
+    "sha256": "9101d1e22135622777c42df4c772bff7e44d5a1894d6ca6ff19bdd2e1a1e70a5"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/04-metadata.png",
+    "bytes": 114077,
+    "sha256": "d1394bd0c13a4bfd3a9d84f8be9aded00a8d991db47f866a6d98e0a6fe614a63"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/05-people.png",
+    "bytes": 92698,
+    "sha256": "5345c84229bce28facbeb3a8db83b37a1059dfe7c5d38d0f8824216daa8ab6f1"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/06-details.png",
+    "bytes": 88115,
+    "sha256": "4f11b9767b3ff567262a4c2774e6be890b310105c30c8297e14c0ac918549e33"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/07-colophon.png",
+    "bytes": 256902,
+    "sha256": "d9807cdacff0d19d7fc1862026aadfb6fd1972fec35d664ccbe337df696e46f5"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/08-indent.png",
+    "bytes": 65343,
+    "sha256": "e7a65f5f917e5a9951286f2ba8e360a4a7321b1835ea636376900cd8562b9b4a"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/09-compound.png",
+    "bytes": 133977,
+    "sha256": "dfba371226b715cbe5f94a9f200feff19055c9d268aefcbc72874bdb468bc780"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/10-alignment.png",
+    "bytes": 92225,
+    "sha256": "f63ed1355a3d2afa104756a8e26357824af1de6ed91606942a7ba4582a45f6f6"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/11-separator.png",
+    "bytes": 68118,
+    "sha256": "064054a8a1573d5ef4675ed6c13a8ac5d1f9a3c1f3a30c65be3804d465d595de"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/12-ground.png",
+    "bytes": 74737,
+    "sha256": "172c45b7cb349062c3ae3504f2f1dece7583a95072c23e2b38d6825668a4060a"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/13-note.png",
+    "bytes": 67974,
+    "sha256": "384754fa2e67f6b4a1606fd2a16cdf8934f46a338c6c8805a2ec5d3bb2371d65"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/14-search.png",
+    "bytes": 569933,
+    "sha256": "2b0b9a3c8eebfdcf5bdb7d67572e58121f57e8f56a2433bda2d228ebe1175bd3"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/15-problems.png",
+    "bytes": 331811,
+    "sha256": "b4952817914ed90d1c7c3af6729e9dc327bb746f1993b7d7efd1f1130e3d5f2b"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/16-image-page.png",
+    "bytes": 513229,
+    "sha256": "a250d155d0bb77899f8a69ef47c5d9821fe003720b64752e7f883e4ee1b8114e"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/17-chapter-split.png",
+    "bytes": 207726,
+    "sha256": "3030512f16db2bfc72b729a5f8799a6081569703b257dae591f3868c2644369d"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/18-ruby.png",
+    "bytes": 15441,
+    "sha256": "e1ec7c1c6601e0e5e5d663a47949443072dad3c46981155eb6366820b49d285a"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/19-chapter.png",
+    "bytes": 48208,
+    "sha256": "93a501ac1779ae8bd796e5675d886727152b7d9bd19e0f10aaa6ea8c06d01c81"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/20-size.png",
+    "bytes": 50033,
+    "sha256": "01a987ab63f57f904428d37ce8870d9e42579b37906d3dde5cc46298156d8059"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/21-heading.png",
+    "bytes": 45213,
+    "sha256": "54ae653be83bc8aa330e84847c14e472e6b1b5256da31f554fb4ed881cc8dd04"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/22-note-popup.png",
+    "bytes": 26165,
+    "sha256": "87b6af86025c32f75224de05eb346047663a54d7587c4db22157224749b9e73c"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/23-image-gaiji.png",
+    "bytes": 135824,
+    "sha256": "ed99a5949222e024c6768ffa4636b3880ddded6d904d422697aa3fdda37f4c9f"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/24-reference-target.png",
+    "bytes": 62365,
+    "sha256": "7f3f756cc5fa79178327fa1afd00aa5e3138b3db592312eedaf957e24552e7f3"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/25-internal-link.png",
+    "bytes": 79910,
+    "sha256": "f8f54bb4c904c3d03bd4e02e6a253462d6ee7e35aae647c429bb78dc2d40f354"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/26-external-link.png",
+    "bytes": 86912,
+    "sha256": "a429d0d0565ce288c4dfdb24f71ccfc1442e30f780560a51c5dcfae17e0d0744"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/27-table.png",
+    "bytes": 120060,
+    "sha256": "56465856ffda75742a2c8865d67857a1c33ee98354cc7b053ae68c862cbd64c5"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/28-list-preview.png",
+    "bytes": 493257,
+    "sha256": "4c143507938ffe1c1d60192129cea7339d9b14fcc38f939967bdfc6916336ba6"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/29-multiline-heading.png",
+    "bytes": 264160,
+    "sha256": "d3d5d18ec8a250d82e4672ef1c4a17473e759068dfe7b79146010900809e6137"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/30-multiline-caption.png",
+    "bytes": 422399,
+    "sha256": "0c3334bc941c747b2712e24a5890dec56603b2818e447ccf5df90ae07b210801"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/31-table-preview.png",
+    "bytes": 356024,
+    "sha256": "5303df15d3f3f41a60ca2df4bf034aa9a91b12e348bd491277651b3e1767e3bc"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/32-link-destination.png",
+    "bytes": 400931,
+    "sha256": "82b81d2768370a6498c16b41f3155f655d9a14dfb1ba10af79bc4522be752bcc"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/app-icon.svg",
+    "bytes": 808,
+    "sha256": "a70fe52b0e937a7a73747fd9e02c4832573a9ba92be26fde81bb65c460663368"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/apple-touch-icon.png",
+    "bytes": 5903,
+    "sha256": "a7b5efe7e8a4ae403d0720defefcd8248dd053b129ad6bc9e7d6a0bc22675fad"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/guide.css",
+    "bytes": 17588,
+    "sha256": "61f2e0d36bbbc8fe1c61a0d20884a21fa27bdf71593deefcf94c9e6132d4d950"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/assets/guide.js",
+    "bytes": 3137,
+    "sha256": "4a86067d73d794a46dd5812efba5b6920100e1e9126ffe5b801919f055978511"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/index.html",
+    "bytes": 110156,
+    "sha256": "e261ba736085475c63da7c77cda33e54c4221d2c56c4189504d0d885d8da4142"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/samples/gaiji.png",
+    "bytes": 752,
+    "sha256": "67e1999540e43b9e4cbf1f92015809ebea71241da7d55ab202be0a882b934ce6"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/samples/garden.png",
+    "bytes": 5587,
+    "sha256": "0a47cb2d1995d89668d14198f60d466706931385d1dcd65c81bd1ad4b38cbc3f"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/samples/manuscript.txt",
+    "bytes": 885,
+    "sha256": "3f35b5a8017846469a462f0c1c131f76959cf365dc31650348b77df7b1555145"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/samples/朝の庭.epub",
+    "bytes": 13255,
+    "sha256": "c9b3132c49c27e5cc38c290654d87421979b64a9dde18fb9d402927932fd9f45"
+  },
+  {
+    "path": "SoraEPUB_User_Manual/samples/朝の庭.sora",
+    "bytes": 80072,
+    "sha256": "6af3258bc4c44579154a077b99053a3948997d775c671974f182eb04ddec7162"
+  },
+  {
+    "path": "THIRD_PARTY_NOTICES.txt",
+    "bytes": 2749,
+    "sha256": "1b2e9e6fbae41b5478d1d390f29f13b7c79e04b3c3a1beb13a0304a4e2223d9b"
+  },
+  {
+    "path": "Verification/annotation-verification.json",
+    "bytes": 114520,
+    "sha256": "2cf05d7cc095c3ad70c9c585a8a664797d1535b19c864d6c7ec1f157723e0b0a"
+  },
+  {
+    "path": "Verification/index.html",
+    "bytes": 79483,
+    "sha256": "278656f2d914dd0cfa2fed24015009b51fa81a647d6514a39f2010af5bc79773"
+  },
+  {
+    "path": "Verification/validation.json",
+    "bytes": 952,
+    "sha256": "1dbf79756e627b0c833715a2cce6d86d6e451c73adf3974173c455c3f0714245"
+  },
+  {
+    "path": "assets/app-icon.svg",
+    "bytes": 808,
+    "sha256": "a70fe52b0e937a7a73747fd9e02c4832573a9ba92be26fde81bb65c460663368"
+  },
+  {
+    "path": "assets/apple-touch-icon.png",
+    "bytes": 5903,
+    "sha256": "a7b5efe7e8a4ae403d0720defefcd8248dd053b129ad6bc9e7d6a0bc22675fad"
+  },
+  {
+    "path": "assets/home.css",
+    "bytes": 1884,
+    "sha256": "af1caffe7e50447d141721e3dd1932789ac0d4e33642f813a32c7c70673245c6"
+  },
+  {
+    "path": "index.html",
+    "bytes": 3625,
+    "sha256": "bd412de6e2c48319e390377bf7dda6467e3769f5b418e129953f9ade2769df64"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "version": "0.9.0",
+  "date": "2026-11-28",
+  "html_pages": 4,
+  "png_images": 208,
+  "sample_epubs": 133,
+  "pdfs": [
+    {
+      "book": "SoraEPUB_Annotation_Reference",
+      "pages": 149,
+      "external_links": 9,
+      "local_file_links": 0
+    },
+    {
+      "book": "SoraEPUB_User_Manual",
+      "pages": 77,
+      "external_links": 0,
+      "local_file_links": 0
+    }
+  ],
+  "annotations": 132,
+  "core_input_examples": 593,
+  "core_tests": 237,
+  "javascript_tests": 58,
+  "recovery_store_tests": 8,
+  "browser_regression_tests": 3,
+  "semantic_checks": 31,
+  "epubcheck_books": 134,
+  "epubcheck": "5.4.0 / all passed",
+  "mobile_tablet_views": 28,
+  "offline_verified": true,
+  "github_project_subpath_verified": true,
+  "scope": "ブラウザの画面幅・タッチ操作エミュレーションで検証。スマートフォン実機・ネイティブ標準ダイアログ・全読書アプリの再試験とは区別します。"
+}

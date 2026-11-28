@@ -1,0 +1,6 @@
+{
+  "identifier": "main-window",
+  "description": "ローカル編集画面の終了イベントを扱う",
+  "windows": ["main", "document-*", "preview-*"],
+  "permissions": ["core:default"]
+}
