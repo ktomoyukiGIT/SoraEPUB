@@ -1,5 +1,9 @@
 # SoraEPUB
 
+<p align="center">
+  <img src="desktop/app-icon.svg" alt="SoraEPUBのアプリアイコン" width="320" height="320">
+</p>
+
 **日本語の本を、ここから。**
 
 青空文庫形式の原稿を編集し、縦書き・横書きのEPUB 3へ書き出す日本語EPUB制作エディタです。現在のバージョンは **0.9.0（公開ベータ）** です。
