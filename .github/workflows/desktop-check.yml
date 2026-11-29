@@ -2,7 +2,7 @@ name: デスクトップのOS別検証
 on:
   workflow_dispatch:
   push:
-    branches: [main, "codex/cross-platform-*"]
+    branches: [main, "codex/cross-platform-*", "codex/editor-drag-*"]
     paths-ignore: ['docs/**', '**/*.md']
   pull_request:
     paths-ignore: ['docs/**', '**/*.md']
@@ -55,6 +55,11 @@ jobs:
           python -m unittest discover -s tests -p test_desktop_build.py
       - name: 専用画面の準備
         run: node tools/prepare_desktop.mjs
+      - name: 編集画面のマウス操作（macOS・Windows）
+        if: runner.os != 'Linux'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/soraepub-editor-tests" --no-save --package-lock=false playwright-core@1.56.1
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/soraepub-editor-tests/node_modules/playwright-core" node tests/editor_drag.browser.cjs
       - name: デスクトップRustの試験
         run: cargo test --manifest-path desktop/src-tauri/Cargo.toml --offline --locked
       - name: 現在のOS用アプリをビルド

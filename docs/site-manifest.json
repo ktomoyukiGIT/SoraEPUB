@@ -2437,7 +2437,7 @@
   {
     "path": "THIRD_PARTY_NOTICES.txt",
     "bytes": 2749,
-    "sha256": "1b2e9e6fbae41b5478d1d390f29f13b7c79e04b3c3a1beb13a0304a4e2223d9b"
+    "sha256": "8e995105ef0044ebb01b6ab24f453b5e927e488adcffb1f4f7aa910f68f074d8"
   },
   {
     "path": "Verification/annotation-verification.json",
@@ -2471,7 +2471,7 @@
   },
   {
     "path": "index.html",
-    "bytes": 3863,
-    "sha256": "c71bcbb6aaac5009ba773d008a88b2608443dc8a05b9a2c89f87f52f4993017f"
+    "bytes": 4005,
+    "sha256": "25d1b73bddca440e966d65d244507b797f7f648364fbacabb08a6639d03237ea"
   }
 ]

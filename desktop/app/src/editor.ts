@@ -2,7 +2,7 @@
 import { EditorState, RangeSetBuilder, StateEffect, StateField, Compartment } from '@codemirror/state';
 import {
   Decoration, DecorationSet, EditorView, MatchDecorator, ViewPlugin, ViewUpdate, WidgetType,
-  panels, drawSelection, highlightActiveLine, highlightActiveLineGutter, highlightSpecialChars, keymap, lineNumbers,
+  panels, drawSelection, dropCursor, highlightActiveLine, highlightActiveLineGutter, highlightSpecialChars, keymap, lineNumbers,
 } from '@codemirror/view';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
 import { highlightSelectionMatches, search, searchKeymap } from '@codemirror/search';
@@ -80,6 +80,7 @@ export function createEditor(parent: HTMLElement, hooks: EditorHooks, extraKeys:
       highlightActiveLine(),
       history(),
       drawSelection(),
+      dropCursor(),
       highlightSpecialChars({
         render: (code, description, placeholder) => {
           if (code === 12) return new FormFeed().toDOM();

@@ -1,3 +1,4 @@
+import { protectFileDrops } from './editor-drag';
 import { createWorkspaceState } from './workspace-state';
 import { createPreviewController } from './preview-controller';
 import { createProjectController } from './project-controller';
@@ -64,6 +65,7 @@ function changed() {
         status('原稿が変わりました。更新を押してください');
 }
 // エディタとコントローラーの接続
+protectFileDrops(window);
 const editor = createEditor($('editor'), { onChange: changed, onCursor: cursor }, [{ key: 'Mod-s', run: () => {
             save();
             return true;

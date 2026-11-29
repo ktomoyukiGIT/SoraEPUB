@@ -316,6 +316,7 @@ pub(crate) fn new_document(app: tauri::AppHandle) -> Result<String, String> {
     static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
     let label = format!("document-{}", NEXT.fetch_add(1, Ordering::Relaxed));
     tauri::WebviewWindowBuilder::new(&app, &label, tauri::WebviewUrl::App("index.html".into()))
+        .disable_drag_drop_handler()
         .title("名称未設定 — SoraEPUB")
         .inner_size(1440., 940.)
         .min_inner_size(1100., 700.)
