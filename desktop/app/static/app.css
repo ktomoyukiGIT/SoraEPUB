@@ -86,6 +86,7 @@ button.pal kbd { font: 11px var(--mono); color: var(--muted); }
 
 #editor { flex: 1; min-height: 0; overflow: hidden; background: var(--panel); }
 #editor .cm-editor { height: 100%; }
+#editor .cm-dropCursor { border-left: 2px solid var(--accent); }
 #editor .cm-scroller { font-family: var(--font); line-height: 1.75; }
 .cm-editor .cm-content { padding: 10px 0; }
 .cm-editor .cm-line { padding: 0 14px 0 8px; }

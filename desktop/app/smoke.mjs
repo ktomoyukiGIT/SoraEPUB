@@ -35,7 +35,7 @@ for(const copy of [false,true]){
  const data=new DataTransfer();v.contentDOM.dispatchEvent(new DragEvent('dragstart',{dataTransfer:data,bubbles:true,cancelable:true}));
  const point=v.coordsAtPos(v.state.doc.length);if(!point)throw Error('ドラッグ先の座標');
  const eventArgs={dataTransfer:data,bubbles:true,cancelable:true,clientX:point.left+1,clientY:(point.top+point.bottom)/2,...(copy?(/Mac/.test(navigator.platform)?{altKey:true}:{ctrlKey:true}):{})};
- v.contentDOM.dispatchEvent(new DragEvent('dragover',eventArgs));v.contentDOM.dispatchEvent(new DragEvent('drop',eventArgs));v.contentDOM.dispatchEvent(new DragEvent('dragend',{dataTransfer:data,bubbles:true}));
+ v.contentDOM.dispatchEvent(new DragEvent('dragover',eventArgs));await wait(40);const marker=document.querySelector('.cm-dropCursor');if(!marker||marker.getBoundingClientRect().height<=0||parseFloat(getComputedStyle(marker).borderLeftWidth)<2)throw Error('ドラッグ挿入位置の目印');v.contentDOM.dispatchEvent(new DragEvent('drop',eventArgs));v.contentDOM.dispatchEvent(new DragEvent('dragend',{dataTransfer:data,bubbles:true}));
  const expected=(copy?editorDragSource:editorDragSource.slice(0,from)+editorDragSource.slice(to))+selected;
  if(v.state.doc.toString()!==expected)throw Error('文字ドラッグの移動/コピー');
  window.dispatchEvent(new CustomEvent('soraepub-menu',{detail:'undo'}));if(v.state.doc.toString()!==editorDragSource)throw Error('文字ドラッグの一括Undo');
