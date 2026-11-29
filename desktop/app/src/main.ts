@@ -334,10 +334,10 @@ for (const [category, items] of groups) {
         const key = document.createElement('span');
         key.className = 'key';
         const code = item.shortcut === false ? undefined : codes[item.action === 'image-gaiji' ? palette.filter(p => p.shortcut !== false).length - 1 : shortcut++];
-        key.textContent = item.label === 'ルビ' ? '⌘R' : code ? '⌃⌥' + code.replace('Digit', '').replace('Key', '') : '';
+        key.textContent = item.label === 'ルビ' ? (/Mac/.test(navigator.platform) ? '⌘R' : 'Ctrl+R') : code ? (/Mac/.test(navigator.platform) ? '⌃⌥' : 'Ctrl+Alt+') + code.replace('Digit', '').replace('Key', '') : '';
         if (code)
             document.addEventListener('keydown', e => {
-                if (!e.isComposing && !document.querySelector('dialog[open]') && e.ctrlKey && e.altKey && e.code === code) {
+                if (!e.isComposing && !document.querySelector('dialog[open]') && e.ctrlKey && e.altKey && !e.getModifierState('AltGraph') && e.code === code) {
                     e.preventDefault();
                     b.click();
                 }

@@ -1,5 +1,6 @@
 """実表示確認用の縦横2冊を生成。毎回別のUUID/確認コード/ファイル名を使用し、既存の本を上書きしない。"""
 from pathlib import Path
+from desktop_paths import cargo_cache
 from datetime import datetime,timezone
 import json,uuid,hashlib,subprocess,os,tomllib
 from PIL import Image,ImageDraw,ImageFont
@@ -7,9 +8,12 @@ root=Path(__file__).resolve().parents[1]
 version=tomllib.loads((root/'crates/soraepub-core/Cargo.toml').read_text())['package']['version']
 batch=uuid.uuid4().hex[:8];out=root/'reader-check'/f'{datetime.now():%Y%m%d}-{batch}';out.mkdir(parents=True,exist_ok=False)
 assets=out/'images';assets.mkdir();records=out/'validation';records.mkdir()
-fontpath='/System/Library/Fonts/Supplemental/Arial.ttf'
+font_candidates = [os.environ.get('SORAEPUB_READER_FONT', ''), '/System/Library/Fonts/Supplemental/Arial.ttf', str(Path(os.environ.get('WINDIR', 'C:/Windows'))/'Fonts/arial.ttf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf']
+fontpath = next((p for p in font_candidates if p and Path(p).is_file()), None)
+def reader_font(size):
+    return ImageFont.truetype(fontpath, size) if fontpath else ImageFont.load_default()
 def diagram(name,size,title,code):
- im=Image.new('RGB',size,'#fffdf4');d=ImageDraw.Draw(im);w,h=size;unit=min(w,h);font=ImageFont.truetype(fontpath,max(12,unit//10));small=ImageFont.truetype(fontpath,max(10,unit//18));pad=max(4,unit//30)
+ im=Image.new('RGB',size,'#fffdf4');d=ImageDraw.Draw(im);w,h=size;unit=min(w,h);font=reader_font(max(12,unit//10));small=reader_font(max(10,unit//18));pad=max(4,unit//30)
  d.rectangle((pad,pad,w-pad-1,h-pad-1),outline='#172d3b',width=max(2,unit//80))
  for (x,y,color,n) in [(pad*2,pad*2,'#c74646','1'),(w-pad*2-unit//5,pad*2,'#247b83','2'),(pad*2,h-pad*2-unit//5,'#bd8b25','3'),(w-pad*2-unit//5,h-pad*2-unit//5,'#4c5eaf','4')]:
   d.rectangle((x,y,x+unit//5,y+unit//5),fill=color);d.text((x+pad,y),n,font=font,fill='white')
@@ -18,7 +22,7 @@ def diagram(name,size,title,code):
 diagram('door.png',(800,500),'CHAPTER D',batch)
 diagram('wide.png',(1200,400),'WIDE 3 : 1',batch)
 diagram('tall.png',(400,800),'TALL 1 : 2',batch)
-im=Image.new('RGB',(120,120),'white');d=ImageDraw.Draw(im);d.rectangle((4,4,115,115),outline='black',width=5);d.text((60,60),'G',font=ImageFont.truetype(fontpath,88),fill='black',anchor='mm');im.save(assets/'gaiji.png')
+im=Image.new('RGB',(120,120),'white');d=ImageDraw.Draw(im);d.rectangle((4,4,115,115),outline='black',width=5);d.text((60,60),'G',font=reader_font(88),fill='black',anchor='mm');im.save(assets/'gaiji.png')
 source='''［＃章：A 読み始めと識別］
 A1 確認コードと使い方［＃「A1 確認コードと使い方」は中見出し］
 これはSoraEPUBの実表示を確認するための自作原稿です。確認コードは「{code}」、組方向は「{direction}」、生成版は「{version}」です。
@@ -137,7 +141,7 @@ source=source.replace('【最後の本文】',number_source+'【最後の本文�
 # 通常行に参照先を独立配置する（案内文の末尾へ紛れ込ませない）。
 source=source.replace('図版と表から戻るリンクも用意しています。［＃参照先：start］','図版と表から戻るリンクも用意しています。')
 files=[]
-env=dict(os.environ,CARGO_HOME='/tmp/soraepub-cargo')
+env=dict(os.environ,CARGO_HOME=cargo_cache())
 for mode,direction,slug in [('vertical_rl','縦書き','Vertical'),('horizontal_tb','横書き','Horizontal')]:
  uid=uuid.uuid4();token=uid.hex[:8];name=f'SoraEPUB-ReaderCheck-{slug}-{token}';title=f'SoraEPUB 実表示確認・{direction} {token}'
  text=source.format(code=token,direction=direction,version=version)

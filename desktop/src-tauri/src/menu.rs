@@ -19,7 +19,7 @@ pub(crate) fn install_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
             &item("recover", "作業バックアップから復旧…", None)?,
             &item("export", "EPUBを書き出す…", Some("CmdOrCtrl+Shift+E"))?,
             &P::separator(app)?,
-            &P::close_window(app, Some("ウィンドウを閉じる"))?,
+            &item("close", "ウィンドウを閉じる", Some("CmdOrCtrl+W"))?,
         ],
     )?;
     let edit = Submenu::with_items(
@@ -38,7 +38,7 @@ pub(crate) fn install_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
             &item("find", "検索・置換…", Some("CmdOrCtrl+F"))?,
         ],
     )?;
-    // 同じパレット定義からmacOSメニューを作り、項目と入力条件を一致させる。
+    // 同じパレット定義からメニューを作り、項目と入力条件を一致させる。
     let annotations = Submenu::new(app, "注記", true)?;
     let palette: Vec<serde_json::Value> =
         serde_json::from_str(include_str!("../../app/src/palette.json")).expect("同梱注記パレット");
@@ -72,10 +72,11 @@ pub(crate) fn install_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
         "ウィンドウ",
         true,
         &[
-            &P::minimize(app, Some("しまう"))?,
-            &P::maximize(app, Some("拡大／縮小"))?,
+            &item("minimize", "最小化", None)?,
+            &item("maximize", "最大化／元に戻す", None)?,
         ],
     )?;
+    #[cfg(target_os = "macos")]
     let application = Submenu::with_items(
         app,
         "SoraEPUB",
@@ -87,10 +88,26 @@ pub(crate) fn install_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
             &item("quit", "SoraEPUBを終了", Some("CmdOrCtrl+Q"))?,
         ],
     )?;
+    #[cfg(target_os = "macos")]
     app.set_menu(Menu::with_items(
         app,
         &[&application, &file, &edit, &annotations, &view, &windows],
     )?)?;
+    #[cfg(not(target_os = "macos"))]
+    {
+        file.append(&P::separator(app)?)?;
+        file.append(&item("quit", "終了", Some("Ctrl+Q"))?)?;
+        let help = Submenu::with_items(
+            app,
+            "ヘルプ",
+            true,
+            &[&P::about(app, Some("SoraEPUBについて"), None)?],
+        )?;
+        app.set_menu(Menu::with_items(
+            app,
+            &[&file, &edit, &annotations, &view, &windows, &help],
+        )?)?;
+    }
     Ok(())
 }
 
@@ -109,6 +126,27 @@ pub(crate) fn handle_event(app: &tauri::AppHandle, event: tauri::menu::MenuEvent
         .values()
         .find(|w| w.is_focused().unwrap_or(false))
     {
+        match action {
+            "close" => {
+                let _ = focused.close();
+                return;
+            }
+            "minimize" => {
+                let _ = focused.minimize();
+                return;
+            }
+            "maximize" => {
+                let _ = focused.is_maximized().and_then(|max| {
+                    if max {
+                        focused.unmaximize()
+                    } else {
+                        focused.maximize()
+                    }
+                });
+                return;
+            }
+            _ => {}
+        }
         let w = if let Some(owner) = focused.label().strip_prefix("preview-") {
             app.get_webview_window(owner)
                 .unwrap_or_else(|| focused.clone())

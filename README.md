@@ -28,7 +28,7 @@
 
 ## ビルドと起動
 
-### macOSアプリ
+### デスクトップアプリ（macOS・Windows・Linux）
 
 [ビルド手順](desktop/README.md)に従って依存を準備し、アプリをビルドしてください。起動前に、使用中の原稿を保存して旧アプリを終了してください。
 
@@ -37,23 +37,25 @@
 Rust 1.89以降を用意し、リポジトリのルートで実行します。初回の依存取得にはネットワーク接続が必要です。
 
 ```sh
-CARGO_HOME=/tmp/soraepub-cargo cargo fetch --locked
-CARGO_HOME=/tmp/soraepub-cargo cargo run --offline --locked -p soraepub-core --example gui
+cargo fetch --locked
+cargo run --offline --locked -p soraepub-core --example gui
 ```
+
+上のコマンドは各OSで共通です。CARGO_HOMEの準備はビルド手順に従ってください。
 
 起動後に http://127.0.0.1:4317/ を開きます。終了は起動したターミナルでCtrl+Cです。
 
 CLIでUTF-8の原稿を変換する場合：
 
 ```sh
-CARGO_HOME=/tmp/soraepub-cargo cargo run --offline --locked -p soraepub-core --example convert -- input.txt output.epub ./images
+cargo run --offline --locked -p soraepub-core --example convert -- input.txt output.epub ./images
 ```
 
 画像フォルダの指定は省略可能で、省略時は原稿と同じフォルダを参照します。画像が不足する場合は出力を中止します。
 
 ## 公開ベータの対象と制限
 
-手元の動作確認はmacOS Intelで実施しています。専用アプリの最低OS設定はmacOS 13です。Apple Silicon・Windowsでの動作は今回の確認対象に含めません。
+macOS・Windows・Linuxを対象にしています。OSごとの前提とビルド方法は[ビルド手順](desktop/README.md)を参照してください。macOS Intelでは手元の確認を実施しています。OS別のビルド・試験は[自動検証](https://github.com/ktomoyukiGIT/SoraEPUB/actions/workflows/desktop-check.yml)の結果を参照してください。Windows/Linuxの実機操作や、すべてのCPU構成での動作を確認済みとするものではありません。
 
 すべての青空文庫注記や複雑な表には対応していません。読書アプリによって表示が異なります。プレビューは読書端末の物理的なページ数を示しません。ブラウザ版のEPUB出力リクエストには32MBの制限があります。
 

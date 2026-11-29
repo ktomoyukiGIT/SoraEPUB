@@ -3,12 +3,16 @@
 --start → --crash-restart → 復旧する/保存先を選択 → --verify
 通常のユーザー原稿・サーバー・アプリには触れない。
 """
-import argparse,hashlib,json,os,signal,subprocess,time,fcntl
+import argparse,hashlib,json,os,signal,subprocess,time,sys
+if os.name == 'nt':
+ raise SystemExit('この強制終了の手動試験補助はmacOS/Linux専用です。通常の復旧処理の単体試験は全OSで実行できます。')
+import fcntl
 from pathlib import Path
+from desktop_paths import desktop_binary
 root=Path(__file__).resolve().parents[1];out=root/'target/recovery-native';out.mkdir(exist_ok=True)
 parser=argparse.ArgumentParser(description=__doc__);group=parser.add_mutually_exclusive_group(required=True)
 for flag in ['start','crash-restart','verify']:group.add_argument('--'+flag,action='store_true')
-args=parser.parse_args();latest=out/'latest.json';binary=root/'target/desktop/debug/bundle/macos/SoraEPUB.app/Contents/MacOS/soraepub-desktop'
+args=parser.parse_args();latest=out/'latest.json';binary=desktop_binary(root)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def launch(meta,phase):
  folder=Path(meta['folder']);env=dict(os.environ,SORAEPUB_TEST_RECOVERY_DIR=str(folder/'recovery'),SORAEPUB_TEST_RECOVERY_PHASE=phase,SORAEPUB_TEST_RECOVERY_REPORT=str(folder/f'{phase}-report.json'),SORAEPUB_TEST_GEOMETRY=str(folder/'geometry'),SORAEPUB_TEST_PROJECT=meta['original'],SORAEPUB_SMOKE_PROJECT=str(folder/'SavedAs.sora'))

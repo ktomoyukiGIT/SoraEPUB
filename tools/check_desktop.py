@@ -4,6 +4,7 @@ import hashlib
 import tomllib
 import os
 from pathlib import Path
+from desktop_paths import desktop_binary, cargo_cache
 import platform
 import shutil
 import subprocess
@@ -15,13 +16,13 @@ def command(*args):
     return {'available': result.returncode == 0, 'detail': (result.stdout.strip() or result.stderr.strip()).splitlines()[0] if (result.stdout.strip() or result.stderr.strip()) else ''}
 
 root = Path(__file__).resolve().parents[1]
-cargo_home = Path(os.environ.get('CARGO_HOME', Path.home()/'.cargo'))
-version=tomllib.loads((root/'crates/soraepub-core/Cargo.toml').read_text())['package']['version']
-binary=root/'target/desktop/debug/bundle/macos/SoraEPUB.app/Contents/MacOS/soraepub-desktop'
+cargo_home = Path(cargo_cache())
+version=tomllib.loads((root/'crates/soraepub-core/Cargo.toml').read_text(encoding='utf-8'))['package']['version']
+binary=desktop_binary(root)
 result_path=root/'target/desktop-smoke-result.json'
 verified=False
 if binary.is_file() and result_path.is_file():
-    result=json.loads(result_path.read_text())
+    result=json.loads(result_path.read_text(encoding='utf-8'))
     verified=result.get('ok') is True and result.get('version')==version and result.get('binary_sha256')==hashlib.sha256(binary.read_bytes()).hexdigest()
 report = {
     'platform': platform.system(), 'architecture': platform.machine(),
@@ -34,6 +35,6 @@ report = {
     'native_app_implemented': (root/'desktop/src-tauri/src/main.rs').is_file(),
     'native_bundle_exists': binary.is_file(),
     'native_smoke_verified': verified,
-    'next': ['実ダイアログによる読込/保存/画像フォルダ/未保存終了の通し確認', '大容量/一冊の確認', 'release/他Mac・署名/配布条件の確認'],
+    'next': ['実ダイアログによる読込/保存/画像フォルダ/未保存終了の通し確認', '大容量/一冊の確認', 'Windows/Linux/他CPUでのネイティブ起動・IME・復旧の実操作確認'],
 }
 print(json.dumps(report, ensure_ascii=False, indent=2))

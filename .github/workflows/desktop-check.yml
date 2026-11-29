@@ -1,0 +1,68 @@
+name: デスクトップのOS別検証
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "codex/cross-platform-*"]
+    paths-ignore: ['docs/**', '**/*.md']
+  pull_request:
+    paths-ignore: ['docs/**', '**/*.md']
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, windows-2022, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      CARGO_HOME: ${{ runner.temp }}/soraepub-cargo
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target/desktop
+      PYTHONUTF8: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      WEBKIT_DISABLE_COMPOSITING_MODE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Linuxのシステム依存
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libxdo-dev xvfb xdg-utils fonts-noto-cjk
+      - name: 固定依存の取得
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          npm ci --prefix desktop
+          cargo fetch --locked
+          cargo fetch --locked --manifest-path desktop/src-tauri/Cargo.toml
+      - name: コア・JavaScript・ビルド手順の試験
+        run: |
+          cargo test --workspace --all-targets --offline --locked
+          node --test tests/*.test.mjs
+          python -m unittest discover -s tests -p test_desktop_build.py
+      - name: 専用画面の準備
+        run: node tools/prepare_desktop.mjs
+      - name: デスクトップRustの試験
+        run: cargo test --manifest-path desktop/src-tauri/Cargo.toml --offline --locked
+      - name: 現在のOS用アプリをビルド
+        run: python tools/build_desktop.py
+      - name: Linux WebView・保存・EPUB接続
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python tools/test_desktop.py --timeout 180
+      - name: macOS・Windows WebView・保存・EPUB接続
+        if: runner.os != 'Linux'
+        run: python tools/test_desktop.py --timeout 180
+# 実行形式やインストーラーのアップロード・リリース作成は行わない。

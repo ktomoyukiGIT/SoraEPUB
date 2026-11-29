@@ -36,9 +36,13 @@ fn private_dir(path: &Path) -> Result<(), String> {
 }
 fn atomic(path: &Path, data: &[u8]) -> Result<(), String> {
     crate::files::atomic_write(path, data).map_err(error)?;
+    // Windowsでは通常のFile::openでディレクトリを開けない。
+    // 本体の同期はatomic_writeで全OS実施し、Unixでは親ディレクトリも同期する。
+    #[cfg(unix)]
     File::open(path.parent().ok_or("保存先なし")?)
         .and_then(|f| f.sync_all())
-        .map_err(error)
+        .map_err(error)?;
+    Ok(())
 }
 fn piece(s: &str) -> bool {
     !s.is_empty() && s.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-')

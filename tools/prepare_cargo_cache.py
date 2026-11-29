@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from desktop_paths import cargo_cache
 import shutil
 import tempfile
 import tomllib
@@ -54,7 +55,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--download-missing', action='store_true')
     args = parser.parse_args()
-    cargo_home = Path(os.environ.get('CARGO_HOME', '/tmp/soraepub-cargo'))
+    cargo_home = Path(cargo_cache())
     persistent = ROOT / '.local-cache/cargo/registry'
     target = cargo_home / 'registry'
     user_registry = Path.home() / '.cargo/registry'

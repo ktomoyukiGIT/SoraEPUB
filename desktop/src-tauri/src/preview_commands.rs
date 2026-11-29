@@ -25,11 +25,56 @@ pub(crate) fn open_external(url: String) -> Result<(), String> {
     if !soraepub_core::links::valid_external_url(&url) {
         return Err("HTTP(S)のURLを指定してください".into());
     }
-    let status = std::process::Command::new("/usr/bin/open")
-        .arg("--")
-        .arg(url)
-        .status()
-        .map_err(|e| e.to_string())?;
+    launch_external(&url)
+}
+
+#[cfg(target_os = "windows")]
+fn launch_external(url: &str) -> Result<(), String> {
+    use std::{ffi::c_void, os::windows::ffi::OsStrExt, ptr};
+    #[link(name = "shell32")]
+    extern "system" {
+        fn ShellExecuteW(
+            window: *mut c_void,
+            operation: *const u16,
+            file: *const u16,
+            parameters: *const u16,
+            directory: *const u16,
+            show: i32,
+        ) -> *mut c_void;
+    }
+    let url: Vec<u16> = std::ffi::OsStr::new(url)
+        .encode_wide()
+        .chain(Some(0))
+        .collect();
+    // 検証済みHTTP(S) URLを既定アプリへ渡す。コマンドシェルを経由しない。
+    let result = unsafe {
+        ShellExecuteW(
+            ptr::null_mut(),
+            ptr::null(),
+            url.as_ptr(),
+            ptr::null(),
+            ptr::null(),
+            1,
+        )
+    };
+    if result as isize > 32 {
+        Ok(())
+    } else {
+        Err("既定のブラウザで開けませんでした".into())
+    }
+}
+
+#[cfg(not(target_os = "windows"))]
+fn launch_external(url: &str) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    let mut command = {
+        let mut c = std::process::Command::new("/usr/bin/open");
+        c.arg("--");
+        c
+    };
+    #[cfg(not(target_os = "macos"))]
+    let mut command = std::process::Command::new("xdg-open");
+    let status = command.arg(url).status().map_err(|e| e.to_string())?;
     if status.success() {
         Ok(())
     } else {
