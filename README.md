@@ -30,7 +30,11 @@
 
 ### デスクトップアプリ（macOS・Windows・Linux）
 
-[ビルド手順](desktop/README.md)に従って依存を準備し、アプリをビルドしてください。起動前に、使用中の原稿を保存して旧アプリを終了してください。
+[OS別の詳しいビルド手順](desktop/README.md)に、必要なソフトの導入からソース取得・依存の準備・ビルド・起動まで記載しています。
+
+[macOS](desktop/README.md#macos) / [Windows](desktop/README.md#windows) / [Linux（Ubuntu）](desktop/README.md#linux) / [最適化版](desktop/README.md#release) / [エラー対処](desktop/README.md#troubleshooting)
+
+起動前に、使用中の原稿を保存して旧アプリを終了してください。
 
 ### ローカルブラウザ版・変換CLI
 
