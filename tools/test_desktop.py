@@ -26,7 +26,11 @@ except subprocess.TimeoutExpired:
  raise SystemExit('専用アプリ試験が時間内に完了しませんでした。target/desktop-smoke.logを確認してください。')
 output=(out/'desktop-smoke.log').read_text(encoding='utf-8')
 reports=[line.removeprefix('SORAEPUB_SMOKE_REPORT ') for line in output.splitlines() if line.startswith('SORAEPUB_SMOKE_REPORT ')]
-if result.returncode or not reports:raise SystemExit('専用アプリ試験失敗。target/desktop-smoke.logを確認してください。')
+if result.returncode or not reports:
+ stages=[line for line in output.splitlines() if line.startswith('SORAEPUB_TEST_STAGE ')]
+ if stages:print(stages[-1])
+ if reports:print('試験の報告: '+reports[-1])
+ raise SystemExit(f'専用アプリ試験失敗（終了コード{result.returncode}）。確認ログ: {out/"desktop-smoke.log"}')
 report=json.loads(reports[-1]);assert report['ok'],report
 project=json.loads((out/'desktop-smoke-project.sora').read_text(encoding='utf-8'))
 assert project['format']=='soraepub-project' and project['version'] in [1,2,3,4,5] and project['source'].startswith('青空《あおぞら》')

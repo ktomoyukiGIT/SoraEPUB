@@ -13,7 +13,8 @@ export function createAppearanceController(editor: EditorView, setZoom: (zoom: n
     const text = $('appearance-text') as HTMLInputElement, background = $('appearance-background') as HTMLInputElement;
     const systemColors = () => {
         const style = getComputedStyle(document.documentElement);
-        return { text: style.getPropertyValue('--ink').trim(), background: style.getPropertyValue('--panel').trim() };
+        const hex = (value: string) => /^#[0-9a-f]{3}$/i.test(value) ? '#' + [...value.slice(1)].map(c => c + c).join('') : value;
+        return { text: hex(style.getPropertyValue('--ink').trim()), background: hex(style.getPropertyValue('--panel').trim()) };
     };
     let paletteKeys: string[] = [];
     function apply(value = saved) {

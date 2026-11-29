@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
   else launch.channel = 'chrome';
   const browser = await chromium.launch(launch);
   try {
-    const context = await browser.newContext({ viewport: { width: 1500, height: 1000 } }), errors = [];
+    const context = await browser.newContext({ viewport: { width: 1500, height: 1000 }, colorScheme: 'light' }), errors = [];
     const savedFiles = [];
     await context.exposeFunction('nativeInvoke', async (command, args) => {
       if (command === 'preview' || command === 'export') {
@@ -58,6 +58,7 @@ const server = http.createServer((req, res) => {
     await page.evaluate(async source => { const w = (await import('/app.js')).workspace; w.load(source); await w.check(); await w.save(); }, source); await frameReady();
     const before = await input(), original = await style();
     await page.locator('#btn-appearance').click();
+    assert.equal(await page.locator('#appearance-background').inputValue(), '#ffffff', '標準の背景色を色見本へ反映');
     await page.locator('#appearance-size').fill('28'); await page.locator('#appearance-font').fill('Meiryo');
     for (const [id, value] of [['appearance-text', '#e9e3d6'], ['appearance-background', '#16202c']]) await page.locator('#' + id).evaluate((e, value) => { e.value = value; e.dispatchEvent(new Event('input', { bubbles: true })); }, value);
     assert.equal((await style()).size, '28px'); assert.equal((await style()).ink, 'rgb(233, 227, 214)');
