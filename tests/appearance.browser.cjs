@@ -49,7 +49,7 @@ const server = http.createServer((req, res) => {
     await context.addInitScript(() => window.__TAURI__ = { core: { invoke: (c, a) => window.nativeInvoke(c, a) }, window: { getCurrentWindow: () => ({ onCloseRequested: async () => {} }) } });
     const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message));
     const url = 'http://127.0.0.1:' + server.address().port;
-    async function ready(p) { await p.waitForFunction(async () => !!(await import('/app.js')).workspace); await p.locator('#pv-auto').uncheck(); }
+    async function ready(p) { await p.waitForFunction(async () => { const w = (await import('/app.js')).workspace; if (!w) return false; await w.ready; return true; }); await p.locator('#pv-auto').uncheck(); }
     async function frameReady() { await page.waitForFunction(() => document.querySelector('#preview').contentDocument?.__sourceClickReady); }
     const input = () => page.evaluate(async () => (await import('/app.js')).workspace.input());
     const style = () => page.locator('.cm-content').evaluate(el => { const c = getComputedStyle(el); return { size: c.fontSize, font: c.fontFamily, ink: c.color, bg: getComputedStyle(document.querySelector('.cm-editor')).backgroundColor, lineHeight: parseFloat(c.lineHeight) / parseFloat(c.fontSize), wrap: c.whiteSpace }; });

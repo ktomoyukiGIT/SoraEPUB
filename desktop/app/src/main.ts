@@ -86,7 +86,8 @@ const { check, showColophon, follow, showPage, setZoom } = createPreviewControll
 const { refreshImageFolder, save, open, exportBook } = createProjectController(state, {
     $, invoke, editor, status, ready: () => recoveryReady, input, title, check
 });
-const appearance = createAppearanceController(editor, setZoom, status, await invoke('application_test_mode'));
+// モジュール全体の初期化をIPC待ちで止めない（WebKitの動的importとの競合を避ける）。
+const appearanceReady = invoke('application_test_mode').then(testMode => createAppearanceController(editor, setZoom, status, testMode));
 // 原稿の移動・注記入力
 function go(line: number, followPreview = true) {
     state.suppressFollow = !followPreview;
@@ -533,7 +534,7 @@ window.addEventListener('soraepub-menu', (e: any) => {
             finally {
                 state.recovery?.resume();
             }
-        }, recover: () => state.recovery?.prompt(true), open, import: open, save: () => save(), 'save-as': () => save(true), export: exportBook, find: () => showFind(), undo: () => undo(editor), redo: () => redo(editor), metadata: () => $('book-edit').click(), appearance: () => appearance.open()
+        }, recover: () => state.recovery?.prompt(true), open, import: open, save: () => save(), 'save-as': () => save(true), export: exportBook, find: () => showFind(), undo: () => undo(editor), redo: () => redo(editor), metadata: () => $('book-edit').click(), appearance: () => appearanceReady.then(controller => controller.open())
     };
     actions[e.detail]?.();
 });
@@ -645,7 +646,7 @@ state.recovery = createRecovery({
 });
 const recoveryReady = state.recovery.start();
 export const workspace = {
-    ready: recoveryReady, flushBackup: () => state.recovery!.flush(), recover: () => state.recovery!.prompt(true), editor, check, insert, save, input, open, go, showPage, follow, get pages() {
+    ready: Promise.all([recoveryReady, appearanceReady]), flushBackup: () => state.recovery!.flush(), recover: () => state.recovery!.prompt(true), editor, check, insert, save, input, open, go, showPage, follow, get pages() {
         return state.pages;
     }, load(text: string) {
         resetDoc(editor, text, 16);
