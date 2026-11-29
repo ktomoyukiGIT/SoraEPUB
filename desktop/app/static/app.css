@@ -87,7 +87,7 @@ button.pal kbd { font: 11px var(--mono); color: var(--muted); }
 #editor { flex: 1; min-height: 0; overflow: hidden; background: var(--panel); }
 #editor .cm-editor { height: 100%; }
 #editor .cm-dropCursor { border-left: 2px solid var(--accent); }
-#editor .cm-scroller { font-family: var(--font); line-height: 1.75; }
+#editor .cm-scroller { font-family: var(--editor-font, var(--font)); line-height: 1.75; }
 .cm-editor .cm-content { padding: 10px 0; }
 .cm-editor .cm-line { padding: 0 14px 0 8px; }
 .cm-editor .cm-gutters { background: var(--bg); color: var(--muted); border-right: 1px solid var(--line); font-family: var(--mono); font-size: 12.5px; }
@@ -271,3 +271,18 @@ dialog.image-gaiji-dialog{width:min(780px,calc(100vw - 32px))}.image-gaiji-layou
 .image-gaiji-dialog form{display:flex;flex-direction:column;max-height:calc(100vh - 100px)}.image-gaiji-dialog h2,.image-gaiji-dialog .note,.image-gaiji-dialog .buttons,.image-gaiji-dialog .annotation-error{flex-shrink:0}.image-gaiji-layout{overflow:auto;min-height:0}
 
 .table-dialog{width:min(700px,90vw)}.table-dialog textarea{box-sizing:border-box;width:100%;resize:vertical;min-height:8em;font:inherit;tab-size:4;white-space:pre;overflow:auto}.table-input-preview{max-height:220px;overflow:auto;margin-block:.5em}.table-input-preview table{border-collapse:collapse;table-layout:fixed;width:100%}.table-input-preview td,.table-input-preview th{border:1px solid var(--line);padding:.4em;overflow-wrap:anywhere;white-space:pre-wrap;text-align:start}.table-input-preview th{background:var(--bg)}
+
+/* 表示設定は原稿・書籍のCSSと分離する。 */
+#editor { color: var(--ink); }
+#editor .cm-editor { background: var(--panel); color: var(--ink); }
+#editor .cm-cursor { border-left-color: var(--accent); }
+#editor .cm-selectionMatch { background: var(--sel); }
+.pv-zoom { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 5px 10px; border-top: 1px solid var(--line); font-size: 13px; flex: none; }
+#pv-zoom-value { min-width: 4em; text-align: center; font-variant-numeric: tabular-nums; }
+.appearance-colors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.appearance-color { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+dialog.dlg .appearance-color input[type=color] { width: 48px; height: 36px; padding: 3px; flex: none; }
+#appearance-contrast { min-height: 1.8em; color: var(--bad); }
+
+#preview-viewport { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+#preview { position: absolute; top: 0; left: 0; flex: none; width: calc(100% / var(--preview-scale, 1)); height: calc(100% / var(--preview-scale, 1)); transform: scale(var(--preview-scale, 1)); transform-origin: top left; }

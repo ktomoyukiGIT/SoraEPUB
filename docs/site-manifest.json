@@ -11,8 +11,8 @@
   },
   {
     "path": "SoraEPUB_Annotation_Reference/SoraEPUB_対応注記完全リファレンス.pdf",
-    "bytes": 9922268,
-    "sha256": "cb06cc3ea08ca22b899e703e2975c6b1585448a157111de85b9883ae51120b81"
+    "bytes": 9923571,
+    "sha256": "0a1a79d2b7306cdf6b296bf19e5ac8e07f3e51c011db5217db59414beb8b7f5b"
   },
   {
     "path": "SoraEPUB_Annotation_Reference/assets/accent.png",
@@ -896,8 +896,8 @@
   },
   {
     "path": "SoraEPUB_Annotation_Reference/index.html",
-    "bytes": 489340,
-    "sha256": "838dd91804b6a709b603045846cda1bf3d8c4f27166f0d95667f32589bc2bf18"
+    "bytes": 489347,
+    "sha256": "f362012c12e216bee3cbf121da59f9a0495c65a8ba811fc0488d78a5adbc34f8"
   },
   {
     "path": "SoraEPUB_Annotation_Reference/samples/accent.epub",
@@ -2221,8 +2221,8 @@
   },
   {
     "path": "SoraEPUB_User_Manual/SoraEPUB_操作マニュアル.pdf",
-    "bytes": 7919092,
-    "sha256": "c447c045d1bca58b53f6e054120d84c7f9db40b710c2d0eae5f31579a5c3116b"
+    "bytes": 7943986,
+    "sha256": "fef69fd7e16a97cac2a5ae7d43ccdf89c2c4082cd24ef9df695d418769744960"
   },
   {
     "path": "SoraEPUB_User_Manual/assets/01-empty.png",
@@ -2406,8 +2406,8 @@
   },
   {
     "path": "SoraEPUB_User_Manual/index.html",
-    "bytes": 111607,
-    "sha256": "5e71a575bcfd998c981ef31e5e739a3d71d011a9bb11e3a1da9ff6803a7f2d75"
+    "bytes": 114205,
+    "sha256": "c5da9ae8a9903f32c17e5cbcf015fdaad4e7a770fae72b62fe9f7ea42f196383"
   },
   {
     "path": "SoraEPUB_User_Manual/samples/gaiji.png",
@@ -2437,7 +2437,7 @@
   {
     "path": "THIRD_PARTY_NOTICES.txt",
     "bytes": 2749,
-    "sha256": "8e995105ef0044ebb01b6ab24f453b5e927e488adcffb1f4f7aa910f68f074d8"
+    "sha256": "013d42ffeee2115729e459454974b1dcd2767a4ce4272bc22e49a18204de3608"
   },
   {
     "path": "Verification/annotation-verification.json",
@@ -2447,7 +2447,7 @@
   {
     "path": "Verification/index.html",
     "bytes": 79723,
-    "sha256": "0e8d002c73896b440be2b14516311e4ed9f5270ff9e7efb5367c363bea5b0259"
+    "sha256": "791663339b61d3d47e793bfea2a62b2243d9e6844fd1c742fb729455c2d7bbf9"
   },
   {
     "path": "Verification/validation.json",
@@ -2471,7 +2471,7 @@
   },
   {
     "path": "index.html",
-    "bytes": 4045,
-    "sha256": "e1d8ae7ceba20efcd279c542b9bc7f76e94298dfc368182006f4d347b70e6bb1"
+    "bytes": 4069,
+    "sha256": "28a2689f0ef0883c3a040e29e03bd9875d44eaabc695b38aae45b26b4de4abb1"
   }
 ]

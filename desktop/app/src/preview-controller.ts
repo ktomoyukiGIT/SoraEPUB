@@ -12,6 +12,28 @@ interface PreviewServices extends WorkspaceServices {
 }
 export function createPreviewController(state: WorkspaceState, services: PreviewServices) {
     const { $, invoke, editor, status, go, goPosition, editMetadata } = services;
+    let zoom = 100;
+    let markerTimer: ReturnType<typeof setTimeout> | undefined;
+    function clearMarker() {
+        clearTimeout(markerTimer);
+        ($('preview') as HTMLIFrameElement).contentDocument?.querySelectorAll('.soraepub-follow-target').forEach(el => el.classList.remove('soraepub-follow-target'));
+    }
+    function setZoom(value: number) {
+        if (value === zoom) return;
+        const frame = $('preview') as HTMLIFrameElement, doc = frame.contentDocument;
+        const anchor = doc && [...doc.querySelectorAll('[data-source-line]')].map(el => ({ el, rect: el.getBoundingClientRect() }))
+            .sort((a, b) => Math.hypot(a.rect.left + a.rect.width / 2 - frame.clientWidth / 2, a.rect.top + a.rect.height / 2 - frame.clientHeight / 2)
+                - Math.hypot(b.rect.left + b.rect.width / 2 - frame.clientWidth / 2, b.rect.top + b.rect.height / 2 - frame.clientHeight / 2))[0];
+        zoom = value;
+        // iframe自体を拡大する。本文のCSSやWebViewごとのCSS zoomの座標差に依存しない。
+        $('preview-viewport').style.setProperty('--preview-scale', String(zoom / 100));
+        if (!doc?.documentElement) return;
+        if (anchor) {
+            const after = anchor.el.getBoundingClientRect();
+            doc.scrollingElement?.scrollBy({ left: after.left + after.width / 2 - frame.clientWidth / 2,
+                top: after.top + after.height / 2 - frame.clientHeight / 2, behavior: 'instant' });
+        }
+    }
     async function check() {
         const revision = ++state.generation, source = editor.state.doc.toString();
         const newUrls: string[] = [];
@@ -160,6 +182,9 @@ export function createPreviewController(state: WorkspaceState, services: Preview
         const target = [...doc.querySelectorAll('[data-source-line]')].find(el => Number(el.getAttribute('data-source-line')) === line);
         if (!target)
             return;
+        clearMarker();
+        target.classList.add('soraepub-follow-target');
+        markerTimer = setTimeout(() => target.classList.remove('soraepub-follow-target'), 1400);
         const rect = target.getBoundingClientRect();
         doc.scrollingElement?.scrollBy({
             left: rect.left + rect.width / 2 - frame.clientWidth / 2, top: rect.top + rect.height / 2 - frame.clientHeight / 2, behavior: 'instant'
@@ -187,15 +212,18 @@ export function createPreviewController(state: WorkspaceState, services: Preview
         state.page = Math.max(0, Math.min(n, state.pages.length - 1));
         const previous = $('preview') as HTMLIFrameElement, frame = previous.cloneNode(false) as HTMLIFrameElement, shown = state.page;
         frame.onload = () => {
-            if (state.page !== shown)
+            if (state.page !== shown || $('preview') !== frame)
                 return;
-            if (line !== undefined)
-                centerPreview(line);
-            else if (position)
-                frame.contentDocument?.scrollingElement?.scrollTo(position.left, position.top);
             const doc = frame.contentDocument;
             if (!doc || doc.body?.getAttribute('data-preview-page-index') !== String(shown))
                 return;
+            const markerStyle = doc.createElement('style');
+            markerStyle.textContent = '.soraepub-follow-target { background-color: rgba(244,195,65,.22) !important; outline: 2px solid #ad7910; outline-offset: 2px; }';
+            doc.head.append(markerStyle);
+            if (line !== undefined)
+                centerPreview(line);
+            else if (position)
+                doc.scrollingElement?.scrollTo(position.left, position.top);
             (doc as any).__sourceClickReady = true;
             let down: {
                 x: number;
@@ -279,6 +307,6 @@ export function createPreviewController(state: WorkspaceState, services: Preview
         ($('pv-next') as HTMLButtonElement).disabled = state.page + 1 === state.pages.length;
     }
     return {
-        check, showColophon, centerPreview, follow, showPage
+        check, showColophon, centerPreview, follow, showPage, setZoom
     };
 }

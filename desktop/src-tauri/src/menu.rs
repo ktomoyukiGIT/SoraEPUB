@@ -70,6 +70,7 @@ pub(crate) fn install_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
         &[
             &item("sidebar", "サイドバーを切り替える", None)?,
             &item("metadata", "書誌情報…", None)?,
+            &item("appearance", "エディタの表示設定…", None)?,
         ],
     )?;
     let windows = Submenu::with_items(

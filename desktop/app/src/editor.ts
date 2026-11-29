@@ -67,7 +67,7 @@ export interface EditorHooks {
 export const fontSize = new Compartment();
 
 export function fontTheme(px: number) {
-  return EditorView.theme({ '&': { fontSize: `${px}px` } });
+  return EditorView.theme({ '&': { fontSize: `var(--editor-font-size, ${px}px)` } });
 }
 
 let EXTENSIONS: any[] = [];

@@ -1,4 +1,5 @@
 import { protectFileDrops } from './editor-drag';
+import { createAppearanceController } from './appearance-controller';
 import { createWorkspaceState } from './workspace-state';
 import { createPreviewController } from './preview-controller';
 import { createProjectController } from './project-controller';
@@ -79,12 +80,13 @@ const editor = createEditor($('editor'), { onChange: changed, onCursor: cursor }
 const searchUI = searchController(editor, $('find-window'));
 cursor();
 // 画面の組立てとコントローラー間の連携。状態はコピーせず共有する。
-const { check, showColophon, follow, showPage } = createPreviewController(state, {
+const { check, showColophon, follow, showPage, setZoom } = createPreviewController(state, {
     $, invoke, editor, status, go, goPosition, editMetadata
 });
 const { refreshImageFolder, save, open, exportBook } = createProjectController(state, {
     $, invoke, editor, status, ready: () => recoveryReady, input, title, check
 });
+const appearance = createAppearanceController(editor, setZoom, status, await invoke('application_test_mode'));
 // 原稿の移動・注記入力
 function go(line: number, followPreview = true) {
     state.suppressFollow = !followPreview;
@@ -531,7 +533,7 @@ window.addEventListener('soraepub-menu', (e: any) => {
             finally {
                 state.recovery?.resume();
             }
-        }, recover: () => state.recovery?.prompt(true), open, import: open, save: () => save(), 'save-as': () => save(true), export: exportBook, find: () => showFind(), undo: () => undo(editor), redo: () => redo(editor), metadata: () => $('book-edit').click()
+        }, recover: () => state.recovery?.prompt(true), open, import: open, save: () => save(), 'save-as': () => save(true), export: exportBook, find: () => showFind(), undo: () => undo(editor), redo: () => redo(editor), metadata: () => $('book-edit').click(), appearance: () => appearance.open()
     };
     actions[e.detail]?.();
 });

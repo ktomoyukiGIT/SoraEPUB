@@ -21,6 +21,11 @@ struct AllowExit(AtomicBool);
 #[derive(Default)]
 struct Documents(Mutex<workspace::Workspace>);
 
+#[tauri::command]
+fn application_test_mode(mode: tauri::State<'_, SmokeMode>) -> bool {
+    mode.0
+}
+
 fn dispatch_quit(app: &tauri::AppHandle, label: &str) {
     if let Some(w) = app.get_webview_window(label) {
         let _ = w.eval("window.dispatchEvent(new Event('soraepub-quit-requested'))");
@@ -84,6 +89,7 @@ fn main() {
         })
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
+            application_test_mode,
             recovery_commands::recovery_init,
             recovery_commands::recovery_begin,
             recovery_commands::recovery_save,

@@ -13,5 +13,5 @@ if(JSON.parse(read('desktop/src-tauri/tauri.conf.json')).version!==version)throw
 const out=path.join(root,'target/desktop-ui');
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
 execFileSync(process.execPath,['build-ui.mjs'],{cwd:path.join(root,'desktop'),stdio:'inherit'});
-for(const [source,dest] of [['smoke.mjs','desktop-smoke.mjs'],['recovery-native-test.mjs','recovery-native-test.mjs']])copyFileSync(path.join(root,'desktop/app',source),path.join(out,dest));
+for(const [source,dest] of [['smoke.mjs','desktop-smoke.mjs'],['recovery-native-test.mjs','recovery-native-test.mjs'],['appearance-native-test.mjs','appearance-native-test.mjs']])copyFileSync(path.join(root,'desktop/app',source),path.join(out,dest));
 console.log(`専用UIを準備: ${version}`);
