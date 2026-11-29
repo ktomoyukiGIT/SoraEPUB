@@ -22,13 +22,18 @@ pub(crate) fn install_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
             &item("close", "ウィンドウを閉じる", Some("CmdOrCtrl+W"))?,
         ],
     )?;
+    let redo_key = if cfg!(target_os = "windows") {
+        "Ctrl+Y"
+    } else {
+        "CmdOrCtrl+Shift+Z"
+    };
     let edit = Submenu::with_items(
         app,
         "編集",
         true,
         &[
             &item("undo", "元に戻す", Some("CmdOrCtrl+Z"))?,
-            &item("redo", "やり直す", Some("CmdOrCtrl+Shift+Z"))?,
+            &item("redo", "やり直す", Some(redo_key))?,
             &P::separator(app)?,
             &P::cut(app, Some("カット"))?,
             &P::copy(app, Some("コピー"))?,

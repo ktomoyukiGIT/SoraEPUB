@@ -4,7 +4,7 @@ import {
   Decoration, DecorationSet, EditorView, MatchDecorator, ViewPlugin, ViewUpdate, WidgetType,
   panels, drawSelection, dropCursor, highlightActiveLine, highlightActiveLineGutter, highlightSpecialChars, keymap, lineNumbers,
 } from '@codemirror/view';
-import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
+import { defaultKeymap, history, historyKeymap, indentWithTab, redo } from '@codemirror/commands';
 import { highlightSelectionMatches, search, searchKeymap } from '@codemirror/search';
 
 /** 探す・置き換えの欄などの日本語 */
@@ -102,7 +102,7 @@ export function createEditor(parent: HTMLElement, hooks: EditorHooks, extraKeys:
       matcher(/^[ \t　]*［＃改(?:ページ|丁|段|見開き)］[ \t　]*$/gm, 'cm-pagebreak'),
       pageStarts,
       fontSize.of(fontTheme(16)),
-      keymap.of([...extraKeys, ...searchKeymap, ...historyKeymap, ...defaultKeymap, indentWithTab]),
+      keymap.of([...extraKeys, { win: 'Ctrl-Shift-z', run: redo, preventDefault: true }, ...searchKeymap, ...historyKeymap, ...defaultKeymap, indentWithTab]),
       EditorView.updateListener.of((u) => {
         if (u.docChanged) hooks.onChange();
         if (u.docChanged || u.selectionSet) hooks.onCursor(u.selectionSet && !u.docChanged && !u.view.composing);

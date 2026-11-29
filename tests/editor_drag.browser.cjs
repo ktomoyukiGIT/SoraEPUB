@@ -40,7 +40,8 @@ if(copy)await page.keyboard.down(copyMod);
    assert.equal(await text(),expected,'ドラッグ結果');assert.equal(await page.evaluate(()=>editorTest.changes),1,'移動/コピーは1回の編集');
    assert.equal(await page.evaluate(()=>{const v=editorTest.view;return v.state.sliceDoc(v.state.selection.main.from,v.state.selection.main.to)}),selected,'挿入先の選択');
    await page.keyboard.press(mod+'+z');assert.equal(await text(),source,'Undoで一度に戻す');
-   await page.keyboard.press(mod+'+Shift+z');assert.equal(await text(),expected,'Redoで再実行');
+   await page.keyboard.press(process.platform==='darwin'?'Meta+Shift+z':'Control+y');assert.equal(await text(),expected,'標準キーでRedo');
+   if(process.platform==='win32'){await page.keyboard.press('Control+z');assert.equal(await text(),source);await page.keyboard.press('Control+Shift+z');assert.equal(await text(),expected,'Ctrl+Shift+ZでもRedo')}
   }
   const source='あいうえお\nかきくけこ\nさしすせそ';
   await drag(source,1,4,source.length);await drag(source,8,11,0);await drag(source,2,10,source.length);await drag(source,1,4,source.length,true);
