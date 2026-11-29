@@ -11,8 +11,8 @@
   },
   {
     "path": "SoraEPUB_Annotation_Reference/SoraEPUB_対応注記完全リファレンス.pdf",
-    "bytes": 9906376,
-    "sha256": "f0d23dd45201179f2a933dd5fc9ecae28929a2f863a0fae5fa90722bea044d79"
+    "bytes": 9922268,
+    "sha256": "cb06cc3ea08ca22b899e703e2975c6b1585448a157111de85b9883ae51120b81"
   },
   {
     "path": "SoraEPUB_Annotation_Reference/assets/accent.png",
@@ -896,8 +896,8 @@
   },
   {
     "path": "SoraEPUB_Annotation_Reference/index.html",
-    "bytes": 488892,
-    "sha256": "bee8e178504b07d39d5a54c7340a10d1cd1c36d29095e2290c4fdbddd39d6935"
+    "bytes": 489340,
+    "sha256": "838dd91804b6a709b603045846cda1bf3d8c4f27166f0d95667f32589bc2bf18"
   },
   {
     "path": "SoraEPUB_Annotation_Reference/samples/accent.epub",
@@ -2221,8 +2221,8 @@
   },
   {
     "path": "SoraEPUB_User_Manual/SoraEPUB_操作マニュアル.pdf",
-    "bytes": 7900320,
-    "sha256": "a19c5dc0863e3b63502944cb43ba6c4bc47c0767ae1cadf98b3929e9e8adaa14"
+    "bytes": 7919092,
+    "sha256": "c447c045d1bca58b53f6e054120d84c7f9db40b710c2d0eae5f31579a5c3116b"
   },
   {
     "path": "SoraEPUB_User_Manual/assets/01-empty.png",
@@ -2406,8 +2406,8 @@
   },
   {
     "path": "SoraEPUB_User_Manual/index.html",
-    "bytes": 110156,
-    "sha256": "e261ba736085475c63da7c77cda33e54c4221d2c56c4189504d0d885d8da4142"
+    "bytes": 111607,
+    "sha256": "5e71a575bcfd998c981ef31e5e739a3d71d011a9bb11e3a1da9ff6803a7f2d75"
   },
   {
     "path": "SoraEPUB_User_Manual/samples/gaiji.png",
@@ -2446,8 +2446,8 @@
   },
   {
     "path": "Verification/index.html",
-    "bytes": 79483,
-    "sha256": "278656f2d914dd0cfa2fed24015009b51fa81a647d6514a39f2010af5bc79773"
+    "bytes": 79723,
+    "sha256": "0e8d002c73896b440be2b14516311e4ed9f5270ff9e7efb5367c363bea5b0259"
   },
   {
     "path": "Verification/validation.json",
@@ -2471,7 +2471,7 @@
   },
   {
     "path": "index.html",
-    "bytes": 4005,
-    "sha256": "25d1b73bddca440e966d65d244507b797f7f648364fbacabb08a6639d03237ea"
+    "bytes": 4045,
+    "sha256": "e1d8ae7ceba20efcd279c542b9bc7f76e94298dfc368182006f4d347b70e6bb1"
   }
 ]
