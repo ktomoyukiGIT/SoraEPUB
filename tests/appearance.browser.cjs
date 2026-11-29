@@ -5,8 +5,10 @@ const root = process.cwd(), out = path.join(root, 'target/appearance-092');
 const api = process.env.SORAEPUB_TEST_API || 'http://127.0.0.1:4392';
 let backend;
 const server = http.createServer((req, res) => {
-  const file = path.resolve(root, 'target/desktop-ui', '.' + (req.url === '/' ? '/index.html' : req.url));
-  if (!file.startsWith(root + '/target/desktop-ui/')) return res.writeHead(403).end();
+  const base = path.resolve(root, 'target/desktop-ui');
+  const file = path.resolve(base, '.' + (req.url === '/' ? '/index.html' : req.url));
+  const relative = path.relative(base, file);
+  if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) return res.writeHead(403).end();
   try { res.setHeader('Content-Type', file.endsWith('.js') ? 'text/javascript' : file.endsWith('.css') ? 'text/css' : 'text/html'); res.end(fs.readFileSync(file)); }
   catch { res.writeHead(404).end(); }
 });
