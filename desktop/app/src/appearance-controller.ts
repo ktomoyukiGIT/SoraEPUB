@@ -1,7 +1,7 @@
 import { defaults, normalizeAppearance, readAppearance, writeAppearance, APPEARANCE_KEY, editorPalette, contrast } from './appearance.mjs';
 import type { EditorView } from '@codemirror/view';
 
-export function createAppearanceController(editor: EditorView, setZoom: (zoom: number) => void, status: (message: string) => void, testMode = false) {
+export function createAppearanceController(editor: EditorView, setZoom: (zoom: number) => void, status: (message: string) => void, testMode = false, listFonts: () => Promise<string[]> = async () => []) {
     const $ = (id: string) => document.getElementById(id)!;
     // 試験用プロセスは利用者の表示設定へ読み書きしない。
     const storage = () => window.localStorage;
@@ -9,7 +9,30 @@ export function createAppearanceController(editor: EditorView, setZoom: (zoom: n
     try { if (!testMode) saved = readAppearance(storage()); } catch { /* 読めない場合は標準表示。 */ }
     let draft: typeof saved | null = null;
     const host = $('editor'), dialog = $('appearance-dialog') as HTMLDialogElement;
-    const font = $('appearance-font') as HTMLInputElement, size = $('appearance-size') as HTMLInputElement;
+    const font = $('appearance-font') as HTMLSelectElement, size = $('appearance-size') as HTMLInputElement;
+    let families: string[] = [], fontsReady: Promise<void> | null = null;
+    function fillFonts() {
+        const selected = (draft || saved).editor.fontFamily;
+        font.replaceChildren(new Option('標準のフォント', ''), ...families.map(name => new Option(name, name)));
+        // 以前の端末で保存した名前は勝手に捨てない。
+        if (selected && !families.includes(selected)) font.add(new Option(`${selected}（${families.length ? '一覧にありません' : '保存済み'}）`, selected));
+        font.value = selected;
+    }
+    function loadFonts() {
+        if (fontsReady) return;
+        font.disabled = true;
+        $('appearance-font-status').textContent = 'この端末のフォントを調べています…';
+        fontsReady = listFonts().then(names => {
+            if (!Array.isArray(names)) throw Error('フォント一覧がありません');
+            families = [...new Set(names.filter(name => typeof name === 'string' && name && normalizeAppearance({ editor: { fontFamily: name } }).editor.fontFamily === name))].sort((a, b) => a.localeCompare(b, 'ja'));
+            if (!families.length) throw Error('フォント一覧が空です');
+            fillFonts();
+            $('appearance-font-status').textContent = 'この端末にインストールされているフォントから選べます。';
+        }).catch(() => {
+            fontsReady = null;
+            $('appearance-font-status').textContent = 'フォント一覧を取得できませんでした。設定画面を開き直してお試しください。';
+        }).finally(() => { font.disabled = false; fontsReady = null; });
+    }
     const text = $('appearance-text') as HTMLInputElement, background = $('appearance-background') as HTMLInputElement;
     const systemColors = () => {
         const style = getComputedStyle(document.documentElement);
@@ -36,7 +59,7 @@ export function createAppearanceController(editor: EditorView, setZoom: (zoom: n
     }
     function fill() {
         const e = draft!.editor, base = systemColors();
-        font.value = e.fontFamily; size.value = String(e.fontSize);
+        fillFonts(); size.value = String(e.fontSize);
         text.value = e.textColor || base.text; background.value = e.backgroundColor || base.background;
         $('appearance-text-state').textContent = e.textColor ? '指定色' : '標準';
         $('appearance-background-state').textContent = e.backgroundColor ? '指定色' : '標準';
@@ -49,7 +72,7 @@ export function createAppearanceController(editor: EditorView, setZoom: (zoom: n
     }
     function open() {
         if (document.querySelector('dialog[open]')) return;
-        draft = normalizeAppearance(saved); fill(); dialog.showModal(); font.focus();
+        draft = normalizeAppearance(saved); fill(); dialog.showModal(); font.focus(); loadFonts();
     }
     function cancel() { draft = null; apply(); dialog.close(); editor.focus(); }
     dialog.addEventListener('cancel', e => { e.preventDefault(); cancel(); });
@@ -59,7 +82,7 @@ export function createAppearanceController(editor: EditorView, setZoom: (zoom: n
         if (!draft || !persist({ ...draft, previewZoom: saved.previewZoom })) return;
         draft = null; apply(); dialog.close(); editor.focus();
     };
-    font.oninput = () => { if (draft) { draft.editor.fontFamily = normalizeAppearance({ editor: { fontFamily: font.value } }).editor.fontFamily; apply(draft); } };
+    font.onchange = () => { if (draft) { draft.editor.fontFamily = font.value; apply(draft); } };
     size.oninput = () => { if (draft && size.validity.valid && size.value !== '') { draft.editor.fontSize = Number(size.value); apply(draft); } };
     text.oninput = () => { draft!.editor.textColor = text.value; preview(); };
     background.oninput = () => { draft!.editor.backgroundColor = background.value; preview(); };

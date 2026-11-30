@@ -286,3 +286,5 @@ dialog.dlg .appearance-color input[type=color] { width: 48px; height: 36px; padd
 
 #preview-viewport { flex: 1; min-height: 0; position: relative; overflow: hidden; }
 #preview { position: absolute; top: 0; left: 0; flex: none; width: calc(100% / var(--preview-scale, 1)); height: calc(100% / var(--preview-scale, 1)); transform: scale(var(--preview-scale, 1)); transform-origin: top left; }
+
+#appearance-font { width: 100%; min-height: 36px; }

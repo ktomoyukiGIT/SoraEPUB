@@ -10,7 +10,13 @@ export async function testAppearance(w, invoke, wait) {
   const size = () => getComputedStyle(document.querySelector('.cm-content')).fontSize;
   w.load(source); await w.check(); await ready();
   const input = JSON.stringify(w.input());
-  $('btn-appearance').click(); $('appearance-size').value = '28'; $('appearance-size').dispatchEvent(new Event('input'));
+  $('btn-appearance').click();
+  for (let i = 0; i < 400 && ($('appearance-font').disabled || $('appearance-font').options.length < 2); i++) await wait(25);
+  const fonts = $('appearance-font');
+  if (fonts.disabled || fonts.options.length < 2) throw Error('端末フォントの選択一覧');
+  fonts.selectedIndex = 1; fonts.dispatchEvent(new Event('change'));
+  if (!getComputedStyle(document.querySelector('.cm-scroller')).fontFamily.includes(fonts.value)) throw Error('選択フォントがエディタへ未反映');
+  $('appearance-size').value = '28'; $('appearance-size').dispatchEvent(new Event('input'));
   for (const [id, value] of [['appearance-text', '#e9e3d6'], ['appearance-background', '#16202c']]) {
     $(id).value = value; $(id).dispatchEvent(new Event('input'));
   }

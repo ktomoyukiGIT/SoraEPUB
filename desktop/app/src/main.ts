@@ -87,7 +87,7 @@ const { refreshImageFolder, save, open, exportBook } = createProjectController(s
     $, invoke, editor, status, ready: () => recoveryReady, input, title, check
 });
 // モジュール全体の初期化をIPC待ちで止めない（WebKitの動的importとの競合を避ける）。
-const appearanceReady = invoke('application_test_mode').then(testMode => createAppearanceController(editor, setZoom, status, testMode));
+const appearanceReady = invoke('application_test_mode').then(testMode => createAppearanceController(editor, setZoom, status, testMode, () => invoke('font_families')));
 // 原稿の移動・注記入力
 function go(line: number, followPreview = true) {
     state.suppressFollow = !followPreview;

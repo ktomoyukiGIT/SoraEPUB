@@ -1,7 +1,7 @@
 // 分離したChromeプロファイルとRust変換APIで、表示設定の保存・復元と原稿への非干渉を検査。
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), http = require('node:http');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
-const root = process.cwd(), out = path.join(root, 'target/appearance-092');
+const root = process.cwd(), out = process.env.SORAEPUB_APPEARANCE_REPORT_DIR || path.join(root, 'target/appearance-092');
 const api = process.env.SORAEPUB_TEST_API || 'http://127.0.0.1:4392';
 let backend;
 const server = http.createServer((req, res) => {
@@ -33,12 +33,14 @@ const server = http.createServer((req, res) => {
   try {
     const context = await browser.newContext({ viewport: { width: 1500, height: 1000 }, colorScheme: 'light' }), errors = [];
     const savedFiles = [];
+    let fontNames = ['Meiryo', '仮の明朝', 'Meiryo'], fontListFailure = false;
     await context.exposeFunction('nativeInvoke', async (command, args) => {
       if (command === 'preview' || command === 'export') {
         const response = await fetch(api + '/api/' + command, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(args.input) });
         assert.ok(response.ok); return command === 'preview' ? response.json() : [...new Uint8Array(await response.arrayBuffer())];
       }
       if (command === 'application_test_mode') return false;
+      if (command === 'font_families') { if (fontListFailure) throw Error('一覧取得失敗'); return fontNames; }
       if (command === 'recovery_init') return { enabled: false };
       if (command === 'book_css') return (await fetch(api + '/book.css')).text();
       if (command === 'image_warnings') return [];
@@ -59,7 +61,8 @@ const server = http.createServer((req, res) => {
     const before = await input(), original = await style();
     await page.locator('#btn-appearance').click();
     assert.equal(await page.locator('#appearance-background').inputValue(), '#ffffff', '標準の背景色を色見本へ反映');
-    await page.locator('#appearance-size').fill('28'); await page.locator('#appearance-font').fill('Meiryo');
+    await page.locator('#appearance-size').fill('28'); await page.locator('#appearance-font').selectOption('Meiryo');
+    assert.equal(await page.locator('#appearance-font option').count(), 3, '端末の一覧と標準だけを表示し重複は除去');
     for (const [id, value] of [['appearance-text', '#e9e3d6'], ['appearance-background', '#16202c']]) await page.locator('#' + id).evaluate((e, value) => { e.value = value; e.dispatchEvent(new Event('input', { bubbles: true })); }, value);
     assert.equal((await style()).size, '28px'); assert.equal((await style()).ink, 'rgb(233, 227, 214)');
     await page.screenshot({ path: out + '/settings.png' });
@@ -106,9 +109,18 @@ const server = http.createServer((req, res) => {
     // 保存不可でも原稿や保存済み設定は変えない。
     await page.evaluate(() => { Storage.prototype.setItem = () => { throw Error('保存禁止'); }; });
     await page.locator('#pv-zoom-in').click(); assert.equal(await page.locator('#pv-zoom-value').innerText(), '150%'); assert.ok((await page.locator('#status-msg').innerText()).includes('表示設定を保存できません'));
+    fontNames = ['仮の明朝']; await page.reload(); await ready(page); await page.locator('#btn-appearance').click();
+    await page.waitForFunction(() => document.querySelector('#appearance-font-status').textContent.includes('から選べます'));
+    assert.equal(await page.locator('#appearance-font').inputValue(), 'Meiryo', '一覧から消えた保存済みフォントも保持');
+    assert.ok((await page.locator('#appearance-font option:checked').innerText()).includes('一覧にありません')); await page.locator('#appearance-cancel').click();
+    fontNames = ['Meiryo', '仮の明朝'];
     await page.reload(); await ready(page); await page.locator('#btn-appearance').click(); await page.locator('#appearance-reset').click(); await page.locator('#appearance-dialog button[type=submit]').click(); assert.equal((await style()).size, '16px');
+    fontListFailure = true; await page.reload(); await ready(page); await page.locator('#btn-appearance').click();
+    await page.waitForFunction(() => document.querySelector('#appearance-font-status').textContent.includes('取得できませんでした'));
+    await page.locator('#appearance-cancel').click(); fontListFailure = false; await page.locator('#btn-appearance').click();
+    await page.locator('#appearance-font').selectOption('仮の明朝'); await page.locator('#appearance-cancel').click();
     await page.emulateMedia({ colorScheme: 'dark' }); await page.screenshot({ path: out + '/dark-default.png' });
-    assert.deepEqual(errors, []); fs.writeFileSync(out + '/browser-result.json', JSON.stringify({ ok: true, zooms, reset100: true, persisted: true, crossWindow: true, documentUnchanged: true, markerTransient: true, saveFailure: true }, null, 2));
+    assert.deepEqual(errors, []); fs.writeFileSync(out + '/browser-result.json', JSON.stringify({ ok: true, installedFontMenu: true, missingFontPreserved: true, fontListFailureRetry: true, zooms, reset100: true, persisted: true, crossWindow: true, documentUnchanged: true, markerTransient: true, saveFailure: true }, null, 2));
     console.log('表示設定・倍率・100%復帰・対応位置・保存復元・複数窓・原稿保持: 成功');
   } finally { await browser.close(); await new Promise(r => server.close(r)); backend?.kill(); }
 })().catch(e => { console.error(e); server.close(); backend?.kill(); process.exitCode = 1; });

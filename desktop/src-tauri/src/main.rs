@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod files;
+mod fonts;
 mod geometry;
 mod image_commands;
 mod menu;
@@ -90,6 +91,7 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             application_test_mode,
+            fonts::font_families,
             recovery_commands::recovery_init,
             recovery_commands::recovery_begin,
             recovery_commands::recovery_save,

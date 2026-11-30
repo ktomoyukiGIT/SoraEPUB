@@ -233,7 +233,7 @@ python tools/build_desktop.py
 sudo apt update
 sudo apt install build-essential curl wget file pkg-config libssl-dev \
   libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev \
-  libxdo-dev patchelf xdg-utils fonts-noto-cjk python3
+  libxdo-dev patchelf xdg-utils fontconfig fonts-noto-cjk python3
 ```
 
 これらはビルド、画面表示、メニュー操作、外部ブラウザ、日本語表示などに使用します。

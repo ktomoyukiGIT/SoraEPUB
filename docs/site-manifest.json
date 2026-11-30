@@ -2221,8 +2221,8 @@
   },
   {
     "path": "SoraEPUB_User_Manual/SoraEPUB_操作マニュアル.pdf",
-    "bytes": 7943986,
-    "sha256": "fef69fd7e16a97cac2a5ae7d43ccdf89c2c4082cd24ef9df695d418769744960"
+    "bytes": 7944974,
+    "sha256": "802d94cc3470f373799e1047f8b58aff24bf9aebaa70a604d80d17852ec47eed"
   },
   {
     "path": "SoraEPUB_User_Manual/assets/01-empty.png",
@@ -2406,8 +2406,8 @@
   },
   {
     "path": "SoraEPUB_User_Manual/index.html",
-    "bytes": 114205,
-    "sha256": "c5da9ae8a9903f32c17e5cbcf015fdaad4e7a770fae72b62fe9f7ea42f196383"
+    "bytes": 114355,
+    "sha256": "3b2b177e0a5b4ccb1cafd9cb07a572181953fd9c1841c290be7fe8cd92fc1163"
   },
   {
     "path": "SoraEPUB_User_Manual/samples/gaiji.png",
