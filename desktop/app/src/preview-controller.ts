@@ -13,6 +13,25 @@ interface PreviewServices extends WorkspaceServices {
 export function createPreviewController(state: WorkspaceState, services: PreviewServices) {
     const { $, invoke, editor, status, go, goPosition, editMetadata } = services;
     let zoom = 100;
+    const originalFonts = new WeakMap<Document, { element: HTMLElement; size: number; value: string; priority: string }[]>();
+    function applyZoom(doc: Document) {
+        if (!doc.body || !doc.defaultView) return;
+        let original = originalFonts.get(doc);
+        if (!original) {
+            original = [doc.documentElement, doc.body].map(element => ({
+                element, size: parseFloat(doc.defaultView!.getComputedStyle(element).fontSize),
+                value: element.style.getPropertyValue('font-size'), priority: element.style.getPropertyPriority('font-size')
+            }));
+            originalFonts.set(doc, original);
+        }
+        // 描画済みのiframeを拡大せず、文字を指定のサイズで再描画する。
+        // 100%では元の指定を復元し、別の倍率を繰り返しても累積させない。
+        for (const { element, size, value, priority } of original) {
+            if (zoom !== 100) element.style.setProperty('font-size', `${size * zoom / 100}px`, 'important');
+            else if (value) element.style.setProperty('font-size', value, priority);
+            else element.style.removeProperty('font-size');
+        }
+    }
     let markerTimer: ReturnType<typeof setTimeout> | undefined;
     function clearMarker() {
         clearTimeout(markerTimer);
@@ -25,9 +44,8 @@ export function createPreviewController(state: WorkspaceState, services: Preview
             .sort((a, b) => Math.hypot(a.rect.left + a.rect.width / 2 - frame.clientWidth / 2, a.rect.top + a.rect.height / 2 - frame.clientHeight / 2)
                 - Math.hypot(b.rect.left + b.rect.width / 2 - frame.clientWidth / 2, b.rect.top + b.rect.height / 2 - frame.clientHeight / 2))[0];
         zoom = value;
-        // iframe自体を拡大する。本文のCSSやWebViewごとのCSS zoomの座標差に依存しない。
-        $('preview-viewport').style.setProperty('--preview-scale', String(zoom / 100));
         if (!doc?.documentElement) return;
+        applyZoom(doc);
         if (anchor) {
             const after = anchor.el.getBoundingClientRect();
             doc.scrollingElement?.scrollBy({ left: after.left + after.width / 2 - frame.clientWidth / 2,
@@ -217,6 +235,7 @@ export function createPreviewController(state: WorkspaceState, services: Preview
             const doc = frame.contentDocument;
             if (!doc || doc.body?.getAttribute('data-preview-page-index') !== String(shown))
                 return;
+            applyZoom(doc);
             const markerStyle = doc.createElement('style');
             markerStyle.textContent = '.soraepub-follow-target { background-color: rgba(244,195,65,.22) !important; outline: 2px solid #ad7910; outline-offset: 2px; }';
             doc.head.append(markerStyle);

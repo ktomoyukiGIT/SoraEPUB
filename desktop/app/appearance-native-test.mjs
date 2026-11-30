@@ -29,18 +29,28 @@ export async function testAppearance(w, invoke, wait) {
   if (JSON.stringify(w.input()) !== input) throw Error('表示設定で原稿・書誌が変化');
   for (const mode of ['vertical_rl', 'horizontal_tb']) {
     $('mode').value = mode; $('mode').dispatchEvent(new Event('change')); await w.check(); w.showPage(0); await ready();
+    const originals = w.pages.map(p => new XMLSerializer().serializeToString(p.doc));
     $('pv-zoom-reset').click();
-    const scale = () => $('preview').getBoundingClientRect().width / $('preview').clientWidth;
+    const textSize = () => parseFloat($('preview').contentWindow.getComputedStyle($('preview').contentDocument.querySelector('p')).fontSize);
+    const baseSize = textSize();
+    const advance = () => {
+      const d = $('preview').contentDocument, r = d.createRange(), node = [...d.querySelector('p').childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+      r.setStart(node, 0); r.setEnd(node, 1); const box = r.getBoundingClientRect();
+      return mode === 'vertical_rl' ? box.height : box.width;
+    };
+    const baseAdvance = advance();
     for (let i = 0; i < 4; i++) $('pv-zoom-in').click();
-    if (Math.abs(scale() - 2) > .02 || $('pv-zoom-value').textContent !== '200%') throw Error('プレビュー拡大 '+scale());
+    if (Math.abs(textSize() / baseSize - 2) > .02 || $('pv-zoom-value').textContent !== '200%') throw Error('プレビュー拡大 '+textSize());
+    if (Math.abs(advance() / baseAdvance - 2) > .05) throw Error('文字の描画寸法が拡大されていない');
+    if (getComputedStyle($('preview')).transform !== 'none') throw Error('iframeが画像として拡大されている');
     w.follow(2);
     if (!$('preview').contentDocument.querySelector('.soraepub-follow-target')) throw Error('追随先の目印');
     for (let i = 0; i < 100 && $('preview').contentDocument.querySelector('.soraepub-follow-target'); i++) await wait(25);
     if ($('preview').contentDocument.querySelector('.soraepub-follow-target')) throw Error('追随目印が消えない');
     w.showPage(1); await ready();
-    if (Math.abs(scale() - 2) > .02) throw Error('ページ切替で倍率消失');
-    if (w.pages.some(p => p.doc.querySelector('.soraepub-follow-target') || p.doc.documentElement.style.zoom)) throw Error('表示用マーカー/倍率が原本へ混入');
-    $('pv-zoom-reset').click(); if (Math.abs(scale() - 1) > .02) throw Error('100%復帰');
+    if (Math.abs(textSize() / baseSize - 2) > .02) throw Error('ページ切替で倍率消失');
+    if (w.pages.some((p, i) => new XMLSerializer().serializeToString(p.doc) !== originals[i])) throw Error('表示用マーカー/倍率が原本へ混入');
+    $('pv-zoom-reset').click(); if (Math.abs(textSize() / baseSize - 1) > .02) throw Error('100%復帰');
   }
   await w.save(); const saved = await invoke('smoke_workspace', { action: 'load-saved-project' });
   if (JSON.stringify(saved.project).includes('previewZoom') || saved.project.source !== source) throw Error('表示設定の保存ファイル混入');

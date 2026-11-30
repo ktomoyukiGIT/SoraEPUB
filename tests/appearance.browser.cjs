@@ -79,10 +79,20 @@ const server = http.createServer((req, res) => {
       await page.locator('#mode').selectOption(mode); await page.evaluate(async () => { await (await import('/app.js')).workspace.check(); }); await frameReady();
       await page.locator('#pv-zoom-reset').click();
       const fontSize = () => page.frameLocator('#preview').locator('p').first().evaluate(e => parseFloat(getComputedStyle(e).fontSize));
+      const advance = () => page.frameLocator('#preview').locator('p').first().evaluate(e => {
+        const d = e.ownerDocument, r = d.createRange(), node = [...e.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+        r.setStart(node, 0); r.setEnd(node, 1);
+        const box = r.getBoundingClientRect();
+        return getComputedStyle(e).writingMode === 'vertical-rl' ? box.height : box.width;
+      });
       const baseFont = await fontSize();
+      const baseAdvance = await advance();
       for (let i = 0; i < 4; i++) await page.locator('#pv-zoom-in').click();
       assert.equal(await page.locator('#pv-zoom-value').innerText(), '200%');
-      assert.ok(Math.abs(await page.locator('#preview').evaluate(e => e.getBoundingClientRect().width / e.clientWidth) - 2) < .02); assert.equal(await fontSize(), baseFont);
+      assert.equal(await fontSize(), baseFont * 2, '文字自体を大きいサイズで描き直す');
+      const measuredAdvance = await advance();
+      assert.ok(Math.abs(measuredAdvance / baseAdvance - 2) < .05, '実際の文字位置の寸法も拡大する ' + JSON.stringify({mode,baseAdvance,measuredAdvance,font:await fontSize()}));
+      assert.equal(await page.locator('#preview').evaluate(e => getComputedStyle(e).transform), 'none', 'iframeの引き伸ばしを使わない');
       await page.evaluate(async () => (await import('/app.js')).workspace.follow(2));
       await page.waitForFunction(() => !!document.querySelector('#preview').contentDocument?.querySelector('.soraepub-follow-target'));
       assert.equal(await page.frameLocator('#preview').locator('.soraepub-follow-target').innerText(), '長い段落を確認する。'.repeat(50));
@@ -92,9 +102,15 @@ const server = http.createServer((req, res) => {
       assert.equal(await page.evaluate(async () => (await import('/app.js')).workspace.editor.state.doc.lineAt((await import('/app.js')).workspace.editor.state.selection.main.head).number), 1);
       await page.evaluate(async () => (await import('/app.js')).workspace.follow(5)); await frameReady();
       assert.equal(await page.locator('#pv-zoom-value').innerText(), '200%');
-      assert.ok(Math.abs(await page.locator('#preview').evaluate(e => e.getBoundingClientRect().width / e.clientWidth) - 2) < .02);
+      assert.equal(await fontSize(), baseFont * 2);
       await page.screenshot({ path: out + '/preview-' + mode + '.png' }); zooms.push({ mode, scale: 2 });
-      await page.locator('#pv-zoom-reset').click(); assert.ok(Math.abs(await page.locator('#preview').evaluate(e => e.getBoundingClientRect().width / e.clientWidth) - 1) < .02);
+      await page.locator('#pv-zoom-reset').click(); assert.equal(await fontSize(), baseFont);
+      // 基準サイズへ毎回戻して計算し、変更を重ねても倍率を累積させない。
+      for (let i = 0; i < 8; i++) await page.locator('#pv-zoom-in').click();
+      assert.equal(await fontSize(), baseFont * 3);
+      for (let i = 0; i < 10; i++) await page.locator('#pv-zoom-out').click();
+      assert.equal(await fontSize(), baseFont / 2);
+      await page.locator('#pv-zoom-reset').click(); assert.equal(await fontSize(), baseFont);
     }
     await page.locator('#pv-zoom-in').click();
     const other = await context.newPage(); await other.goto(url); await ready(other);

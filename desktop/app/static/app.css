@@ -285,6 +285,6 @@ dialog.dlg .appearance-color input[type=color] { width: 48px; height: 36px; padd
 #appearance-contrast { min-height: 1.8em; color: var(--bad); }
 
 #preview-viewport { flex: 1; min-height: 0; position: relative; overflow: hidden; }
-#preview { position: absolute; top: 0; left: 0; flex: none; width: calc(100% / var(--preview-scale, 1)); height: calc(100% / var(--preview-scale, 1)); transform: scale(var(--preview-scale, 1)); transform-origin: top left; }
+#preview { position: absolute; top: 0; left: 0; flex: none; width: 100%; height: 100%; }
 
 #appearance-font { width: 100%; min-height: 36px; }
