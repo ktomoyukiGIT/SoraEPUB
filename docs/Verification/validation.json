@@ -30,5 +30,15 @@
   "mobile_tablet_views": 28,
   "offline_verified": true,
   "github_project_subpath_verified": true,
-  "scope": "ブラウザの画面幅・タッチ操作エミュレーションで検証。スマートフォン実機・ネイティブ標準ダイアログ・全読書アプリの再試験とは区別します。"
+  "scope": "ブラウザの画面幅・タッチ操作エミュレーションで検証。スマートフォン実機・ネイティブ標準ダイアログ・全読書アプリの再試験とは区別します。",
+  "window_heading_update": {
+    "date": "2026-12-01",
+    "version": "0.9.2（追加調整）",
+    "scope": "窓見出し3項目のみを選択再検証。上記の0.9.0全体集計は保持。",
+    "parser_examples": 8,
+    "chrome_geometry_cases": 112,
+    "mac_webview_geometry_cases": 24,
+    "readers": "各読書アプリの実表示確認は未実施",
+    "epubcheck": "5.4.0 / 変更後の窓見出し8冊、エラー・警告なし"
+  }
 }

@@ -1895,7 +1895,7 @@
   {
     "name": "窓大見出し",
     "id": "heading-window-large",
-    "syntax": "［＃窓大見出し］朝の庭［＃窓大見出し終わり］　静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "syntax": "［＃窓大見出し］朝の庭園［＃窓大見出し終わり］本文は窓を避けて流れ、窓を過ぎると行頭へ戻ります。静かな朝の庭で、文字の並びを確かめます。本文は窓を避けて流れ、窓を過ぎると行頭へ戻ります。静かな朝の庭で、文字の並びを確かめます。本文は窓を避けて流れ、窓を過ぎると行頭へ戻ります。静かな朝の庭で、文字の並びを確かめます。",
     "implementation": "parser/inline/annotations.rs:63",
     "implementation_locations": [
       {
@@ -1919,13 +1919,13 @@
       "heading-window-large.png",
       "heading-window-large-nav.png"
     ],
-    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
-    "status": "0.9.0の実コアで再確認"
+    "result": "代表例と別形式は解析診断0。代表例のEPUB出力・XMLを検査。Chromeの112配置を検査（各読書アプリの実表示は未確認）。",
+    "status": "2026-12-01 修正後の0.9.2で窓見出しの選択再検証"
   },
   {
     "name": "窓中見出し",
     "id": "heading-window-medium",
-    "syntax": "［＃窓中見出し］朝の庭［＃窓中見出し終わり］　静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "syntax": "［＃窓中見出し］朝の庭園［＃窓中見出し終わり］本文は窓を避けて流れ、窓を過ぎると行頭へ戻ります。静かな朝の庭で、文字の並びを確かめます。本文は窓を避けて流れ、窓を過ぎると行頭へ戻ります。静かな朝の庭で、文字の並びを確かめます。本文は窓を避けて流れ、窓を過ぎると行頭へ戻ります。静かな朝の庭で、文字の並びを確かめます。",
     "implementation": "parser/inline/annotations.rs:63",
     "implementation_locations": [
       {
@@ -1944,18 +1944,19 @@
         "symbol": "BOOK_CSS"
       }
     ],
-    "case_count": 2,
+    "case_count": 4,
     "images": [
       "heading-window-medium.png",
-      "heading-window-medium-nav.png"
+      "heading-window-medium-nav.png",
+      "heading-window-medium-3-lines.png"
     ],
-    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
-    "status": "0.9.0の実コアで再確認"
+    "result": "代表例と別形式は解析診断0。代表例のEPUB出力・XMLを検査。Chromeの112配置を検査（各読書アプリの実表示は未確認）。",
+    "status": "2026-12-01 修正後の0.9.2で窓見出しの選択再検証"
   },
   {
     "name": "窓小見出し",
     "id": "heading-window-small",
-    "syntax": "［＃窓小見出し］朝の庭［＃窓小見出し終わり］　静かな朝、庭に光が差しました。読みやすい本を作るため、文字と余白を確かめます。",
+    "syntax": "［＃窓小見出し］朝の庭園［＃窓小見出し終わり］本文は窓を避けて流れ、窓を過ぎると行頭へ戻ります。静かな朝の庭で、文字の並びを確かめます。本文は窓を避けて流れ、窓を過ぎると行頭へ戻ります。静かな朝の庭で、文字の並びを確かめます。本文は窓を避けて流れ、窓を過ぎると行頭へ戻ります。静かな朝の庭で、文字の並びを確かめます。",
     "implementation": "parser/inline/annotations.rs:63",
     "implementation_locations": [
       {
@@ -1979,8 +1980,8 @@
       "heading-window-small.png",
       "heading-window-small-nav.png"
     ],
-    "result": "代表例と別形式すべて：解析診断0、EPUB出力成功。図版は実出力を描画。",
-    "status": "0.9.0の実コアで再確認"
+    "result": "代表例と別形式は解析診断0。代表例のEPUB出力・XMLを検査。Chromeの112配置を検査（各読書アプリの実表示は未確認）。",
+    "status": "2026-12-01 修正後の0.9.2で窓見出しの選択再検証"
   },
   {
     "name": "章・節・項",
