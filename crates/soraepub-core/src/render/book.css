@@ -1,6 +1,8 @@
 html,body{margin:0;padding:0}body{line-height:1.9;font-family:"Noto Serif CJK JP","Hiragino Mincho ProN",serif;padding:5%;}html.vertical-rl,body.vertical-rl{-webkit-writing-mode:vertical-rl;-epub-writing-mode:vertical-rl;writing-mode:vertical-rl;text-orientation:mixed;}html.horizontal-tb,body.horizontal-tb{-webkit-writing-mode:horizontal-tb;-epub-writing-mode:horizontal-tb;writing-mode:horizontal-tb;}p{margin:0 0 1em;text-indent:1em;}p:empty{min-block-size:1em;}.after-text{margin-block-start:2em}.after-text>p.body-end{min-block-size:0;block-size:0;margin:0 0 1em;padding:0;border-block-start:1px solid currentColor;text-indent:0;line-height:0}.run-in-heading,.window-heading{font-weight:bold;text-indent:0}.run-in-heading{display:inline}.inline-heading-level-2{font-size:1.2em}.inline-heading-level-3{font-size:1.1em}.inline-heading-level-4{font-size:1em}
 /* 窓見出しの箱は本文2/3行分。文字のサイズと箱の行取りを分離する。 */
 .window-heading{float:left;float:inline-start;display:flex;align-items:center;justify-content:center;box-sizing:border-box;font-size:inherit;line-height:inherit;block-size:calc(var(--window-lines,2)*1.9em);block-size:calc(var(--window-lines,2)*1lh);min-inline-size:min-content;max-inline-size:100%;padding:.25em;margin:0;margin-inline-end:.5em;text-indent:0}
+/* WebKitの行送りの整数丸めで、指定行数の次の行まで窓を避けないようにする。箱の大きさと中央配置は維持する。 */
+.window-heading{shape-outside:inset(0 0 calc(var(--window-lines,2)*1px) calc(var(--window-lines,2)*1px))}
 .window-heading-content{display:block;max-inline-size:100%;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 p.has-window-heading{display:flow-root;text-indent:0}
 p.has-window-heading::after{content:"";display:block;clear:both}

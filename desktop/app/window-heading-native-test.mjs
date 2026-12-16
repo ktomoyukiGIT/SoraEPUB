@@ -35,8 +35,11 @@ export function measureWindowHeading(doc = document) {
   const reserved = vertical ? box.width : box.height;
   const avoided = rows.slice(0, lines).every(row => row.start >= inlineEnd - .5);
   const returned = rows.length > lines && rows[lines].start < inlineEnd - pitch;
-  const result = { vertical, lines, pitch, computedPitch, box, content, centerError, titleOverflow, overlapping, reserved, avoided, returned, rows: rows.slice(0, lines + 1) };
-  if (Math.abs(reserved - lines * pitch) > 1 || centerError > 1 || titleOverflow || overlapping || !avoided || !returned) throw Error('窓見出しの配置: ' + JSON.stringify(result));
+  const boxError = Math.min(Math.abs(reserved - lines * pitch), Math.abs(reserved - lines * computedPitch));
+  const result = { vertical, lines, pitch, computedPitch, boxError, box, content, centerError, titleOverflow, overlapping, reserved, avoided, returned, rows: rows.slice(0, lines + 1) };
+  // WebKitではlh単位と計算済み行高の端数処理が異なる場合がある。
+  // 箱はCSS行高または実測行送りのどちらかと一致し、回り込みは実測行数で検査する。
+  if (boxError > 1 || centerError > 1 || titleOverflow || overlapping || !avoided || !returned) throw Error('窓見出しの配置: ' + JSON.stringify(result));
   return result;
 }
 
