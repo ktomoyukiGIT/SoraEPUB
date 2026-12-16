@@ -5,6 +5,7 @@ use std::{
     path::Path,
     sync::atomic::{AtomicU64, Ordering},
 };
+pub const IMAGE_LIMIT: usize = 64 * 1024 * 1024;
 static SEQUENCE: AtomicU64 = AtomicU64::new(0);
 pub fn atomic_write(path: &Path, data: &[u8]) -> io::Result<()> {
     let parent = path
@@ -73,7 +74,7 @@ pub fn read_images(root: &Path) -> io::Result<PickedImages> {
                     && p != ".."
                     && p.bytes()
                         .all(|c| c.is_ascii_alphanumeric() || b"._-".contains(&c))
-            }) || entry.metadata()?.len() > 5 * 1024 * 1024
+            }) || entry.metadata()?.len() > IMAGE_LIMIT as u64
             {
                 result.skipped += 1;
                 continue;
@@ -94,10 +95,10 @@ pub fn read_images(root: &Path) -> io::Result<PickedImages> {
     Ok(result)
 }
 pub fn load_image(root: &Path, relative: &str) -> io::Result<Vec<u8>> {
-    load_limit(root, relative, 5 * 1024 * 1024)
+    load_limit(root, relative, IMAGE_LIMIT)
 }
 pub fn load_external(root: &Path, relative: &str) -> io::Result<Vec<u8>> {
-    load_limit(root, relative, 64 * 1024 * 1024)
+    load_limit(root, relative, IMAGE_LIMIT)
 }
 pub fn image_path(root: &Path, relative: &str, limit: usize) -> io::Result<std::path::PathBuf> {
     if !relative.split('/').all(|p| {
@@ -167,6 +168,21 @@ mod tests {
         fn drop(&mut self) {
             let _ = fs::remove_dir_all(&self.path);
         }
+    }
+    #[test]
+    fn image_candidates_and_reads_share_the_same_limit() {
+        let root = Folder::new();
+        let path = root.path.join("large.png");
+        let file = fs::File::create(&path).unwrap();
+        file.set_len(6 * 1024 * 1024).unwrap();
+        assert_eq!(read_images(&root.path).unwrap().files.len(), 1);
+        assert_eq!(
+            load_external(&root.path, "large.png").unwrap().len(),
+            6 * 1024 * 1024
+        );
+        file.set_len(IMAGE_LIMIT as u64 + 1).unwrap();
+        assert!(read_images(&root.path).unwrap().files.is_empty());
+        assert!(load_external(&root.path, "large.png").is_err());
     }
     #[test]
     fn save_replaces_only_after_complete_write_and_preserves_other_files() {

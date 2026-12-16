@@ -40,7 +40,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libxdo-dev xvfb xdg-utils fonts-noto-cjk
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libxdo-dev xvfb xdg-utils fontconfig fonts-noto-cjk
       - name: 固定依存の取得
         run: |
           rustup update stable --no-self-update
@@ -62,6 +62,7 @@ jobs:
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/soraepub-editor-tests/node_modules/playwright-core" node tests/editor_drag.browser.cjs
           cargo build --example gui --offline --locked
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/soraepub-editor-tests/node_modules/playwright-core" node tests/appearance.browser.cjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/soraepub-editor-tests/node_modules/playwright-core" node tests/window_headings.browser.cjs
       - name: デスクトップRustの試験
         run: cargo test --manifest-path desktop/src-tauri/Cargo.toml --offline --locked
       - name: 現在のOS用アプリをビルド

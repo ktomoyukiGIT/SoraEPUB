@@ -83,11 +83,11 @@ cursor();
 const { check, showColophon, follow, showPage, setZoom } = createPreviewController(state, {
     $, invoke, editor, status, go, goPosition, editMetadata
 });
-const { refreshImageFolder, save, open, exportBook } = createProjectController(state, {
+const { reflectBook, newBook, refreshImageFolder, save, open, exportBook } = createProjectController(state, {
     $, invoke, editor, status, ready: () => recoveryReady, input, title, check
 });
 // モジュール全体の初期化をIPC待ちで止めない（WebKitの動的importとの競合を避ける）。
-const appearanceReady = invoke('application_test_mode').then(testMode => createAppearanceController(editor, setZoom, status, testMode));
+const appearanceReady = invoke('application_test_mode').then(testMode => createAppearanceController(editor, setZoom, status, testMode, () => invoke('font_families')));
 // 原稿の移動・注記入力
 function go(line: number, followPreview = true) {
     state.suppressFollow = !followPreview;
@@ -472,6 +472,11 @@ async function close(quitting = false) {
         return;
     closing = true;
     try {
+        if (state.saving) {
+            status('ファイルの処理が終わるまでお待ちください');
+            if (quitting) await invoke('cancel_quit');
+            return;
+        }
         if (!state.dirty || await invoke('confirm_discard')) {
             if (quitting)
                 document.body.inert = true;
@@ -507,34 +512,7 @@ window.addEventListener('soraepub-menu', (e: any) => {
         return;
     }
     const actions: any = {
-        new: async () => {
-            if (state.opening || state.saving) {
-                status('ファイルの処理が終わるまでお待ちください');
-                return;
-            }
-            if (state.dirty && !await invoke('confirm_replace', { kind: 'project' }))
-                return;
-            state.recovery?.pause();
-            try {
-                await invoke('reset_save_path');
-                state.assets = [];
-                state.candidates = [];
-                state.book = {
-                    metadata: {} as any, title: '', creator: '', title_reading: '', creator_reading: '', publisher: '', date: '', description: '', cover_path: null as string | null, identifier: `urn:uuid:${crypto.randomUUID()}`, writing_mode: 'vertical_rl'
-                };
-                resetDoc(editor, '', 16);
-                state.dirty = false;
-                state.editRevision++;
-                state.name = '名称未設定';
-                title();
-                await state.recovery?.replace();
-                await refreshImageFolder();
-                check();
-            }
-            finally {
-                state.recovery?.resume();
-            }
-        }, recover: () => state.recovery?.prompt(true), open, import: open, save: () => save(), 'save-as': () => save(true), export: exportBook, find: () => showFind(), undo: () => undo(editor), redo: () => redo(editor), metadata: () => $('book-edit').click(), appearance: () => appearanceReady.then(controller => controller.open())
+        new: newBook, recover: () => state.recovery?.prompt(true), open, import: () => open(undefined, 'text'), save: () => save(), 'save-as': () => save(true), export: exportBook, find: () => showFind(), undo: () => undo(editor), redo: () => redo(editor), metadata: () => $('book-edit').click(), appearance: () => appearanceReady.then(controller => controller.open())
     };
     actions[e.detail]?.();
 });
@@ -634,10 +612,7 @@ state.recovery = createRecovery({
         state.dirty = true;
         state.editRevision++;
         state.name = `復旧：${result.name || state.book.title || '名称未設定'}`;
-        state.page = 0;
-        ($('mode') as HTMLSelectElement).value = state.book.writing_mode;
-        title();
-        $('book-label').textContent = state.book.title || '未設定';
+        reflectBook();
         editor.dispatch({ selection: { anchor: Math.min(result.cursor || 0, editor.state.doc.length) } });
         await refreshImageFolder();
         await check();

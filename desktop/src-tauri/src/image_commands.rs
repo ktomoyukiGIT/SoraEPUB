@@ -4,32 +4,36 @@ use tauri::{Manager, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 
 #[tauri::command]
-pub(crate) fn read_project_image(
+pub(crate) async fn read_project_image(
     app: tauri::AppHandle,
     window: WebviewWindow,
     path: String,
 ) -> Result<tauri::ipc::Response, String> {
-    let state = app.state::<Documents>();
-    let state = state.0.lock().map_err(|e| e.to_string())?;
-    let d = state
-        .documents
-        .get(window.label())
-        .ok_or("本を開いてください")?;
-    if let Some(root) = &d.images {
-        let root = root.clone();
-        drop(state);
-        return crate::files::load_external(&root, &path)
-            .map(tauri::ipc::Response::new)
-            .map_err(|e| format!("画像を読めません：{path}（{e}）"));
-    }
-    let data = d
-        .assets
-        .iter()
-        .find(|a| a.path == path)
-        .ok_or("画像がありません")?
-        .data
-        .clone();
-    Ok(tauri::ipc::Response::new(data))
+    tauri::async_runtime::spawn_blocking(move || {
+        let state = app.state::<Documents>();
+        let state = state.0.lock().map_err(|e| e.to_string())?;
+        let d = state
+            .documents
+            .get(window.label())
+            .ok_or("本を開いてください")?;
+        if let Some(root) = &d.images {
+            let root = root.clone();
+            drop(state);
+            return crate::files::load_external(&root, &path)
+                .map(tauri::ipc::Response::new)
+                .map_err(|e| format!("画像を読めません：{path}（{e}）"));
+        }
+        let data = d
+            .assets
+            .iter()
+            .find(|a| a.path == path)
+            .ok_or("画像がありません")?
+            .data
+            .clone();
+        Ok(tauri::ipc::Response::new(data))
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 #[tauri::command]
 pub(crate) fn image_warnings(

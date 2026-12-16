@@ -61,12 +61,24 @@ fn underline_style(name: &str) -> Option<&'static str> {
 }
 
 pub(super) fn inline_heading_name(name: &str) -> Option<(DecorationKind, u8)> {
+    inline_heading_options(name).map(|(kind, level, _)| (kind, level))
+}
+fn inline_heading_options(name: &str) -> Option<(DecorationKind, u8, u8)> {
+    let (name, lines) = if let Some((number, rest)) = name.split_once("行取り") {
+        let lines = aozora_number(number)?;
+        if !matches!(lines, 2 | 3) || !rest.starts_with('窓') {
+            return None;
+        }
+        (rest, lines as u8)
+    } else {
+        (name, 2)
+    };
     let (kind, level) = if let Some(rest) = name.strip_prefix("同行") {
         (DecorationKind::RunInHeading, rest)
     } else {
         (DecorationKind::WindowHeading, name.strip_prefix('窓')?)
     };
-    Some((kind, heading_level(level)?))
+    Some((kind, heading_level(level)?, lines))
 }
 pub(super) fn annotation_kind(name: &str) -> Option<DecorationKind> {
     let name = decoration_name(name);
@@ -140,8 +152,12 @@ fn font_size_number(value: &str) -> Option<u16> {
 
 pub(super) fn annotation_value(note: &str) -> Option<String> {
     let name = decoration_name(note);
-    if let Some((_, level)) = inline_heading_name(name) {
-        return Some(level.to_string());
+    if let Some((_, level, lines)) = inline_heading_options(name) {
+        return Some(if lines == 3 {
+            format!("{level}:3")
+        } else {
+            level.to_string()
+        });
     }
     if let Some(style) = emphasis_style(name) {
         return (style != "sesame").then(|| style.into());

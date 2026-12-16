@@ -191,6 +191,11 @@ pub(crate) fn smoke_workspace(
                 .project = Some(path);
             Ok(serde_json::json!(true))
         }
+        "request-close" => {
+            // OSの閉じるボタンと同じ終了要求。試験モードだけで受け付ける。
+            window.close().map_err(|e| e.to_string())?;
+            Ok(serde_json::json!(true))
+        }
         "new" => {
             let label = new_document(app.clone())?;
             Ok(serde_json::json!(label))
@@ -237,6 +242,11 @@ pub(crate) fn on_page_load(
         && window.label() == "main"
         && matches!(payload.event(), tauri::webview::PageLoadEvent::Finished)
     {
+        // 保存ダイアログを含む専用試験。通常起動には適用しない。
+        if std::env::var_os("SORAEPUB_TEST_EXPORT").is_some() {
+            let _ = window.eval("import('/export-native-test.mjs').catch(error => window.__TAURI__.core.invoke('smoke_report', {report: {ok:false,error:String(error)}}))");
+            return;
+        }
         let _=window.eval("import('/desktop-smoke.mjs').catch(error=>{window.__desktopSmokeError=String(error);if(window.__TAURI__)window.__TAURI__.core.invoke('smoke_report',{report:{ok:false,error:String(error)}});})");
         let debug = window.clone();
         std::thread::spawn(move || {

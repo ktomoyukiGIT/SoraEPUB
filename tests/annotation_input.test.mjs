@@ -35,6 +35,8 @@ test('章名/文字段階/見出しを固定の仮文字なしで入力する',(
  assert.equal(spec('chapter',{path:'一章／二節'}).before,'［＃章：一章／二節］');assert.throws(()=>spec('chapter',{path:'章／'}));
  assert.equal(spec('large',{steps:4}).before,'［＃4段階大きな文字］');
  assert.equal(spec('windowHeading',{level:'小'}).before,'［＃窓小見出し］');
+ assert.deepEqual(spec('windowHeading',{level:'中',lines:'3'}),{kind:'inline',singleLine:true,before:'［＃3行取り窓中見出し］',after:'［＃3行取り窓中見出し終わり］'});
+ assert.throws(()=>spec('windowHeading',{lines:'4'}));
  assert.throws(()=>edit('甲\n乙',0,3,spec('windowHeading',{level:'中'})));
 });
 test('区切り線は3種と任意の字数、選択本文は置き換えない',()=>{

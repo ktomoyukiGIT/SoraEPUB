@@ -43,7 +43,15 @@ impl<'de> Deserialize<'de> for Project {
         }
         let f = Fields::deserialize(deserializer)?;
         Ok(Self {
-            image_folder: f.image_folder,
+            // 古いWindows版の相対パスも他OSで読めるようにする。
+            // ドライブ指定/UNCを含む絶対パスは移動可能な参照ではないため変換しない。
+            image_folder: f.image_folder.map(|path| {
+                if !path.starts_with(['/', '\\']) && !path.contains(':') {
+                    path.replace('\\', "/")
+                } else {
+                    path
+                }
+            }),
             format: f.format,
             version: f.version,
             input: ManuscriptInput {
@@ -207,12 +215,16 @@ pub fn compact(
         None
     };
     let folder = root.map(std::path::Path::to_path_buf).or(sidecar);
-    p.image_folder = folder.as_ref().map(|f| {
-        f.strip_prefix(destination.parent().unwrap())
-            .unwrap_or(f)
-            .to_string_lossy()
-            .into_owned()
-    });
+    p.image_folder = folder
+        .as_ref()
+        .map(|f| match f.strip_prefix(destination.parent().unwrap()) {
+            Ok(relative) => relative
+                .components()
+                .map(|part| part.as_os_str().to_string_lossy())
+                .collect::<Vec<_>>()
+                .join("/"),
+            Err(_) => f.to_string_lossy().into_owned(),
+        });
     p.version = if p.input.metadata.split_at_large_headings {
         5
     } else {
@@ -222,9 +234,78 @@ pub fn compact(
     Ok(folder)
 }
 
+// Windowsでも使える保存名。書名そのものは変更しない。
+pub fn suggested_name(title: &str, extension: &str) -> String {
+    let clean: String = title
+        .chars()
+        .map(|c| {
+            if c.is_control() || "<>:\"/\\|?*".contains(c) {
+                '_'
+            } else {
+                c
+            }
+        })
+        .take(80)
+        .collect();
+    let clean = clean.trim().trim_end_matches('.');
+    let stem = if clean.is_empty() { "SoraEPUB" } else { clean };
+    let reserved = stem.split('.').next().unwrap_or("").to_ascii_uppercase();
+    let prefix = if matches!(reserved.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+        || (reserved.len() == 4
+            && (reserved.starts_with("COM") || reserved.starts_with("LPT"))
+            && matches!(reserved.as_bytes()[3], b'1'..=b'9'))
+    {
+        "_"
+    } else {
+        ""
+    };
+    format!("{prefix}{stem}.{extension}")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn image_folder_paths_are_portable_without_changing_absolute_paths() {
+        let json = serde_json::json!({"format":"soraepub-project","version":4,"title":"本","identifier":"id","source":"本文","writing_mode":"vertical_rl"});
+        for (path, expected) in [
+            (r"book\images", "book/images"),
+            (r"C:\book\images", r"C:\book\images"),
+            (r"\\server\images", r"\\server\images"),
+        ] {
+            let mut value = json.clone();
+            value["image_folder"] = path.into();
+            assert_eq!(
+                Project::read(&serde_json::to_vec(&value).unwrap())
+                    .unwrap()
+                    .image_folder
+                    .as_deref(),
+                Some(expected)
+            );
+        }
+        let mut p = Project::read(&serde_json::to_vec(&json).unwrap()).unwrap();
+        let base = std::env::temp_dir();
+        compact(
+            &mut p,
+            &base.join("book.sora"),
+            &[],
+            Some(&base.join("book").join("images")),
+        )
+        .unwrap();
+        assert_eq!(p.image_folder.as_deref(), Some("book/images"));
+    }
+    #[test]
+    fn suggested_names_keep_titles_and_avoid_invalid_or_reserved_names() {
+        for (title, expected) in [
+            ("本の名前", "本の名前.sora"),
+            ("", "SoraEPUB.sora"),
+            ("../a:b?", ".._a_b_.sora"),
+            ("CON", "_CON.sora"),
+            ("NUL.txt", "_NUL.txt.sora"),
+        ] {
+            assert_eq!(suggested_name(title, "sora"), expected);
+        }
+    }
     #[test]
     fn heading_split_requires_generation_five_only_when_enabled() {
         let json = serde_json::json!({"format":"soraepub-project","version":4,"title":"本","creator":"人","identifier":"id","source":"元の本文","writing_mode":"vertical_rl"});

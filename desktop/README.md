@@ -22,7 +22,7 @@ SoraEPUBのソースから、自分のパソコンで起動できるアプリを
 3. **Code → Download ZIP** を選びます。
 4. ZIPを展開します。通常、`SoraEPUB-main`というフォルダになります。
 
-この手順は0.9.1以降のソースが対象です。版を固定したい場合は、[v0.9.1のリリース](https://github.com/ktomoyukiGIT/SoraEPUB/releases/tag/v0.9.1)のSource codeからも取得できます。
+この手順は0.9.1以降のソースが対象です。版を固定したい場合は、[v0.9.3のリリース](https://github.com/ktomoyukiGIT/SoraEPUB/releases/tag/v0.9.3)のSource codeからも取得できます。
 
 ZIPを使う手順ではGitの導入は不要です。Gitで管理する場合は、次の方法でもmainを取得できます。
 
@@ -233,7 +233,7 @@ python tools/build_desktop.py
 sudo apt update
 sudo apt install build-essential curl wget file pkg-config libssl-dev \
   libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev \
-  libxdo-dev patchelf xdg-utils fonts-noto-cjk python3
+  libxdo-dev patchelf xdg-utils fontconfig fonts-noto-cjk python3
 ```
 
 これらはビルド、画面表示、メニュー操作、外部ブラウザ、日本語表示などに使用します。

@@ -403,6 +403,7 @@ pub(crate) fn inline_heading_level(range: &DecorationRange) -> &str {
     range
         .value
         .as_deref()
+        .map(|v| v.split(':').next().unwrap_or(v))
         .filter(|v| matches!(*v, "2" | "3" | "4"))
         .unwrap_or("3")
 }
@@ -447,16 +448,37 @@ fn render_inline_headings(
             } else {
                 "window-heading"
             };
-            let measure = if heading.kind == DecorationKind::WindowHeading {
+            let window = heading.kind == DecorationKind::WindowHeading;
+            let measure = if window {
+                let lines = if heading.value.as_deref().is_some_and(|v| v.ends_with(":3")) {
+                    3
+                } else {
+                    2
+                };
+                let size = match level {
+                    "2" => 1.2,
+                    "4" => 1.0,
+                    _ => 1.1,
+                };
+                // 箱の行取りは本文の行送り、見出しの長さだけは見出し文字の大きさから求める。
+                // ルビなどの分割不能なまとまりはCSSのmin-contentで確保する。
                 format!(
-                    " style=\"inline-size:{}em\"",
-                    (heading.end - heading.start).div_ceil(2).max(1)
+                    " style=\"--window-lines:{lines};inline-size:{:.2}em\"",
+                    (heading.end - heading.start).div_ceil(lines).max(1) as f64 * size + 1.0
                 )
             } else {
                 String::new()
             };
             out.push_str(&format!("<span class=\"{class} inline-heading-level-{level}\" role=\"heading\" aria-level=\"{level}\"{measure}>"));
+            if window {
+                out.push_str(&format!(
+                    "<span class=\"window-heading-content inline-heading-level-{level}\">"
+                ));
+            }
             out.push_str(&fragment(heading.start, heading.end)?);
+            if window {
+                out.push_str("</span>");
+            }
             out.push_str("</span>");
             cursor = heading.end;
         }

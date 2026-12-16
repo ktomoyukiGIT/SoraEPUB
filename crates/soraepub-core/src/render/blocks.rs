@@ -100,7 +100,7 @@ pub fn render_block(block: &Block) -> Result<String, RenderError> {
         }
         Block::Paragraph(text) => format!(
             "<p{}>{}</p>\n",
-            inline_end_class(text),
+            paragraph_class(text),
             render_text_block(text)?
         ),
         Block::Structured(StructuredBlock::Heading { level, content, .. }) => {
@@ -109,7 +109,7 @@ pub fn render_block(block: &Block) -> Result<String, RenderError> {
             }
             format!(
                 "<h{level}{}>{}</h{level}>\n",
-                inline_end_class(content),
+                paragraph_class(content),
                 render_text_block(content)?
             )
         }
@@ -349,15 +349,21 @@ pub(crate) fn render_chapter_blocks(blocks: &[Block]) -> Result<String, RenderEr
     illustrations::preview(blocks)
 }
 
-fn inline_end_class(block: &TextBlock) -> &'static str {
-    if block
+fn paragraph_class(block: &TextBlock) -> &'static str {
+    let end = block
         .ranges
         .iter()
-        .any(|r| r.kind == DecorationKind::InlineEndAligned)
-    {
-        " class=\"has-inline-end\""
-    } else {
-        ""
+        .any(|r| r.kind == DecorationKind::InlineEndAligned);
+    let window = block
+        .ranges
+        .iter()
+        .any(|r| r.kind == DecorationKind::WindowHeading && r.start < r.end)
+        && !super::inline::complex_inline_headings(&block.ranges);
+    match (end, window) {
+        (true, true) => " class=\"has-inline-end has-window-heading\"",
+        (true, false) => " class=\"has-inline-end\"",
+        (false, true) => " class=\"has-window-heading\"",
+        (false, false) => "",
     }
 }
 

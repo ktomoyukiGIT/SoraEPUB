@@ -7,34 +7,81 @@ use tauri::{Manager, WebviewWindow};
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons};
 
 #[tauri::command]
-pub(crate) fn preview(input: app::ManuscriptInput) -> Result<app::PreviewOutput, String> {
-    app::preview(&input).map_err(|e| e.to_string())
+pub(crate) async fn preview(input: app::ManuscriptInput) -> Result<app::PreviewOutput, String> {
+    tauri::async_runtime::spawn_blocking(move || app::preview(&input).map_err(|e| e.to_string()))
+        .await
+        .map_err(|e| e.to_string())?
 }
 #[tauri::command]
-pub(crate) fn colophon_preview(input: app::ManuscriptInput) -> Result<String, String> {
-    app::colophon_preview(&input).map_err(|e| e.to_string())
+pub(crate) async fn colophon_preview(input: app::ManuscriptInput) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        app::colophon_preview(&input).map_err(|e| e.to_string())
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
-#[tauri::command]
-pub(crate) fn export(
-    app: tauri::AppHandle,
-    window: WebviewWindow,
+fn export_bytes(
+    app: &tauri::AppHandle,
+    window: &WebviewWindow,
     mut input: app::ManuscriptInput,
 ) -> Result<Vec<u8>, String> {
-    if let Some(d) = app
-        .state::<Documents>()
-        .0
-        .lock()
-        .map_err(|e| e.to_string())?
-        .documents
-        .get(window.label())
-    {
-        if let Some(root) = &d.images {
-            project::load_references(&mut input, root)?;
-        } else {
-            project::merge(&mut input, &d.assets)
-        }
+    let (root, assets) = {
+        let state = app.state::<Documents>();
+        let state = state.0.lock().map_err(|e| e.to_string())?;
+        let d = state
+            .documents
+            .get(window.label())
+            .ok_or("本を開いてください")?;
+        (
+            d.images.clone(),
+            if d.images.is_none() {
+                d.assets.clone()
+            } else {
+                vec![]
+            },
+        )
+    };
+    if let Some(root) = root {
+        project::load_references(&mut input, &root)?;
+    } else {
+        project::merge(&mut input, &assets);
     }
     app::export(&input).map_err(|e| e.to_string())
+}
+#[tauri::command]
+pub(crate) async fn export(
+    app: tauri::AppHandle,
+    window: WebviewWindow,
+    input: app::ManuscriptInput,
+) -> Result<Vec<u8>, String> {
+    tauri::async_runtime::spawn_blocking(move || export_bytes(&app, &window, input))
+        .await
+        .map_err(|e| e.to_string())?
+}
+#[tauri::command]
+pub(crate) async fn export_file(
+    app: tauri::AppHandle,
+    window: WebviewWindow,
+    input: app::ManuscriptInput,
+) -> Result<bool, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let Some(selected) = app
+            .dialog()
+            .file()
+            .set_parent(&window)
+            .add_filter("EPUB", &["epub"])
+            .set_file_name(project::suggested_name(&input.title, "epub"))
+            .blocking_save_file()
+        else {
+            return Ok(false);
+        };
+        let path = selected.into_path().map_err(|e| e.to_string())?;
+        let bytes = export_bytes(&app, &window, input)?;
+        files::atomic_write(&path, &bytes).map_err(|e| e.to_string())?;
+        Ok(true)
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 #[tauri::command]
 pub(crate) fn book_css() -> &'static str {
@@ -55,6 +102,11 @@ pub(crate) async fn save_file(
             "epub" => ("SoraEPUB.epub", "epub"),
             _ => return Err("保存形式が不正です".into()),
         };
+        let name = if kind == "project" {
+            project::suggested_name(&project::Project::read(&data)?.input.title, extension)
+        } else {
+            name.into()
+        };
         let previous = if kind == "project" && !save_as.unwrap_or(false) {
             app.state::<Documents>()
                 .0
@@ -74,7 +126,7 @@ pub(crate) async fn save_file(
                 .file()
                 .set_parent(&window)
                 .add_filter("SoraEPUB", &[extension])
-                .set_file_name(name)
+                .set_file_name(&name)
                 .blocking_save_file()
             else {
                 return Ok(false);
@@ -99,7 +151,7 @@ pub(crate) async fn save_file(
             data
         };
         files::atomic_write(&path, &data).map_err(|e| e.to_string())?;
-        if kind == "project" || (kind == "book" && path.extension().is_some_and(|e| e == "json")) {
+        if kind == "project" {
             app.state::<Documents>()
                 .0
                 .lock()
@@ -166,14 +218,6 @@ pub(crate) async fn open_file(
         if is_project {
             let _=window.eval("window.dispatchEvent(new CustomEvent('soraepub-progress',{detail:'本文・画像情報を準備しています…'}))");
             let mut p = project::Project::read(&data)?;
-            if p.input.cover_path.is_none() {
-                p.input.cover_path = p
-                    .input
-                    .assets
-                    .iter()
-                    .find(|a| a.cover)
-                    .map(|a| a.path.clone());
-            }
             asset_paths = p.input.assets.iter().map(|a| a.path.clone()).collect();
             if p.image_folder.is_some(){asset_paths=project::referenced(&p.input)?;}
             let state = app.state::<Documents>();

@@ -19,7 +19,7 @@ export function annotationForm(action){
   externalLink:{title:'外部リンク',note:'http:// または https:// で始まるASCII表記のURLと表示文字を指定します。日本語URLは符号化した表記を使います。クリックすると既定のブラウザで開きます。',fields:[{key:'url',label:'URL',value:''},{key:'label',label:'表示文字',value:''}]},
   chapter:{title:'章・節' ,note:'階層は「第一章／第一節」のように／で区切ります。本文に章名は挿入しません。',fields:[{key:'path',label:'章・節の名前',value:''}]},
   inlineHeading:{title:'同行見出し',note:'見出しにする文字を1行の中で選択してください。',fields:[{key:'level',label:'見出しの大きさ',value:'中',options:[['大','大見出し'],['中','中見出し'],['小','小見出し']]}]},
-  windowHeading:{title:'窓見出し',note:'見出しにする文字を1行の中で選択してください。',fields:[{key:'level',label:'見出しの大きさ',value:'中',options:[['大','大見出し'],['中','中見出し'],['小','小見出し']]}]},
+  windowHeading:{title:'窓見出し',note:'見出しにする文字を1行の中で選択してください。本文2行分または3行分の窓の中央に配置します。',fields:[{key:'level',label:'見出しの大きさ',value:'中',options:[['大','大見出し'],['中','中見出し'],['小','小見出し']]},{key:'lines',label:'行取り',value:'2',options:[['2','2行取り'],['3','3行取り']]}]},
  };
  return forms[action];
 }
@@ -53,7 +53,7 @@ export function annotationSpec(action,raw={}){
   case 'measure':name=`${v.measure}字詰め`;end='字詰め';break;
   case 'large':case 'small':name=`${v.steps}段階${action==='large'?'大きな文字':'小さな文字'}`;return {kind:'inline',before:`［＃${name}］`,after:`［＃${action==='large'?'大きな文字':'小さな文字'}終わり］`};
   case 'chapter':if(v.path.split('／').some(p=>!p.trim()))throw Error('章・節の名前を空にしないでください');return {kind:'marker',before:`［＃章：${v.path}］`};
-  case 'inlineHeading':case 'windowHeading':name=`${action==='inlineHeading'?'同行':'窓'}${v.level}見出し`;return {kind:'inline',singleLine:true,before:`［＃${name}］`,after:`［＃${name}終わり］`};
+  case 'inlineHeading':case 'windowHeading':name=`${action==='windowHeading'&&v.lines==='3'?'3行取り':''}${action==='inlineHeading'?'同行':'窓'}${v.level}見出し`;return {kind:'inline',singleLine:true,before:`［＃${name}］`,after:`［＃${name}終わり］`};
  }
  return v.scope==='line'?{kind:'line',before:`［＃${name}］`,after:''}:{kind:'range',before:`［＃ここから${name}］`,after:`［＃ここで${end}終わり］`};
 }

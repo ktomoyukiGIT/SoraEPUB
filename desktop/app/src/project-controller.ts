@@ -1,4 +1,6 @@
 // 保存・読込・書出しを扱う。編集世代と復旧の待機/抑止を維持する。
+import { createWorkspaceState } from './workspace-state';
+import { requestTextImport } from './text-import-dialog';
 import { resetDoc } from './editor';
 import { decodeText } from '../../../ui/helpers.mjs';
 import type { WorkspaceServices, WorkspaceState } from './workspace-state';
@@ -10,6 +12,44 @@ interface ProjectServices extends WorkspaceServices {
 }
 export function createProjectController(state: WorkspaceState, services: ProjectServices) {
     const { $, invoke, editor, status, ready, input, title, check } = services;
+    function reflectBook() {
+        state.page = 0;
+        state.pendingLine = null;
+        ($('mode') as HTMLSelectElement).value = state.book.writing_mode;
+        $('book-label').textContent = state.book.title || '未設定';
+        title();
+    }
+    async function newBook() {
+        await ready();
+        if (state.opening || state.saving || state.recovery?.busy) {
+            status('ファイルの処理が終わるまでお待ちください');
+            return;
+        }
+        state.opening = true;
+        state.recovery?.pause();
+        try {
+            if (state.dirty && !await invoke('confirm_replace', { kind: 'project' })) return;
+            await invoke('reset_save_path');
+            clearTimeout(state.timer);
+            state.generation++;
+            state.assets = [];
+            state.candidates = [];
+            state.book = createWorkspaceState().book;
+            resetDoc(editor, '', 16);
+            state.dirty = false;
+            state.editRevision++;
+            state.name = '名称未設定';
+            reflectBook();
+            await state.recovery?.replace();
+            await refreshImageFolder();
+            await check();
+        } catch (e) {
+            status(`新しい本を作れませんでした：${e}`);
+        } finally {
+            state.opening = false;
+            state.recovery?.resume();
+        }
+    }
     async function refreshImageFolder() {
         const path = await invoke('current_image_folder');
         const text = typeof path === 'string' && path ? path : state.assets.length ? 'ファイル内の画像' : '未選択';
@@ -51,7 +91,7 @@ export function createProjectController(state: WorkspaceState, services: Project
             state.saving = false;
         }
     }
-    async function open(selected?: any) {
+    async function open(selected?: any, fileKind = 'project') {
         await ready();
         if (state.opening || state.saving || state.recovery?.busy) {
             status('ファイルの処理が終わるまでお待ちください');
@@ -62,7 +102,7 @@ export function createProjectController(state: WorkspaceState, services: Project
         status('ファイルを選択・読み込んでいます…');
         await new Promise(r => setTimeout(r, 0));
         try {
-            const file = selected?.project ? selected : await invoke('open_file', { kind: 'book' });
+            const file = selected?.project ? selected : await invoke('open_file', { kind: fileKind });
             if (!file) {
                 status('開く操作を取り消しました');
                 return;
@@ -70,6 +110,11 @@ export function createProjectController(state: WorkspaceState, services: Project
             status('原稿と画像情報を準備しています…');
             await new Promise(r => setTimeout(r, 0));
             const kind = file.project || /\.(json|sora|soraepub)$/i.test(file.name) ? 'project' : 'text';
+            const textMode = kind === 'text' ? await requestTextImport() : null;
+            if (kind === 'text' && !textMode) {
+                status('開く操作を取り消しました');
+                return;
+            }
             if (state.dirty && !await invoke('confirm_replace', { kind })) {
                 status('開く操作を取り消しました');
                 return;
@@ -91,21 +136,23 @@ export function createProjectController(state: WorkspaceState, services: Project
             }
             else {
                 text = decodeText(new Uint8Array(file.data)).text;
-                await invoke('reset_save_path');
-                state.assets = [];
-                state.candidates = [];
+                if (textMode === 'new') {
+                    await invoke('reset_save_path');
+                    state.book = createWorkspaceState().book;
+                    state.assets = [];
+                    state.candidates = [];
+                }
+                // 本文の入れ替えでは書誌・画像・保存先を同じ本のものとして保持する。
             }
             clearTimeout(state.timer);
             state.generation++;
             resetDoc(editor, text, 16);
-            state.name = state.book.title || file.name;
+            if (textMode !== 'replace')
+                state.name = state.book.title || file.name;
             state.dirty = kind === 'text';
             state.editRevision++;
             await state.recovery?.replace();
-            state.page = 0;
-            ($('mode') as HTMLSelectElement).value = state.book.writing_mode;
-            title();
-            $('book-label').textContent = state.book.title || '未設定';
+            reflectBook();
             await refreshImageFolder();
             await check();
             status(`${$('problems-body').textContent?.includes('画像') ? '画像に問題があります。 ' : ''}開きました：${state.name}（${editor.state.doc.length.toLocaleString()}字・画像${state.assets.length}枚）`);
@@ -119,17 +166,25 @@ export function createProjectController(state: WorkspaceState, services: Project
         }
     }
     async function exportBook() {
+        await ready();
+        if (state.saving || state.opening || state.recovery?.busy) {
+            status('ファイルの処理が終わるまでお待ちください');
+            return;
+        }
+        state.saving = true;
         try {
             await check();
-            const bytes = await invoke('export', { input: input() });
-            const ok = await invoke('save_file', { kind: 'epub', data: bytes });
+            status('EPUBの保存先を選択・作成しています…');
+            const ok = await invoke('export_file', { input: input() });
             status(ok ? 'EPUBを保存しました' : '書き出しを取り消しました');
         }
         catch (e) {
             status(`書き出せませんでした：${e}`);
+        } finally {
+            state.saving = false;
         }
     }
     return {
-        refreshImageFolder, save, open, exportBook
+        reflectBook, newBook, refreshImageFolder, save, open, exportBook
     };
 }
