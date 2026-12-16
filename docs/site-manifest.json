@@ -11,8 +11,8 @@
   },
   {
     "path": "SoraEPUB_Annotation_Reference/SoraEPUB_対応注記完全リファレンス.pdf",
-    "bytes": 10121197,
-    "sha256": "384fa74dbe7556474cfb397048a1a329bd6cea68f195dc54ba114ec9d581f913"
+    "bytes": 10121857,
+    "sha256": "f9f1e985a73b011015113e6823f1328048edfddfa71467a3712f711e1ad906d2"
   },
   {
     "path": "SoraEPUB_Annotation_Reference/assets/accent.png",
@@ -901,8 +901,8 @@
   },
   {
     "path": "SoraEPUB_Annotation_Reference/index.html",
-    "bytes": 496058,
-    "sha256": "f4765d180363aa928c41809615765709203ccb7d1e818e964e581358ce5b0320"
+    "bytes": 496109,
+    "sha256": "f110ea3525cc480639c0c9fd1ccd6baf5ffb27eb73857a655549a74fcd35be2b"
   },
   {
     "path": "SoraEPUB_Annotation_Reference/samples/accent.epub",
@@ -1475,6 +1475,11 @@
     "sha256": "dad4809d7f56c446b19597801338f072f2b4ec230746cb7400d6e55ec8b0cc26"
   },
   {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-window-large-093.epub",
+    "bytes": 5499,
+    "sha256": "212a928fd15b7a1d2e924358ea20e74df14abe87dd7443999964bf095ca1f1db"
+  },
+  {
     "path": "SoraEPUB_Annotation_Reference/samples/heading-window-large.epub",
     "bytes": 5367,
     "sha256": "17e7784d706318c21af27378279d1818ef660b750c0b2c5b247297382446d0ac"
@@ -1483,6 +1488,16 @@
     "path": "SoraEPUB_Annotation_Reference/samples/heading-window-large.txt",
     "bytes": 475,
     "sha256": "23460848cb55943a378a15b72c15541dd78655a9ef62edf71261a6db4d4bd79a"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-window-medium-093.epub",
+    "bytes": 5505,
+    "sha256": "d87116c874180af0957e64e918d3e7fb1699918b3699794639b310c049c6753b"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-window-medium-3-lines-093.epub",
+    "bytes": 5514,
+    "sha256": "c43a3f66cc45bf87dab571a0ca257dd933c14489e33e3348e1ef9f0e16e66a65"
   },
   {
     "path": "SoraEPUB_Annotation_Reference/samples/heading-window-medium-3-lines.epub",
@@ -1503,6 +1518,11 @@
     "path": "SoraEPUB_Annotation_Reference/samples/heading-window-medium.txt",
     "bytes": 475,
     "sha256": "45c2219d29f315d8f3ddeb70c117f885d7b71ec0ee8b51ce6ffaeaca385e58f7"
+  },
+  {
+    "path": "SoraEPUB_Annotation_Reference/samples/heading-window-small-093.epub",
+    "bytes": 5500,
+    "sha256": "14caed55bdb1191512b29e3279a21c001533361c18d43afe979c6ae7a7782c84"
   },
   {
     "path": "SoraEPUB_Annotation_Reference/samples/heading-window-small.epub",
@@ -2236,8 +2256,8 @@
   },
   {
     "path": "SoraEPUB_User_Manual/SoraEPUB_操作マニュアル.pdf",
-    "bytes": 9364777,
-    "sha256": "207630bd06591957c726ba4e9f2458e30f992e9900b5c151ceec22ea7f90d7aa"
+    "bytes": 9364781,
+    "sha256": "7a6d89a6eeedd7cb7885f5a6a51108eb5330737aef00d06d91ecc8b7197855bd"
   },
   {
     "path": "SoraEPUB_User_Manual/assets/01-empty.png",
@@ -2426,8 +2446,8 @@
   },
   {
     "path": "SoraEPUB_User_Manual/index.html",
-    "bytes": 116600,
-    "sha256": "341a76bd49ab1bae3edee6eb80fbe1bc83e804cf3f38b57799702a1b1db8dedd"
+    "bytes": 116635,
+    "sha256": "bf06e7ee48439c3912869df8a59fcd2f97167da9a28a967e6d9085991cef8374"
   },
   {
     "path": "SoraEPUB_User_Manual/samples/gaiji.png",

@@ -461,10 +461,21 @@ fn render_inline_headings(
                     _ => 1.1,
                 };
                 // 箱の行取りは本文の行送り、見出しの長さだけは見出し文字の大きさから求める。
-                // ルビなどの分割不能なまとまりはCSSのmin-contentで確保する。
+                // ルビ付きの列を狭い箱内で折り返すと、書体によって読みが箱外へ出る。
+                // ルビを含む場合は一列分の長さを確保し、本文の行取り幅は維持する。
+                let length = heading.end - heading.start;
+                let inline_chars = if block.ranges.iter().any(|range| {
+                    range.kind == DecorationKind::Ruby
+                        && range.start >= heading.start
+                        && range.end <= heading.end
+                }) {
+                    length
+                } else {
+                    length.div_ceil(lines)
+                };
                 format!(
                     " style=\"--window-lines:{lines};inline-size:{:.2}em\"",
-                    (heading.end - heading.start).div_ceil(lines).max(1) as f64 * size + 1.0
+                    inline_chars.max(1) as f64 * size + 1.0
                 )
             } else {
                 String::new()
