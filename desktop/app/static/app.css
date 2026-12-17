@@ -41,6 +41,21 @@ button:disabled { opacity: .4; cursor: default; }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
 button.small { padding: 2px 9px; font-size: 12.5px; }
 button.icon { min-width: 28px; }
+/* 選択欄も通常のボタンと同じ細い枠・標準の文字に揃える。 */
+select {
+  font: 400 14px/1.5 var(--font); color: var(--ink); background-color: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px;
+}
+select:not([multiple]):not([size]), select[size="1"]:not([multiple]) {
+  appearance: none; -webkit-appearance: none; padding-right: 28px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right 12px center, right 8px center;
+  background-size: 4px 4px; background-repeat: no-repeat;
+  cursor: pointer;
+}
+select:hover:not(:disabled) { border-color: var(--muted); }
+select:disabled { opacity: .4; cursor: default; }
+select option, select optgroup { font-weight: 400; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* 上の帯 */
@@ -161,7 +176,6 @@ dialog.dlg .cfg-line input, dialog.dlg .cfg-line textarea, dialog.dlg .cfg-creat
 .cfg-line > :first-child { flex: 1; min-width: 0; }
 .cfg-creators { display: grid; gap: 4px; }
 .cfg-creator { display: grid; grid-template-columns: 2fr auto 1.4fr auto; gap: 4px; align-items: center; }
-dialog.dlg select { font: 14px var(--font); padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
 .cfg-inline { display: flex; gap: 16px; padding-top: 5px; }
 .cfg-stack { display: grid; gap: 4px; padding-top: 5px; }
 .cfg-flag { padding: 2px 0; }
@@ -209,7 +223,7 @@ dialog.dlg input[type=checkbox], dialog.dlg input[type=radio] { width: auto; }
   .cm-editor { font-size: 16px; }
 }
 
-[hidden]{display:none!important} #brand{font-size:12px;color:var(--muted);margin-left:auto} #outline{max-width:180px;font:12.5px var(--font)} .cm-warichu{color:var(--note)} #settings select{font:13px var(--font);color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+[hidden]{display:none!important} #brand{font-size:12px;color:var(--muted);margin-left:auto} #outline{max-width:180px;font-size:12.5px} .cm-warichu{color:var(--note)} #settings select{font-size:13px}
 
 button.pal{display:flex;justify-content:space-between;align-items:center;gap:8px}button.pal .key{font-size:12px;color:var(--muted)}
 .cm-editor .cm-search input{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
@@ -224,7 +238,7 @@ dialog.dlg{max-height:calc(100vh - 60px);overflow:auto}dialog.dlg .note{line-hei
 
 #find-window button[name=close]{display:none}#search-result{font-size:12.5px;color:var(--muted);margin:12px 0 0}
 
-.palette-note{font-size:12.5px;color:var(--muted);line-height:1.6;padding:0 12px}.annotation-dialog{width:540px;max-width:calc(100vw - 60px)}.annotation-dialog .field select{font:14px var(--font);color:var(--ink);background:var(--bg);padding:6px;border:1px solid var(--line);border-radius:4px}.annotation-preview{font:13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:12px}.annotation-error{font-size:13px;color:var(--bad);min-height:1.5em}
+.palette-note{font-size:12.5px;color:var(--muted);line-height:1.6;padding:0 12px}.annotation-dialog{width:540px;max-width:calc(100vw - 60px)}.annotation-preview{font:13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:12px}.annotation-error{font-size:13px;color:var(--bad);min-height:1.5em}
 
 /* 書誌：表紙と本の情報を見渡せる配置。操作ボタンは欄の外へ固定する。 */
 dialog.metadata-dialog{width:960px;max-width:calc(100vw - 48px);padding:0;overflow:hidden;box-sizing:border-box;max-height:calc(100vh - 48px)}
@@ -259,7 +273,7 @@ dialog.metadata-dialog .cover-choices select{width:100%;box-sizing:border-box;fo
 #cover-remove{font-size:13px;margin-top:6px}
 @media(max-width:760px){.metadata-basic{grid-template-columns:180px minmax(0,1fr);gap:16px}.cover-frame{height:234px}.metadata-fields{grid-template-columns:1fr}.metadata-fields .wide{grid-column:1}.metadata-person{grid-template-columns:minmax(70px,1fr) 60px minmax(70px,1fr) auto 30px 45px;gap:4px}}
 
-#note-dialog select,#note-dialog textarea{display:block;box-sizing:border-box;width:100%;margin-block:12px;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}.note-popup-content{font-size:15px;line-height:1.8;max-height:50vh;overflow:auto}.note-popup-content p{margin-block:8px}
+#note-dialog select{display:block;width:100%;margin-block:12px}#note-dialog textarea{display:block;box-sizing:border-box;width:100%;margin-block:12px;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}.note-popup-content{font-size:15px;line-height:1.8;max-height:50vh;overflow:auto}.note-popup-content p{margin-block:8px}
 .colophon-settings{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(260px,1.1fr);gap:24px}.colophon-enable{font-weight:600;font-size:14px;line-height:1.7;display:block}.colophon-options{border:0;padding:0;margin:18px 0 0;min-width:0}.colophon-options:disabled{opacity:.55}.colophon-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;margin:14px 0;font-size:13px}.colophon-toc{display:block;font-size:13px;margin:16px 0}.colophon-confirmation{min-width:0}.colophon-confirmation h3{font-size:14px;margin:0 0 12px}.colophon-confirmation iframe{box-sizing:border-box;width:100%;height:430px;background:white;border:1px solid var(--line);border-radius:4px}.colophon-confirmation iframe[hidden]{display:none}.colophon-confirmation .note{font-size:12.5px;line-height:1.7}.colophon-controls textarea{min-height:95px}
 
 #statusbar{flex-wrap:wrap}#backup-status{margin-inline-start:auto;max-inline-size:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#backup-status[data-failed=true]{color:var(--error,#b34a3c)}
