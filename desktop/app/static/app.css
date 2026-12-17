@@ -49,7 +49,7 @@ button.icon { min-width: 28px; }
   padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
   background: var(--panel); border-bottom: 1px solid var(--line);
 }
-#toolbar .group { display: flex; gap: 6px; }
+#toolbar .group { display: flex; flex-wrap: wrap; gap: 6px; }
 #toolbar .right { margin-left: auto; }
 .docname { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .docname.dirty::before { content: "● "; color: var(--muted); }

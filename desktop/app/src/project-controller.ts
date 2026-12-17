@@ -184,7 +184,26 @@ export function createProjectController(state: WorkspaceState, services: Project
             state.saving = false;
         }
     }
+    async function exportText() {
+        await ready();
+        if (state.saving || state.opening || state.recovery?.busy) {
+            status('ファイルの処理が終わるまでお待ちください');
+            return;
+        }
+        state.saving = true;
+        try {
+            status('本文テキストの保存先を選択しています…');
+            const ok = await invoke('save_file', {
+                kind: 'text', data: [...new TextEncoder().encode(editor.state.doc.toString())]
+            });
+            status(ok ? '本文テキストを保存しました（UTF-8）' : '書き出しを取り消しました');
+        } catch (e) {
+            status(`本文テキストを書き出せませんでした：${e}`);
+        } finally {
+            state.saving = false;
+        }
+    }
     return {
-        reflectBook, newBook, refreshImageFolder, save, open, exportBook
+        reflectBook, newBook, refreshImageFolder, save, open, exportBook, exportText
     };
 }

@@ -6,7 +6,7 @@ export async function createDesktopPlatform({invoke,windowApi,env=globalThis}){
  const stylesheetUrl=env.URL.createObjectURL(new Blob([css],{type:'text/css'}));
  return {
   kind:'desktop',request:createInvokeTransport({invoke,stylesheetUrl}),
-  async saveBlob(blob,name,saveAs=false){return invoke('save_file',{kind:name.endsWith('.epub')?'epub':'project',data:Array.from(new Uint8Array(await blob.arrayBuffer())),...(saveAs?{saveAs:true}:{})});},
+  async saveBlob(blob,name,saveAs=false){return invoke('save_file',{kind:name.endsWith('.epub')?'epub':name.endsWith('.txt')?'text':'project',data:Array.from(new Uint8Array(await blob.arrayBuffer())),...(saveAs?{saveAs:true}:{})});},
   async confirmReplaceAll(count){return invoke('confirm_replace_all',{count});},
   async acceptOpenedFile(){return invoke('accept_project');},
   async resetSavePath(){return invoke('reset_save_path');},

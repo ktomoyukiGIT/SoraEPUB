@@ -83,7 +83,7 @@ cursor();
 const { check, showColophon, follow, showPage, setZoom } = createPreviewController(state, {
     $, invoke, editor, status, go, goPosition, editMetadata
 });
-const { reflectBook, newBook, refreshImageFolder, save, open, exportBook } = createProjectController(state, {
+const { reflectBook, newBook, refreshImageFolder, save, open, exportBook, exportText } = createProjectController(state, {
     $, invoke, editor, status, ready: () => recoveryReady, input, title, check
 });
 // モジュール全体の初期化をIPC待ちで止めない（WebKitの動的importとの競合を避ける）。
@@ -375,6 +375,7 @@ $('btn-find').onclick = () => showFind();
 $('btn-check').onclick = check;
 $('pv-refresh').onclick = check;
 $('btn-export').onclick = exportBook;
+$('btn-export-text').onclick = exportText;
 $('pv-next').onclick = () => showPage(state.page + 1);
 $('pv-prev').onclick = () => showPage(state.page - 1);
 $('outline').onchange = () => {
@@ -512,7 +513,7 @@ window.addEventListener('soraepub-menu', (e: any) => {
         return;
     }
     const actions: any = {
-        new: newBook, recover: () => state.recovery?.prompt(true), open, import: () => open(undefined, 'text'), save: () => save(), 'save-as': () => save(true), export: exportBook, find: () => showFind(), undo: () => undo(editor), redo: () => redo(editor), metadata: () => $('book-edit').click(), appearance: () => appearanceReady.then(controller => controller.open())
+        new: newBook, recover: () => state.recovery?.prompt(true), open, import: () => open(undefined, 'text'), save: () => save(), 'save-as': () => save(true), export: exportBook, 'export-text': exportText, find: () => showFind(), undo: () => undo(editor), redo: () => redo(editor), metadata: () => $('book-edit').click(), appearance: () => appearanceReady.then(controller => controller.open())
     };
     actions[e.detail]?.();
 });

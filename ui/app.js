@@ -94,6 +94,14 @@ $('save').onclick=async()=>{
   else status('保存をキャンセルしました');
  }catch(error){status(`保存エラー: ${error.message}`);}finally{$('save').disabled=false;forceSaveAs=false;}
 };
+$('exportText').onclick=async()=>{
+ $('exportText').disabled=true;
+ try{
+  const saved=await download(new Blob([$('source').value],{type:'text/plain;charset=utf-8'}),'SoraEPUB.txt');
+  status(saved?(platform.kind==='desktop'?'本文テキストを保存しました（UTF-8）':'本文テキストの保存を開始しました（UTF-8）'):'書き出しを取り消しました');
+ }catch(e){status(`本文テキストを書き出せませんでした: ${e.message}`);}
+ finally{$('exportText').disabled=false;}
+};
 $('export').onclick=async()=>{ $('export').disabled=true;try{status('EPUBを生成中…');const prepared=await (await request('/api/preview',previewPayload(input()))).json();await resolveImages(prepared.book);const r=await request('/api/export',input());const saved=await download(await r.blob(),'SoraEPUB.epub');status(saved?(platform.kind==='desktop'?'EPUBを保存しました':'EPUBの保存を開始しました'):'保存をキャンセルしました');}catch(e){status(`書き出しエラー: ${e.message}`);}finally{$('export').disabled=false;} };
 async function loadTextFile(f){try{if(!f)return;if(dirty&&!await platform.confirmReplace('text'))return;const decoded=decodeText(new Uint8Array(await f.arrayBuffer()),$('encoding').value);$('source').value=decoded.text;if(platform.resetSavePath)await platform.resetSavePath();resetEditorPosition();$('encodingStatus').textContent=`読み込み: ${decoded.encoding==='utf-8'?'UTF-8':'Shift-JIS（Windows-31J）'}`;changed();}catch(e){status(e.message);}}
 $('openText').onchange=async e=>{try{await loadTextFile(e.target.files[0]);}finally{e.target.value='';}};

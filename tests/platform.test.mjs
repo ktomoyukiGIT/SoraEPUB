@@ -8,6 +8,13 @@ test('専用接続はCSSを保持し保存の成功/キャンセル/失敗を返
  result=false;assert.equal(await platform.saveBlob(new Blob(['x']),'book.epub'),false);assert.equal(calls[2][1].kind,'epub');
  result=new Error('容量不足');await assert.rejects(platform.saveBlob(new Blob(['x']),'book.json'),/容量不足/);
 });
+test('本文テキストは制作データと区別してUTF-8のまま保存する',async()=>{
+ const calls=[];
+ const platform=await createDesktopPlatform({env:env(),windowApi:{},invoke:async(command,args)=>{calls.push([command,args]);return command==='book_css'?'p{}':true;}});
+ const source='｜空《そら》\n\n［＃改ページ］\n𠮷';
+ assert.equal(await platform.saveBlob(new Blob([source],{type:'text/plain;charset=utf-8'}),'SoraEPUB.txt'),true);
+ assert.deepEqual(calls.at(-1),['save_file',{kind:'text',data:[...new TextEncoder().encode(source)]}]);
+});
 test('画像フォルダは一覧のみ受け取り参照時に画像を読む',async()=>{
  const calls=[];const platform=await createDesktopPlatform({env:env(),windowApi:{},invoke:async(command,args)=>{calls.push([command,args]);return command==='book_css'?'p{}':command==='image_folder'?{files:[{path:'art/a.png',size:3}],skipped:1}:[1,2,3];}});
  const result=await platform.imageFolder();assert.equal(result.skipped,1);assert.equal(calls.some(c=>c[0]==='read_image'),false);

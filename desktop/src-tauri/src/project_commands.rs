@@ -100,6 +100,7 @@ pub(crate) async fn save_file(
         let (name, extension) = match kind.as_str() {
             "project" => ("SoraEPUB.sora", "sora"),
             "epub" => ("SoraEPUB.epub", "epub"),
+            "text" => ("SoraEPUB.txt", "txt"),
             _ => return Err("保存形式が不正です".into()),
         };
         let name = if kind == "project" {
@@ -125,7 +126,14 @@ pub(crate) async fn save_file(
                 .dialog()
                 .file()
                 .set_parent(&window)
-                .add_filter("SoraEPUB", &[extension])
+                .add_filter(
+                    if kind == "text" {
+                        "本文テキスト（UTF-8）"
+                    } else {
+                        "SoraEPUB"
+                    },
+                    &[extension],
+                )
                 .set_file_name(&name)
                 .blocking_save_file()
             else {

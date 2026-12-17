@@ -18,6 +18,7 @@ pub(crate) fn install_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
             &item("save-as", "別名で保存…", Some("CmdOrCtrl+Shift+S"))?,
             &item("recover", "作業バックアップから復旧…", None)?,
             &item("export", "EPUBを書き出す…", Some("CmdOrCtrl+Shift+E"))?,
+            &item("export-text", "本文テキストを書き出す…", None)?,
             &P::separator(app)?,
             &item("close", "ウィンドウを閉じる", Some("CmdOrCtrl+W"))?,
         ],
