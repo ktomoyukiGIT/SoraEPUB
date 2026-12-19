@@ -42,7 +42,10 @@ export async function testAppearance(w, invoke, wait) {
     const baseSize = textSize();
     const advance = () => {
       const d = $('preview').contentDocument, r = d.createRange(), node = [...d.querySelector('p').childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
-      r.setStart(node, 0); r.setEnd(node, 1); const box = r.getBoundingClientRect();
+      // 単一文字のRangeは16px時に17pxへ丸められるWebKitがある。
+      // 同じ5%基準で4文字の連続寸法を測り、端の1pxの影響を減らす。
+      if (node.textContent.length < 4) throw Error('倍率試験の測定用文字が不足');
+      r.setStart(node, 0); r.setEnd(node, 4); const box = r.getBoundingClientRect();
       return mode === 'vertical_rl' ? box.height : box.width;
     };
     const baseAdvance = advance();
@@ -50,7 +53,7 @@ export async function testAppearance(w, invoke, wait) {
     if (Math.abs(textSize() / baseSize - 2) > .02 || $('pv-zoom-value').textContent !== '200%') throw Error('プレビュー拡大 '+textSize());
     await $('preview').contentDocument.fonts?.ready;
     const scaledAdvance = advance();
-    if (!Number.isFinite(baseAdvance) || !Number.isFinite(scaledAdvance) || baseAdvance <= 0 || Math.abs(scaledAdvance / baseAdvance - 2) > .05) throw Error('文字の描画寸法が拡大されていない '+JSON.stringify({mode,baseAdvance,scaledAdvance,baseSize,currentSize:textSize(),fontStatus:$('preview').contentDocument.fonts?.status}));
+    if (!Number.isFinite(baseAdvance) || !Number.isFinite(scaledAdvance) || baseAdvance <= 0 || Math.abs(scaledAdvance / baseAdvance - 2) > .05) throw Error('文字の描画寸法が拡大されていない '+JSON.stringify({mode,characters:4,baseAdvance,scaledAdvance,baseSize,currentSize:textSize(),fontStatus:$('preview').contentDocument.fonts?.status}));
     if (getComputedStyle($('preview')).transform !== 'none') throw Error('iframeが画像として拡大されている');
     w.follow(2);
     if (!$('preview').contentDocument.querySelector('.soraepub-follow-target')) throw Error('追随先の目印');
