@@ -45,8 +45,10 @@ export async function testAppearance(w, invoke, wait) {
       // 単一文字のRangeは16px時に17pxへ丸められるWebKitがある。
       // 同じ5%基準で4文字の連続寸法を測り、端の1pxの影響を減らす。
       if (node.textContent.length < 4) throw Error('倍率試験の測定用文字が不足');
-      r.setStart(node, 0); r.setEnd(node, 4); const box = r.getBoundingClientRect();
-      return mode === 'vertical_rl' ? box.height : box.width;
+      r.setStart(node, 0); r.setEnd(node, 4);
+      // 狭い画面で列・行をまたいでも、外接矩形の空白を文字寸法へ数えない。
+      return [...r.getClientRects()].filter(box => box.width > 0 && box.height > 0)
+        .reduce((total, box) => total + (mode === 'vertical_rl' ? box.height : box.width), 0);
     };
     const baseAdvance = advance();
     for (let i = 0; i < 4; i++) $('pv-zoom-in').click();
