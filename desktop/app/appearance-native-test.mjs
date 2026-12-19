@@ -3,12 +3,18 @@ export async function testAppearance(w, invoke, wait) {
   const $ = id => document.getElementById(id), key = 'soraepub.appearance.v1';
   const originalStored = localStorage.getItem(key), originalMode = $('mode').value;
   const source = '設定確認《せっていかくにん》の本文。\n\n別の段落。\n［＃改ページ］\n次のページ。';
-  const ready = async () => {
-    for (let i = 0; i < 100; i++) { if ($('preview').contentDocument?.__sourceClickReady) return; await wait(20); }
+  const ready = async (previousDocument = null) => {
+    for (let i = 0; i < 100; i++) {
+      const doc = $('preview').contentDocument;
+      // srcdoc切替直後に残る旧Documentのreadyフラグを見て計測しない。
+      if (doc && doc !== previousDocument && doc.__sourceClickReady) { await doc.fonts?.ready; return; }
+      await wait(20);
+    }
     throw Error('表示設定試験のプレビューが開けない');
   };
   const size = () => getComputedStyle(document.querySelector('.cm-content')).fontSize;
-  w.load(source); await w.check(); await ready();
+  const initialPreview = $('preview').contentDocument;
+  w.load(source); await w.check(); await ready(initialPreview);
   const input = JSON.stringify(w.input());
   $('btn-appearance').click();
   for (let i = 0; i < 400 && ($('appearance-font').disabled || $('appearance-font').options.length < 2); i++) await wait(25);
@@ -28,7 +34,8 @@ export async function testAppearance(w, invoke, wait) {
   if (size() !== '28px') throw Error('表示設定取消');
   if (JSON.stringify(w.input()) !== input) throw Error('表示設定で原稿・書誌が変化');
   for (const mode of ['vertical_rl', 'horizontal_tb']) {
-    $('mode').value = mode; $('mode').dispatchEvent(new Event('change')); await w.check(); w.showPage(0); await ready();
+    $('mode').value = mode; $('mode').dispatchEvent(new Event('change')); await w.check();
+    const previousPreview = $('preview').contentDocument; w.showPage(0); await ready(previousPreview);
     const originals = w.pages.map(p => new XMLSerializer().serializeToString(p.doc));
     $('pv-zoom-reset').click();
     const textSize = () => parseFloat($('preview').contentWindow.getComputedStyle($('preview').contentDocument.querySelector('p')).fontSize);
@@ -41,13 +48,15 @@ export async function testAppearance(w, invoke, wait) {
     const baseAdvance = advance();
     for (let i = 0; i < 4; i++) $('pv-zoom-in').click();
     if (Math.abs(textSize() / baseSize - 2) > .02 || $('pv-zoom-value').textContent !== '200%') throw Error('プレビュー拡大 '+textSize());
-    if (Math.abs(advance() / baseAdvance - 2) > .05) throw Error('文字の描画寸法が拡大されていない');
+    await $('preview').contentDocument.fonts?.ready;
+    const scaledAdvance = advance();
+    if (!Number.isFinite(baseAdvance) || !Number.isFinite(scaledAdvance) || baseAdvance <= 0 || Math.abs(scaledAdvance / baseAdvance - 2) > .05) throw Error('文字の描画寸法が拡大されていない '+JSON.stringify({mode,baseAdvance,scaledAdvance,baseSize,currentSize:textSize(),fontStatus:$('preview').contentDocument.fonts?.status}));
     if (getComputedStyle($('preview')).transform !== 'none') throw Error('iframeが画像として拡大されている');
     w.follow(2);
     if (!$('preview').contentDocument.querySelector('.soraepub-follow-target')) throw Error('追随先の目印');
     for (let i = 0; i < 100 && $('preview').contentDocument.querySelector('.soraepub-follow-target'); i++) await wait(25);
     if ($('preview').contentDocument.querySelector('.soraepub-follow-target')) throw Error('追随目印が消えない');
-    w.showPage(1); await ready();
+    const firstPage = $('preview').contentDocument; w.showPage(1); await ready(firstPage);
     if (Math.abs(textSize() / baseSize - 2) > .02) throw Error('ページ切替で倍率消失');
     if (w.pages.some((p, i) => new XMLSerializer().serializeToString(p.doc) !== originals[i])) throw Error('表示用マーカー/倍率が原本へ混入');
     $('pv-zoom-reset').click(); if (Math.abs(textSize() / baseSize - 1) > .02) throw Error('100%復帰');
