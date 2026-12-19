@@ -166,7 +166,7 @@ pub fn render(book: &Book) -> Result<String, RenderError> {
     } else {
         ""
     };
-    let mut html=format!("<section class=\"generated-colophon{direction}\" epub:type=\"colophon\"><h1 class=\"colophon-heading\">{}</h1>",escape_html(c.heading.trim()));
+    let mut html=format!("<section class=\"generated-colophon{direction}\" epub:type=\"colophon\" role=\"doc-colophon\"><h1 class=\"colophon-heading\">{}</h1>",escape_html(c.heading.trim()));
     for text in entries(book) {
         html.push_str(&format!(
             "<div class=\"colophon-entry\">{}</div>",

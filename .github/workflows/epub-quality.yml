@@ -1,0 +1,67 @@
+name: EPUB品質検証
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "codex/cross-platform-*"]
+    paths: ['crates/**', 'ui/**', 'tests/**', 'tools/quality/**', 'Cargo.*', '.github/workflows/epub-quality.yml']
+  pull_request:
+    paths: ['crates/**', 'ui/**', 'tests/**', 'tools/quality/**', 'Cargo.*', '.github/workflows/epub-quality.yml']
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: 検査依存の準備
+        run: |
+          cargo fetch --locked
+          npm ci --prefix tools/quality --ignore-scripts --no-audit --no-fund
+          mkdir -p target/quality-tools
+          curl --fail --location --retry 3 https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip --output target/quality-tools/epubcheck.zip
+          echo '33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  target/quality-tools/epubcheck.zip' | sha256sum --check
+          unzip -q target/quality-tools/epubcheck.zip -d target/quality-tools
+      - name: 検査の失敗契約・コア回帰
+        run: |
+          python3 -m unittest discover -s tests -p test_epub_validation.py
+          node --test tests/accessibility_metadata.test.mjs
+          cargo test --workspace --all-targets --offline --locked
+      - name: EPUBCheck（警告も失敗・負例検出）
+        run: python3 tests/epubcheck.py target/quality-tools/epubcheck-5.4.0/epubcheck.jar --offline --self-test
+      - name: Ace（既知書誌以外の新規指摘は失敗・負例検出）
+        run: python3 tests/ace.py --browser "$(command -v google-chrome)" --offline --self-test --baseline tools/quality/ace-baseline.json
+      - name: 明示指定のアクセシビリティ書誌（縦横2冊・指摘を許容しない）
+        run: |
+          cargo run --offline --locked --example validation_samples -- target/explicit-accessibility-samples
+          python3 tests/epubcheck.py target/quality-tools/epubcheck-5.4.0/epubcheck.jar --skip-generation --epub target/explicit-accessibility-samples/explicit-accessibility-vertical.epub --epub target/explicit-accessibility-samples/explicit-accessibility-horizontal.epub --output target/epubcheck-explicit
+          python3 tests/ace.py --browser "$(command -v google-chrome)" --skip-generation --epub target/explicit-accessibility-samples/explicit-accessibility-vertical.epub --epub target/explicit-accessibility-samples/explicit-accessibility-horizontal.epub --fail-on-findings --output target/ace-explicit
+      - name: 出力EPUBの日本語組版
+        env:
+          PLAYWRIGHT_MODULE: ${{ github.workspace }}/tools/quality/node_modules/playwright-core
+        run: SORAEPUB_CHROME="$(command -v google-chrome)" node tests/epub_typography.browser.cjs
+      - name: 依存の権利情報
+        run: node tools/quality/license-inventory.mjs > target/quality-licenses.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: epub-quality-reports
+          path: |
+            target/epubcheck
+            target/ace
+            target/ace-explicit
+            target/epubcheck-explicit
+            target/epub-typography
+            target/quality-licenses.json

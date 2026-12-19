@@ -38,7 +38,7 @@ pub(crate) fn document_xhtml_anchored(
         WritingMode::HorizontalTb => "horizontal-tb",
     };
     let image_class = if image { " image-document" } else { "" };
-    format!("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xml:lang=\"{}\" lang=\"{}\" class=\"{writing}\"><head><title>{}</title><link rel=\"stylesheet\" type=\"text/css\" href=\"../styles/book.css\" /></head><body class=\"{}{image_class}\"><section epub:type=\"chapter\">{}</section></body></html>", escape_html(language),escape_html(language),escape_html(if title.trim().is_empty() { "本文" } else { title }), writing, body)
+    format!("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xml:lang=\"{}\" lang=\"{}\" class=\"{writing}\"><head><title>{}</title><link rel=\"stylesheet\" type=\"text/css\" href=\"../styles/book.css\" /></head><body class=\"{}{image_class}\"><section epub:type=\"chapter\" role=\"doc-chapter\">{}</section></body></html>", escape_html(language),escape_html(language),escape_html(if title.trim().is_empty() { "本文" } else { title }), writing, body)
 }
 
 /// 全章を連続表示するGUI用XHTML。ブロック順はEPUBと共通。

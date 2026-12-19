@@ -1,3 +1,4 @@
+import {accessibilityPane,validateAccessibility,isAccessibilityEmpty} from '/accessibility.mjs';
 import {createPlatform} from '/platform.mjs';
 import {previewPayload,splitPreviewPages,previewPageForLine,serializePreviewPage,rememberNoteReturn} from '/preview.mjs';
 import {findMatches,nextMatch,replaceMatches,utf8OffsetToIndex} from '/search.mjs';
@@ -10,10 +11,13 @@ let lastSearchSelection=null;
 let forceSaveAs=false;
 let beforeInput=null, lastEditorState={text:'',start:0,end:0,scrollTop:0};
 let candidates = [], assets = [], revision = 0, timer, dirty = false, renderedSource = null, pendingLine = null, resetPreview = true;
-$('metadataButton').onclick=()=>$('metadataDialog').showModal();
+let bookMetadata={}, bookExtras={}, accessibilityDraft;
+$('metadataButton').onclick=()=>{accessibilityDraft=accessibilityPane(bookMetadata.accessibility);$('accessibilityFields').replaceChildren(accessibilityDraft.host);$('accessibilityError').textContent='';$('metadataDialog').showModal();};
+$('applyAccessibility').onclick=()=>{try{const value=accessibilityDraft.value();if(isAccessibilityEmpty(value))delete bookMetadata.accessibility;else bookMetadata.accessibility=value;changed();$('accessibilityError').textContent='アクセシビリティ書誌を反映しました';}catch(e){$('accessibilityError').textContent=e.message;}};
 $('identifier').value = `urn:uuid:${crypto.randomUUID()}`;
 $('source').value = '';
-const input = () => ({title:$('title').value,creator:$('creator').value,identifier:$('identifier').value,writing_mode:$('mode').value,source:$('source').value,assets});
+const input = () => ({...bookExtras,title:$('title').value,creator:$('creator').value,identifier:$('identifier').value,writing_mode:$('mode').value,source:$('source').value,assets,...(Object.keys(bookMetadata).length?{metadata:bookMetadata}:{})});
+const projectSnapshot=()=>JSON.stringify({format:'soraepub-project',version:!isAccessibilityEmpty(bookMetadata.accessibility)?6:bookMetadata.split_at_large_headings?5:1,...input()},null,2);
 function resetEditorPosition(){editorHistory.clear();beforeInput=null;pendingLine=null;resetPreview=true;const t=$('source');t.setSelectionRange(0,0);t.scrollTop=0;t.scrollLeft=0;lastEditorState=editorSnapshot();updateHistoryButtons();refreshSearch();}
 function status(text) { $('status').textContent = text; }
 async function download(blob,name,saveAs=false){return platform.saveBlob(blob,name,saveAs);}
@@ -88,9 +92,9 @@ $('tools').onclick=e=>{if(e.target.tagName==='BUTTON'&&e.target.dataset.before!=
 $('save').onclick=async()=>{
  $('save').disabled=true;
  try{
-  const snapshot=JSON.stringify({format:'soraepub-project',version:1,...input()},null,2);
+  const snapshot=projectSnapshot();
   const saved=await download(new Blob([snapshot],{type:'application/json'}),'SoraEPUB-project.json',forceSaveAs);
-  if(saved){const unchanged=JSON.stringify({format:'soraepub-project',version:1,...input()},null,2)===snapshot;if(unchanged)dirty=false;status(!unchanged?'保存後に編集された変更があります':platform.kind==='desktop'?'制作データを保存しました':'制作データの保存を開始しました');}
+  if(saved){const unchanged=projectSnapshot()===snapshot;if(unchanged)dirty=false;status(!unchanged?'保存後に編集された変更があります':platform.kind==='desktop'?'制作データを保存しました':'制作データの保存を開始しました');}
   else status('保存をキャンセルしました');
  }catch(error){status(`保存エラー: ${error.message}`);}finally{$('save').disabled=false;forceSaveAs=false;}
 };
@@ -105,7 +109,7 @@ $('exportText').onclick=async()=>{
 $('export').onclick=async()=>{ $('export').disabled=true;try{status('EPUBを生成中…');const prepared=await (await request('/api/preview',previewPayload(input()))).json();await resolveImages(prepared.book);const r=await request('/api/export',input());const saved=await download(await r.blob(),'SoraEPUB.epub');status(saved?(platform.kind==='desktop'?'EPUBを保存しました':'EPUBの保存を開始しました'):'保存をキャンセルしました');}catch(e){status(`書き出しエラー: ${e.message}`);}finally{$('export').disabled=false;} };
 async function loadTextFile(f){try{if(!f)return;if(dirty&&!await platform.confirmReplace('text'))return;const decoded=decodeText(new Uint8Array(await f.arrayBuffer()),$('encoding').value);$('source').value=decoded.text;if(platform.resetSavePath)await platform.resetSavePath();resetEditorPosition();$('encodingStatus').textContent=`読み込み: ${decoded.encoding==='utf-8'?'UTF-8':'Shift-JIS（Windows-31J）'}`;changed();}catch(e){status(e.message);}}
 $('openText').onchange=async e=>{try{await loadTextFile(e.target.files[0]);}finally{e.target.value='';}};
-async function loadProjectFile(f){try{if(!f)return;const p=JSON.parse(await f.text());if(p.format!=='soraepub-project'||p.version!==1||!['title','creator','identifier','source'].every(k=>typeof p[k]==='string')||!['vertical_rl','horizontal_tb'].includes(p.writing_mode)||!Array.isArray(p.assets)||!p.assets.every(a=>typeof a.path==='string'&&['image/png','image/jpeg','image/gif'].includes(a.media_type)&&Array.isArray(a.data)&&a.data.every(n=>Number.isInteger(n)&&n>=0&&n<=255)))throw Error('対応する制作データではありません');if(dirty&&!await platform.confirmReplace('project'))return;for(const k of ['title','creator','identifier','source'])$(k).value=p[k];resetEditorPosition();$('mode').value=p.writing_mode;candidates=[];renderImageChoices();$('imageStatus').textContent='制作データ内の画像を使用しています';assets=p.assets;dirty=false;if(platform.acceptOpenedFile)await platform.acceptOpenedFile();renderAssets();preview();}catch(e){status(`読み込みエラー: ${e.message}`);}}
+async function loadProjectFile(f){try{if(!f)return;const p=JSON.parse(await f.text());if(p.format!=='soraepub-project'||![1,2,3,4,5,6].includes(p.version)||!['title','creator','identifier','source'].every(k=>typeof p[k]==='string')||!['vertical_rl','horizontal_tb'].includes(p.writing_mode)||!Array.isArray(p.assets)||!p.assets.every(a=>typeof a.path==='string'&&['image/png','image/jpeg','image/gif'].includes(a.media_type)&&Array.isArray(a.data)&&a.data.every(n=>Number.isInteger(n)&&n>=0&&n<=255)))throw Error('対応する制作データではありません');if(p.image_folder)throw Error('外部画像フォルダを使用する制作データは専用版で開いてください');if(p.metadata!==undefined&&(!p.metadata||typeof p.metadata!=='object'||Array.isArray(p.metadata)))throw Error('書誌情報の形式が不正です');validateAccessibility(p.metadata?.accessibility);if(dirty&&!await platform.confirmReplace('project'))return;bookMetadata=p.metadata??{};bookExtras=Object.fromEntries(['title_reading','creator_reading','publisher','date','description','cover_path'].filter(k=>p[k]!==undefined).map(k=>[k,p[k]]));for(const k of ['title','creator','identifier','source'])$(k).value=p[k];resetEditorPosition();$('mode').value=p.writing_mode;candidates=[];renderImageChoices();$('imageStatus').textContent='制作データ内の画像を使用しています';assets=p.assets;dirty=false;if(platform.acceptOpenedFile)await platform.acceptOpenedFile();renderAssets();preview();}catch(e){status(`読み込みエラー: ${e.message}`);}}
 $('openProject').onchange=async e=>{try{await loadProjectFile(e.target.files[0]);}finally{e.target.value='';}};
 function renderAssets(){ $('assetCount').textContent=`（${assets.length}枚）`;$('assets').replaceChildren();for(const a of assets){const li=document.createElement('li');li.textContent=a.path;const add=document.createElement('button');add.textContent='本文へ挿入';add.onclick=()=>insert(`\n［＃挿絵（${a.path}）入る］\n`);const remove=document.createElement('button');remove.textContent='削除';remove.onclick=()=>{assets=assets.filter(x=>x!==a);renderAssets();changed();};li.append(add,remove);$('assets').append(li);} }
 $('openProjectButton').onclick=async()=>{try{if(platform.kind==='desktop')await loadProjectFile(await platform.openFile('project'));else $('openProject').click();}catch(e){status(`読み込みエラー: ${e.message}`);}};

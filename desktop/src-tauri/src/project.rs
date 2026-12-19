@@ -77,7 +77,7 @@ impl Project {
         let mut p: Self =
             serde_json::from_slice(data.strip_prefix(&[239, 187, 191]).unwrap_or(data))
                 .map_err(|e| e.to_string())?;
-        if p.format != "soraepub-project" || ![1, 2, 3, 4, 5].contains(&p.version) {
+        if p.format != "soraepub-project" || ![1, 2, 3, 4, 5, 6].contains(&p.version) {
             return Err("対応する本のファイルではありません".into());
         }
         p.input.metadata.validate().map_err(|e| e.to_string())?;
@@ -225,7 +225,9 @@ pub fn compact(
                 .join("/"),
             Err(_) => f.to_string_lossy().into_owned(),
         });
-    p.version = if p.input.metadata.split_at_large_headings {
+    p.version = if !p.input.metadata.accessibility.is_empty() {
+        6
+    } else if p.input.metadata.split_at_large_headings {
         5
     } else {
         4
@@ -307,6 +309,26 @@ mod tests {
         }
     }
     #[test]
+    fn accessibility_requires_generation_six_and_survives_reopen() {
+        let json = serde_json::json!({"format":"soraepub-project","version":4,"title":"本","creator":"人","identifier":"id","source":"元の本文","writing_mode":"vertical_rl","metadata":{"rights":"元の権利","accessibility":{"access_modes":["textual"],"sufficient_modes":[["textual"]],"features":["tableOfContents"],"hazards":["unknown"],"summary":"未確認の事項"}}});
+        let mut p = Project::read(&serde_json::to_vec(&json).unwrap()).unwrap();
+        let original = p.input.clone();
+        let destination = std::env::temp_dir().join("soraepub-accessibility-setting.sora");
+        compact(&mut p, &destination, &[], None).unwrap();
+        assert_eq!(p.version, 6);
+        let round = Project::read(&serde_json::to_vec(&p).unwrap()).unwrap();
+        assert_eq!(round.input.metadata, original.metadata);
+        assert_eq!(round.input.source, original.source);
+        p.input.metadata.accessibility = Default::default();
+        compact(&mut p, &destination, &[], None).unwrap();
+        assert_eq!(p.version, 4);
+        assert!(!serde_json::to_string(&p).unwrap().contains("accessibility"));
+        let mut invalid = json;
+        invalid["metadata"]["accessibility"]["hazards"] =
+            serde_json::json!(["sound", "noSoundHazard"]);
+        assert!(Project::read(&serde_json::to_vec(&invalid).unwrap()).is_err());
+    }
+    #[test]
     fn heading_split_requires_generation_five_only_when_enabled() {
         let json = serde_json::json!({"format":"soraepub-project","version":4,"title":"本","creator":"人","identifier":"id","source":"元の本文","writing_mode":"vertical_rl"});
         let mut p = Project::read(&serde_json::to_vec(&json).unwrap()).unwrap();
@@ -329,7 +351,7 @@ mod tests {
     }
     #[test]
     fn reads_all_supported_generations_and_keeps_colophon_settings() {
-        for version in 1..=5 {
+        for version in 1..=6 {
             let json = serde_json::json!({"format":"soraepub-project","version":version,"title":"本","creator":"人","identifier":"id","source":"元の本文","writing_mode":"vertical_rl","assets":[]});
             let mut p = Project::read(&serde_json::to_vec(&json).unwrap()).unwrap();
             assert!(!p.input.metadata.colophon.enabled);
@@ -341,7 +363,7 @@ mod tests {
             assert_eq!(round.input.metadata.colophon.additional, "追記");
             assert_eq!(round.input.source, "元の本文");
         }
-        let json = serde_json::json!({"format":"soraepub-project","version":6,"title":"本","identifier":"id","source":"本文","writing_mode":"vertical_rl"});
+        let json = serde_json::json!({"format":"soraepub-project","version":7,"title":"本","identifier":"id","source":"本文","writing_mode":"vertical_rl"});
         assert!(Project::read(&serde_json::to_vec(&json).unwrap()).is_err());
     }
     #[test]

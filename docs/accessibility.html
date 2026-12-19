@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>アクセシビリティ書誌の設定 | SoraEPUB</title><link rel="icon" href="assets/app-icon.svg"><link rel="stylesheet" href="assets/home.css"><style>table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #bacbce;padding:.7em}code{overflow-wrap:anywhere}li{margin:.5em 0}</style></head><body><main>
+<header><p class="eyebrow">SORAEPUB / 操作の追補</p><h1>アクセシビリティ書誌を設定する</h1><p class="lead">書籍の利用方法と、確認できた機能や制約を伝えます。</p><p>2026年12月20日、公開mainへ追加した機能です。アプリ版の表示は0.9.4のままです。既存v0.9.4タグのソース・リリース、従来のガイドPDFにはこの追加を含みません。利用する場合は最新のmainからビルドしてください。</p></header>
+<section class="note"><h2>内容を確認してから入力する</h2><p>すべて任意で、初期値は空です。未設定の項目はEPUBへ出力しません。本文や組方向から値を推測して埋める処理はありません。危険なし・総ルビなどは、実際の書籍を確認した場合だけ指定してください。本文や画像を変更した場合は再確認が必要です。</p><p>この書誌は適合性の認証・宣言ではありません。EPUBCheckやAceの成功も、支援技術での手動確認の代わりにはなりません。適合性宣言や認証情報を自動挿入することはありません。</p></section>
+<section><h2>入力と保存</h2><ol><li>専用版は「書誌」の「編集…」を押し、「アクセシビリティ」タブを開きます。</li><li>下の5項目から、確認できたものだけ入力します。選択式の項目は見出しを押すと展開します。</li><li>「決定」で反映し、通常の保存を行います。「戻る」またはEscapeでは取り消します。</li><li>保存した制作データを開き直しても値を保持します。EPUBを書き出すとOPFへ出力します。本文自体へ書誌を挿入しません。</li></ol><p>ブラウザ版は書誌内の「アクセシビリティ書誌（任意）」を開き、「アクセシビリティ書誌を反映」で確定します。閉じるだけではその欄の下書きを反映しません。</p></section>
+<section><h2>5項目の意味</h2><table><thead><tr><th scope="col">項目</th><th scope="col">指定する内容</th></tr></thead><tbody>
+<tr><th scope="row">内容に含まれる情報の種類<br><code>accessMode</code></th><td>文字・視覚・聴覚・触覚など、書籍に含まれる情報の種類。画像内の文字や色への依存も、該当する場合だけ選びます。</td></tr>
+<tr><th scope="row">内容全体を理解できる利用方法<br><code>accessModeSufficient</code></th><td>1行が1つの利用方法です。同時に必要なものは半角カンマ、代替できる方法は改行で区切ります。<code>textual,visual</code> は文字と視覚の両方が必要という意味です。<code>textual</code> と指定する前に、画像などの情報も文字だけで理解できるか確認してください。</td></tr>
+<tr><th scope="row">確認した支援機能<br><code>accessibilityFeature</code></th><td>目次・読み順・ルビ・代替テキストなど、確認できた機能を選びます。一部にルビがあることと総ルビを区別します。存在しない画像の代替テキストを、検査を通すために指定しません。</td></tr>
+<tr><th scope="row">危険要因の有無<br><code>accessibilityHazard</code></th><td>閃光・動き・音について、有無や未確認を指定します。空欄、<code>unknown</code>（不明）、<code>none</code>（確認済みの該当なし）は別です。「危険なし」を初期設定しません。</td></tr>
+<tr><th scope="row">利用上の説明<br><code>accessibilitySummary</code></th><td>利用できる機能、制約、未確認の事項を自分の言葉で記載します。自動補完はありません。</td></tr>
+</tbody></table><p>5項目をすべて埋める必要はありません。要約だけなどの部分指定も可能です。未対応語、重複、空の組合せ、矛盾する危険情報は保存前に確認を求めます。</p></section>
+<section><h2>保存形式と旧版へ戻す方法</h2><p>新しい書誌を設定した本は、制作データを世代6、作業バックアップを内部世代2で保存します。新版は従来の制作データ世代1〜5とバックアップ世代1も読みます。旧版が書誌を無視して上書きしないよう、新しい世代は旧版では開けません。開くだけで元ファイルを書き換えません。</p><p>旧版へ戻す場合は、世代6の原本を先に複製して保管してください。新版で複製の5項目をすべて空にし、別名保存すると、専用版は従来の世代4（大見出し分割時5）、ブラウザ版は世代1（同5）へ戻ります。失う書誌はJSONにも控えてください。世代番号だけを書き換えないでください。</p></section>
+<section><h2>検証した範囲</h2><p>macOSの実アプリで、専用の文字のみの原稿へ5項目を入力し、標準ダイアログから保存・再読込・EPUB出力を確認しました。本文と書誌の一致、適合性宣言の不挿入、出力EPUBのEPUBCheck 5.4.0・Ace 1.4.6での指摘0を確認しています。実際のスクリーンリーダー・全読書アプリとの組合せを確認したものではありません。</p><p>検査を再実行する開発者は<a href="https://github.com/ktomoyukiGIT/SoraEPUB/blob/main/tools/quality/README.md">EPUB品質検査の手順</a>を参照してください。</p></section>
+<footer><p><a href="index.html">ガイドの入口へ</a> ／ <a href="SoraEPUB_User_Manual/index.html">操作マニュアルへ</a></p><a href="LICENSE">MITライセンス</a> ／ <a href="THIRD_PARTY_NOTICES.txt">第三者の権利表記</a></footer>
+</main></body></html>

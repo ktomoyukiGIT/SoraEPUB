@@ -322,7 +322,7 @@ pub fn export_epub_with_assets(book: &Book, assets: &[EpubAsset]) -> Result<Vec<
     }
     zip.start_file("OEBPS/nav.xhtml", deflated)
         .map_err(|e| RenderError::Archive(e.to_string()))?;
-    zip.write_all(format!("<?xml version=\"1.0\"?><html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:epub=\"http://www.idpf.org/2007/ops\"><head><title>目次</title></head><body><nav epub:type=\"toc\"><h1>目次</h1><ol>{}</ol></nav></body></html>", nav).as_bytes()).map_err(|e| RenderError::Archive(e.to_string()))?;
+    zip.write_all(format!("<?xml version=\"1.0\"?><html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:epub=\"http://www.idpf.org/2007/ops\" xml:lang=\"{}\" lang=\"{}\"><head><title>目次</title></head><body><nav epub:type=\"toc\" role=\"doc-toc\"><h1>目次</h1><ol>{}</ol></nav></body></html>", escape_html(metadata::language(book)), escape_html(metadata::language(book)), nav).as_bytes()).map_err(|e| RenderError::Archive(e.to_string()))?;
     manifest.push_str("<item id=\"nav\" href=\"nav.xhtml\" media-type=\"application/xhtml+xml\" properties=\"nav\"/><item id=\"css\" href=\"styles/book.css\" media-type=\"text/css\"/>");
     zip.start_file("OEBPS/package.opf", deflated)
         .map_err(|e| RenderError::Archive(e.to_string()))?;

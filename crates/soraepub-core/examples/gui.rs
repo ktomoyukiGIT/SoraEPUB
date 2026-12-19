@@ -81,6 +81,10 @@ html:not([data-version-in-header])::before{{content:"配信中 SoraEPUB {}";posi
                 "text/javascript; charset=utf-8",
                 include_bytes!("../../../ui/transport.mjs"),
             ),
+            "/accessibility.mjs" => (
+                "text/javascript",
+                include_bytes!("../../../ui/accessibility.mjs"),
+            ),
             "/helpers.mjs" => (
                 "text/javascript; charset=utf-8",
                 include_bytes!("../../../ui/helpers.mjs"),

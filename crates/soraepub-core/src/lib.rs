@@ -9,6 +9,7 @@ mod illustrations;
 mod jisx0213;
 pub mod links;
 pub mod metadata;
+mod metadata_accessibility;
 mod model;
 pub mod navigation;
 pub mod notes;

@@ -132,11 +132,18 @@ pub(super) fn implicit_ruby_start(text: &str, ranges: &[DecorationRange]) -> Opt
     // Aozora implicit ruby defaults to the immediately preceding kanji run.
     let chars: Vec<char> = text.chars().collect();
     let mut index = chars.len();
+    // 漢字に直結したVSだけを親文字に含める。孤立VSや他文字のVSは拾わない。
+    let kanji_variation = |i: usize| {
+        i > 0
+            && is_kanji(chars[i - 1])
+            && matches!(chars[i], '\u{fe00}'..='\u{fe0f}' | '\u{e0100}'..='\u{e01ef}')
+    };
     let script = chars
         .iter()
+        .enumerate()
         .rev()
-        .find(|c| !kana_mark(**c))
-        .map_or(0, |c| ruby_script(*c));
+        .find(|(i, c)| !kana_mark(**c) && !kanji_variation(*i))
+        .map_or(0, |(_, c)| ruby_script(*c));
     // 記号は直前の1字のみ。他の記号や句読点へ範囲を広げない。
     if script == 8 {
         index -= 1;
@@ -145,6 +152,7 @@ pub(super) fn implicit_ruby_start(text: &str, ranges: &[DecorationRange]) -> Opt
         && script != 0
         && script != 8
         && (ruby_script(chars[index - 1]) == script
+            || (script == 1 && kanji_variation(index - 1))
             || ((script == 2 || script == 3) && kana_mark(chars[index - 1])))
     {
         index -= 1;

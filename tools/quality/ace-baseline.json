@@ -1,0 +1,15 @@
+{
+  "version": "1.4.6",
+  "samples": [
+    "vertical.epub", "horizontal.epub", "empty-metadata.epub",
+    "structure-vertical.epub", "structure-horizontal.epub",
+    "structure-vertical-split.epub", "structure-horizontal-split.epub"
+  ],
+  "allowed_rule_counts": {
+    "metadata-accessibilityfeature": 1,
+    "metadata-accessibilityhazard": 1,
+    "metadata-accessibilitysummary": 1,
+    "metadata-accessmode": 1,
+    "metadata-accessmodesufficient": 1
+  }
+}

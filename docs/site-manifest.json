@@ -2495,6 +2495,11 @@
     "sha256": "97d3f4466fc8913c7a04579cf03997b64be3be23dd44f4d88956b389cd831c16"
   },
   {
+    "path": "accessibility.html",
+    "bytes": 6296,
+    "sha256": "34441466412a0b0fc2437734661413e9eea42cb8a2c6e05b02049707ff14bd32"
+  },
+  {
     "path": "assets/app-icon.svg",
     "bytes": 808,
     "sha256": "a70fe52b0e937a7a73747fd9e02c4832573a9ba92be26fde81bb65c460663368"
@@ -2511,7 +2516,7 @@
   },
   {
     "path": "index.html",
-    "bytes": 4791,
-    "sha256": "d686ce271acfafde6e81ed5068cfc6f1453b52ea333ee5ddaad22ab5c3657b3b"
+    "bytes": 5250,
+    "sha256": "97988d73c32b25d08896485f2723b6738bfd3f8408bb67a6e030ecc315c8e8fb"
   }
 ]

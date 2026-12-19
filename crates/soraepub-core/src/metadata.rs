@@ -1,3 +1,4 @@
+pub use crate::metadata_accessibility::Accessibility;
 use crate::render::escape_html;
 use crate::*;
 use serde::{Deserialize, Serialize};
@@ -17,6 +18,8 @@ fn author_role() -> String {
 #[derive(Debug, Default, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(default)]
 pub struct Metadata {
+    #[serde(skip_serializing_if = "Accessibility::is_empty")]
+    pub accessibility: Accessibility,
     #[serde(skip_serializing_if = "is_false")]
     pub split_at_large_headings: bool,
     #[serde(skip_serializing_if = "colophon::Settings::is_default")]
@@ -41,6 +44,7 @@ impl Metadata {
     }
     pub fn validate(&self) -> Result<(), RenderError> {
         self.colophon.validate()?;
+        self.accessibility.validate()?;
         for p in &self.people {
             if p.name.trim().is_empty()
                 || !matches!(
@@ -182,6 +186,7 @@ pub(crate) fn opf(book: &Book) -> String {
             escape_html(&value)
         ));
     }
+    out.push_str(&m.accessibility.opf());
     out
 }
 
@@ -225,6 +230,7 @@ mod tests {
                 series: "シリーズ".into(),
                 series_position: "2.1".into(),
                 colophon: Default::default(),
+                accessibility: Default::default(),
             },
             ..Default::default()
         };

@@ -1,4 +1,69 @@
 use super::*;
+
+#[test]
+fn implicit_ruby_preserves_kanji_variation_sequences_and_adjacent_bases() {
+    for base in [
+        "葛\u{e0100}",
+        "葛\u{e0100}城",
+        "葛城\u{e01ef}",
+        "漢\u{fe00}",
+    ] {
+        let source = format!("かな{base}《よみ》川\u{e0101}《かわ》");
+        let parsed = parse_aozora_line(&source);
+        assert!(
+            parsed.diagnostics.is_empty(),
+            "{source}: {:?}",
+            parsed.diagnostics
+        );
+        assert_eq!(parsed.block.text, format!("かな{base}川\u{e0101}"));
+        let ruby: Vec<_> = parsed
+            .block
+            .ranges
+            .iter()
+            .filter(|r| r.kind == DecorationKind::Ruby)
+            .collect();
+        assert_eq!((ruby[0].start, ruby[0].end), (2, 2 + base.chars().count()));
+        assert_eq!((ruby[1].start, ruby[1].end), (ruby[0].end, ruby[0].end + 2));
+        assert_eq!(
+            render_text_block(&parsed.block).unwrap(),
+            format!("かな<ruby>{base}<rt>よみ</rt></ruby><ruby>川\u{e0101}<rt>かわ</rt></ruby>")
+        );
+    }
+}
+
+#[test]
+fn implicit_ruby_does_not_attach_isolated_or_non_kanji_variation_selectors() {
+    for base in [
+        "\u{e0100}",
+        "a\u{e0100}",
+        "あ\u{e0100}",
+        "漢\u{e0100}\u{e0101}",
+        "漢\u{e01f0}",
+    ] {
+        let source = format!("{base}《よみ》");
+        let parsed = parse_aozora_line(&source);
+        assert_eq!(parsed.diagnostics.len(), 1, "{source}");
+        assert_eq!(parsed.block.text, source);
+        assert!(!parsed
+            .block
+            .ranges
+            .iter()
+            .any(|r| r.kind == DecorationKind::Ruby));
+    }
+}
+
+#[test]
+fn implicit_variation_ruby_keeps_decoration_and_original_diagnostic_offsets() {
+    let prefix = "前\r\n［＃太字］葛\u{e0100}《くず》［＃太字終わり］";
+    let (book, diagnostics) = import_aozora_text("", &format!("{prefix}［＃未知］"));
+    assert_eq!(diagnostics.len(), 1);
+    assert_eq!(diagnostics[0].byte_offset, prefix.len());
+    let html = render_book_xhtml(&book).unwrap();
+    assert!(html.contains("葛\u{e0100}"));
+    assert!(html.contains("<rt>くず</rt>"));
+    assert!(html.contains("class=\"bold\""));
+}
+
 #[test]
 fn implicit_ruby_covers_single_script_runs_without_crossing_boundaries() {
     for (source, base) in [

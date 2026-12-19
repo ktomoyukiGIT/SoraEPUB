@@ -256,7 +256,7 @@ impl Store {
             };
             if let Some(s) = snapshot.filter(|s| {
                 s.format == "soraepub-recovery"
-                    && s.version == 1
+                    && [1, 2].contains(&s.version)
                     && s.revision == revision
                     && s.input.assets.is_empty()
             }) {
@@ -488,7 +488,12 @@ impl Store {
         let updated_at = now();
         let snapshot = Snapshot {
             format: "soraepub-recovery".into(),
-            version: 1,
+            // 旧版の復旧処理が新しい書誌を無視して再保存しないようにする。
+            version: if input.metadata.accessibility.is_empty() {
+                1
+            } else {
+                2
+            },
             revision,
             updated_at,
             name,
@@ -569,6 +574,38 @@ mod tests {
                 0,
             )
             .unwrap();
+    }
+    #[test]
+    fn accessibility_backup_uses_generation_two_and_restores_all_fields() {
+        let t = Temp::new();
+        let root = t.0.join("recovery");
+        let mut store = Store::new(root.clone()).unwrap();
+        let token = store.begin("main", false).unwrap();
+        write(&mut store, &token, 1, "元の本文");
+        assert_eq!(store.best(&token).unwrap().unwrap().0.version, 1);
+        let mut p = input("元の本文");
+        p.metadata.accessibility = serde_json::from_value(serde_json::json!({"access_modes":["textual"],"sufficient_modes":[["textual"]],"features":["tableOfContents"],"hazards":["unknown"],"summary":"未確認の事項"})).unwrap();
+        store
+            .write(
+                "main",
+                &token,
+                2,
+                p.clone(),
+                "本".into(),
+                3,
+                None,
+                None,
+                &[],
+                0,
+            )
+            .unwrap();
+        assert_eq!(store.best(&token).unwrap().unwrap().0.version, 2);
+        drop(store);
+        let store = Store::new(root).unwrap();
+        let candidate = store.scan().candidates.remove(0);
+        let restored = store.load(&candidate.id).unwrap();
+        assert_eq!(restored.input.metadata, p.metadata);
+        assert_eq!(restored.input.source, p.source);
     }
     #[test]
     fn raw_manuscript_settings_and_assets_survive_without_touching_originals() {

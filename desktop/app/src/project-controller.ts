@@ -3,6 +3,7 @@ import { createWorkspaceState } from './workspace-state';
 import { requestTextImport } from './text-import-dialog';
 import { resetDoc } from './editor';
 import { decodeText } from '../../../ui/helpers.mjs';
+import { validateAccessibility } from '../../../ui/accessibility.mjs';
 import type { WorkspaceServices, WorkspaceState } from './workspace-state';
 interface ProjectServices extends WorkspaceServices {
     ready: () => Promise<unknown>;
@@ -122,8 +123,9 @@ export function createProjectController(state: WorkspaceState, services: Project
             let text: string;
             if (kind === 'project') {
                 const p = file.project || JSON.parse(new TextDecoder().decode(new Uint8Array(file.data)));
-                if (p.format !== 'soraepub-project' || ![1, 2, 3, 4, 5].includes(p.version) || !['title', 'creator', 'identifier', 'source'].every(k => typeof p[k] === 'string') || !['vertical_rl', 'horizontal_tb'].includes(p.writing_mode) || !Array.isArray(p.assets) || !p.assets.every(a => typeof a.path === 'string' && ['image/png', 'image/jpeg', 'image/gif'].includes(a.media_type) && Array.isArray(a.data) && a.data.every(n => Number.isInteger(n) && n >= 0 && n < 256)))
+                if (p.format !== 'soraepub-project' || ![1, 2, 3, 4, 5, 6].includes(p.version) || !['title', 'creator', 'identifier', 'source'].every(k => typeof p[k] === 'string') || !['vertical_rl', 'horizontal_tb'].includes(p.writing_mode) || !Array.isArray(p.assets) || !p.assets.every(a => typeof a.path === 'string' && ['image/png', 'image/jpeg', 'image/gif'].includes(a.media_type) && Array.isArray(a.data) && a.data.every(n => Number.isInteger(n) && n >= 0 && n < 256)))
                     throw Error('この本のファイルは開けません');
+                validateAccessibility(p.metadata?.accessibility);
                 await invoke('accept_project');
                 state.book = {
                     metadata: p.metadata || {}, title: p.title, creator: p.creator, title_reading: p.title_reading || '', creator_reading: p.creator_reading || '', identifier: p.identifier, writing_mode: p.writing_mode, publisher: p.publisher || '', date: p.date || '', description: p.description || '', cover_path: p.cover_path ?? null
