@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 20
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
+      ACE_TIMEOUT_INITIAL: '30000'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

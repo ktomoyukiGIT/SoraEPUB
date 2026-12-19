@@ -70,7 +70,7 @@ node tools/quality/license-inventory.mjs > target/quality-licenses.json
 
 この一覧は固定lockと実インストール版を照合し、各依存の許諾宣言、同梱LICENSE等の名前とハッシュを記録します。宣言のないものも列挙しますが、法的な配布許諾を自動判定しません。npm配布物に原許諾が含まれないものは上流の許諾も確認します。[Ace LICENSE](https://github.com/daisy/ace/blob/v1.4.6/LICENSE.txt)、[axe fork](https://github.com/daisy/axe-core)、[EPUBCheck LICENSE](https://github.com/w3c/epubcheck/blob/v5.4.0/LICENSE.md)。開発用依存をアプリや公開ZIPへ同梱する場合には、配布物全体のNOTICE・ライセンス・ソース提供条件を別途確認してください。
 
-更新はpackage/lockとツール版検証を一組で行い、良／不良fixtureとbaseline差分を確認します。既知指摘が増えたからという理由だけでbaselineを増やしません。ロールバックは旧lock・旧JARへ戻し、`npm ci`で開発環境を復元します。原稿・`.sora`のmigrationはありません。
+更新はpackage/lockとツール版検証を一組で行い、良／不良fixtureとbaseline差分を確認します。既知指摘が増えたからという理由だけでbaselineを増やしません。CIでは上流runnerの `ACE_TIMEOUT_INITIAL=30000` を指定し、初回ブラウザ起動の待機を30秒にしています。検査プロセス全体の上限（既定120秒）と失敗判定は維持します。ロールバックは旧lock・旧JARへ戻し、`npm ci`で開発環境を復元します。原稿・`.sora`のmigrationはありません。
 
 
 ## 明示入力したアクセシビリティ書誌
