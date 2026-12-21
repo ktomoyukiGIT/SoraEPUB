@@ -38,6 +38,7 @@ jobs:
       - name: 検査の失敗契約・コア回帰
         run: |
           python3 -m unittest discover -s tests -p test_epub_validation.py
+          python3 -m unittest discover -s tests -p test_quality_review.py
           node --test tests/accessibility_metadata.test.mjs
           cargo test --workspace --all-targets --offline --locked
       - name: EPUBCheck（警告も失敗・負例検出）

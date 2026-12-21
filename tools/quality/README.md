@@ -78,3 +78,30 @@ node tools/quality/license-inventory.mjs > target/quality-licenses.json
 生成器は従来7冊と別に `explicit-accessibility-vertical.epub` / `explicit-accessibility-horizontal.epub` を出力します。文字のみの自作原稿について個別に書誌5項目を設定したサンプルです。未設定の既存7冊に値を補完しません。この2冊は `--skip-generation --epub ...` で個別に指定し、Aceでは `--fail-on-findings` を付けて指摘0を要求します。既知指摘のbaselineは適用しません。CI定義にも同じ厳格検査があります。
 
 書誌の入力・保存世代6・旧版への戻し方は[操作の追補](../../docs/accessibility.html)を参照してください。発見用書誌やAceの成功を、支援技術との手動確認・適合性認証と同一視しません。
+
+## 日本語組版の境界回帰
+
+`tests/epub_typography.browser.cjs`の従来36配置に、`epub_typography_boundaries.cjs`の24配置を加えています。自作原稿から製品と同じpreview/exportで生成した縦横EPUBのXHTML/CSSを使い、圏点＋ルビ・長い両側ルビ・ルビ入り割り注・2/3行取り窓見出し・外字・縦中横と注番号・表・注参照を検査します。追加の依存・GUIサーバーは不要です。結果と失敗は同じ実行フォルダの`boundaries.json`へ、代表描画は実EPUBの段落とCSSを残した単独表示のPNGへ保存します。画像は一部の組合せだけの確認用で、全配置の目視確認や読書アプリでの実表示を代替しません。
+
+## 指定したEPUBの結果を一覧で見る
+
+既存のEPUBCheck／Aceを一度の入口から実行し、日本語のHTML一覧を作ります。検査器・ブラウザの自動取得やアプリへの同梱は行いません。通常の編集・保存・EPUB生成は検査器がなくても使えます。
+
+```sh
+python3 tools/quality/review.py '/path/to/book.epub'
+python3 tools/quality/review.py '/path/to/book.epub' --epubcheck-jar '/path/to/epubcheck.jar' --browser '/path/to/chrome'
+```
+
+EPUBは複数指定できます。既定は両検査器、`--tool epubcheck`／`--tool ace`で一方だけを選べます。`--java`／`--node`、各書籍の`--timeout`（秒）、親保存先の`--output`も指定できます。未設定の任意書誌は補完しません。既知サンプル専用baselineは適用しません。
+
+実行後に「一覧HTML」「一覧JSON」「保存先」の絶対パスを表示します。既定は`target/quality-review/<実行ID>/index.html`です。このHTMLをブラウザで開くと、書籍・検査器ごとの結果、指摘内容、EPUB内の位置、生JSON、詳細HTML、実行ログへ移動できます。原稿の行位置へ推測で変換しません。HTMLはローカルの静的ファイルで、外部通信やJavaScriptは使いません。
+
+| 表示 | 意味 | この入口の終了コード |
+|---|---|---|
+| 検査完了（指摘なし） | 選択した検査が成立し、有効な生レポートに指摘なし | 0 |
+| 指摘あり | 有効なレポートに警告・エラー・アクセシビリティ指摘、または要手動確認あり | 2 |
+| 検査不能 | ツール欠落、時間切れ、不正・欠落レポート、対象不一致、対象EPUBの変更等 | 1 |
+
+一部が検査不能でも、他の検査器で完了した結果は一覧へ残します。全体の表示は「検査不能」を優先します。「指摘なし」は自動検査の結果であり、手動項目を含む適合性の宣言ではありません。従来の`tests/epubcheck.py`／`tests/ace.py`の引数・終了コード・report-only動作は変更していません。
+
+通常の原稿とEPUBは書き換えません。指定EPUBの検査前後のSHA-256を比較し、検査中に変わった対象は合格にしません。毎回新しい保存先で実行し、以前の`latest-run.json`を今回の結果として利用しません。切り戻す場合はこの入口を使わず、従来の検査コマンドをそのまま使用できます。

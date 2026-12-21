@@ -120,6 +120,7 @@ for name in ('structure-vertical','structure-horizontal'):
       }
     }
     fs.writeFileSync(path.join(out, 'geometry.json'), JSON.stringify(measurements, null, 2));
+    await require('./epub_typography_boundaries.cjs')({ page, root, out });
     console.log(`EPUB実出力: ${measurements.length}配置、装飾/ルビ境界の禁則・連続約物・IVS・縦中横を確認: ${out}`);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
