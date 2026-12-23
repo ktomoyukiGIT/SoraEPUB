@@ -41,6 +41,7 @@ def configuration(parser):
     env = dict(os.environ)
     env.setdefault('PLAYWRIGHT_MODULE', '/tmp/soraepub-browser-tests/node_modules/playwright-core')
     env['SORAEPUB_TEST_BASE'] = base
+    env['SORAEPUB_TEST_API_URL'] = base
     env['SORAEPUB_TEST_API_PORT'] = str(port)
     preload = '--require=' + json.dumps(str(ROOT / 'tests/browser_environment.cjs'))
     env['NODE_OPTIONS'] = (env.get('NODE_OPTIONS', '') + ' ' + preload).strip()

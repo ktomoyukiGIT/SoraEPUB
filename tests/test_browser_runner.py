@@ -24,7 +24,14 @@ class BrowserRunnerTests(unittest.TestCase):
         self.out = self.root / 'results'
         self.out.mkdir()
         # 本物の子Pythonを動かし、選んだ試験と接続先が渡されることも確認。
-        source = "import sys\nassert sys.argv[1] == 'http://127.0.0.1:4391'\nprint('fixture passed')\n"
+        source = (
+            "import os, sys\n"
+            "assert sys.argv[1] == 'http://127.0.0.1:4391'\n"
+            "assert os.environ['SORAEPUB_TEST_API_URL'] == sys.argv[1]\n"
+            "assert os.environ['SORAEPUB_TEST_BASE'] == sys.argv[1]\n"
+            "assert os.environ['SORAEPUB_TEST_API_PORT'] == '4391'\n"
+            "print('fixture passed')\n"
+        )
         for name in ['sample_api.py', 'gui_smoke.py']:
             (self.root / 'tests' / name).write_text(source)
         self.env = {'SORAEPUB_TEST_BASE': 'http://127.0.0.1:4391',
@@ -65,6 +72,10 @@ class BrowserRunnerTests(unittest.TestCase):
         self.assertTrue(summary['complete'])
         self.assertFalse(summary['ok'])
         self.assertEqual(summary['results'][0]['code'], 7)
+
+    def test_inherited_api_url_is_replaced_with_selected_endpoint(self):
+        env = dict(self.env, SORAEPUB_TEST_API_URL='http://127.0.0.1:4317')
+        self.assertEqual(self.run_suite('--only', 'sample_api.py', env=env)[0], 0)
 
     def test_all_scope_and_old_run_logs_are_preserved(self):
         self.assertEqual(self.run_suite('--only', 'sample_api.py')[0], 0)

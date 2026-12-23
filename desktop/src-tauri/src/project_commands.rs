@@ -95,6 +95,7 @@ pub(crate) async fn save_file(
     kind: String,
     data: Vec<u8>,
     save_as: Option<bool>,
+    title: Option<String>,
 ) -> Result<bool, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let (name, extension) = match kind.as_str() {
@@ -105,6 +106,8 @@ pub(crate) async fn save_file(
         };
         let name = if kind == "project" {
             project::suggested_name(&project::Project::read(&data)?.input.title, extension)
+        } else if kind == "text" {
+            project::suggested_name(title.as_deref().unwrap_or_default(), extension)
         } else {
             name.into()
         };

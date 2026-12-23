@@ -306,6 +306,10 @@ mod tests {
             ("NUL.txt", "_NUL.txt.sora"),
         ] {
             assert_eq!(suggested_name(title, "sora"), expected);
+            assert_eq!(
+                suggested_name(title, "txt"),
+                expected.replace(".sora", ".txt")
+            );
         }
     }
     #[test]

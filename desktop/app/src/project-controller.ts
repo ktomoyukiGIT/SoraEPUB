@@ -196,7 +196,8 @@ export function createProjectController(state: WorkspaceState, services: Project
         try {
             status('本文テキストの保存先を選択しています…');
             const ok = await invoke('save_file', {
-                kind: 'text', data: [...new TextEncoder().encode(editor.state.doc.toString())]
+                kind: 'text', title: state.book.title,
+                data: [...new TextEncoder().encode(editor.state.doc.toString())]
             });
             status(ok ? '本文テキストを保存しました（UTF-8）' : '書き出しを取り消しました');
         } catch (e) {
